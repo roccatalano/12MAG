@@ -10,7 +10,7 @@
 .ztw.zxs{font-size:14px}.ztw.zxs td,.ztw.zxs th{padding:1px 5px}
 svg.zsc,svg.zpd,svg.zpb{width:100%;height:auto;display:block}
 svg.zsc .zsl{opacity:0;transition:opacity .4s}svg.zsc .zsl.on{opacity:1}
-svg.zsc.zbuild .zsp{opacity:0;transition:opacity .4s}svg.zsc.zbuild .zsp.on{opacity:1}
+svg.zsc .zpt{transition:opacity .35s,fill .3s}svg.zsc.zbuild .zsp:not(.on) .zpt:not(.on){opacity:0}
 .zb2b{display:inline-block;font-size:20px}
 .zb2b table{border-collapse:collapse;font-family:"Times New Roman",serif}
 .zb2b td,.zb2b th{padding:1px 8px;line-height:1.3;white-space:nowrap}
@@ -24,3 +24,39 @@ svg.zsc.zbuild .zsp{opacity:0;transition:opacity .4s}svg.zsc.zbuild .zsp.on{opac
 .zrep2 .zrb.on{color:#d00000;font-weight:bold;border-bottom-color:transparent}
 svg.zsc.zshown .zsl{opacity:1}
 .zrow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-weight:bold}.zrow2{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;font-weight:bold}
+
+/* 24 Nov: guided-reveal parts (hl, sxi, sa, pm, pq, pg) */
+.zsa,.zpm,.zpiq{opacity:0;transition:opacity .4s}.zsa.on,.zpm.on,.zpiq.on{opacity:1}
+.zpgb{opacity:0;transition:opacity .4s}.zpgb.on{opacity:1}
+circle.zhl{fill:#d00000!important;stroke:#d00000!important;r:7.5px}circle.zhl.zhl-b{fill:#1565c0!important;stroke:#1565c0!important}circle.zhl.zhl-g{fill:#2e7d32!important;stroke:#2e7d32!important}
+rect.zhl,line.zhl,g.zhl line,g.zhl circle,path.zhl{stroke:#d00000!important;stroke-width:4px!important}
+rect.zhl.zhl-b,line.zhl.zhl-b,g.zhl.zhl-b line,g.zhl.zhl-b circle{stroke:#1565c0!important}
+text.zhl{fill:#d00000!important;font-weight:bold}
+span.zhl{background:#ffd54f;border-radius:4px;font-weight:bold}span.zhl.zhl-b{background:#90caf9}span.zhl.zhl-g{background:#a5d6a7}
+td.zhl{background:#fff2a8!important}
+tr.zhl td{background:#fff2a8!important}tr.zhl.zhl-b td,td.zhl.zhl-b{background:#bbdefb!important}tr.zhl.zhl-g td,td.zhl.zhl-g{background:#c8e6c9!important}
+.ztw.zlg{font-size:24px}.ztw.zlg td,.ztw.zlg th{padding:5px 14px}
+.zraw{font-size:17px}.zraw td,.zraw th{padding:2px 8px!important}
+.zwr{display:inline-block;font-size:12px;border:1.5px solid #555;border-radius:4px;padding:1px 6px;margin-left:6px;color:#444;vertical-align:middle}
+.slide.z .zfig>.zfigc{align-self:stretch;width:100%;flex:1 1 auto;min-height:0;justify-content:center}
+.slide.z .zfigc>svg{flex:1 1 0;min-height:0;width:100%}
+.slide.z .zcards .zcard{font-size:24px!important;line-height:1.5;padding:14px 16px!important}.zcards .zcard .zsub{font-size:19px}
+.slide.zlong .st.zs{font-size:18.5px!important;margin-bottom:4px!important;line-height:1.4}.slide.zlong .zpq{font-size:18px;margin-bottom:2px}.slide.zlong .zpq.sep{padding-top:4px;margin-top:2px}
+.ztw th{white-space:nowrap}
+.zcmp{border:2px dashed #999;padding:4px 12px 6px;margin:2px 0 8px;font-weight:normal;color:#000}
+.zcmp .zcmh{font-size:15px;font-weight:bold;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.slide.z .zcmp .st.zcl{opacity:1!important;transform:none!important;white-space:normal;color:#000;display:grid;grid-template-columns:92px 1fr;gap:6px;border-bottom:1.5px solid #bbb;padding:4px 0 3px;margin:0!important;line-height:1.38;min-height:1.6em}
+.zcmp .zcl .zcl-l{color:#000}
+.zcmp .zcl .zrt{color:transparent;transition:color .3s}.zcmp .zcl.show .zrt{color:#d00000}
+.zb.stack .zfig svg.zpd{max-height:215px;width:auto;max-width:100%}
+.zb.stack .zfig .zrow2 svg.zsc{height:215px;width:auto;max-width:100%}.zb.stack .zfig .zrow3 svg.zsc{height:180px;width:auto;max-width:100%}
+.zshow{opacity:0;transition:opacity .4s}.zshow.on{opacity:1}
+.zr2f{width:100%;padding:0 10px}.zr2f .zr2t{font-size:27px;text-align:center;margin-bottom:10px}
+.zr2f .zr2b{display:flex;height:64px;border:3px solid #000;margin:6px 0 4px}.zr2f .zr2b>div{height:100%}
+.zr2f .zr2in{background:#a5d6a7;border-right:3px solid #000}.zr2f .zr2out{flex:1;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#eee 8px,#eee 16px)}
+.zr2f .zr2s{display:flex;justify-content:space-between;font-size:15px;color:#444}
+.zr2f .zr2l{font-size:22px;line-height:1.45;margin-top:12px}.zr2f .zr2l span{display:inline-block;width:18px;height:18px;border:2px solid #000;vertical-align:-2px;margin-right:8px}
+
+/* 25 Nov: blue / green highlights for text (colour-coded axis titles) and header cells */
+text.zhl.zhl-b{fill:#1565c0!important}text.zhl.zhl-g{fill:#2e7d32!important}
+th.zhl,td.l.zhl{background:#ffd54f!important}th.zhl.zhl-b,td.l.zhl.zhl-b{background:#90caf9!important}th.zhl.zhl-g,td.l.zhl.zhl-g{background:#a5d6a7!important}

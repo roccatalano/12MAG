@@ -479,6 +479,46 @@
    "label": "Written for 12MAG (Claude, modelled on Cambridge Example 13)",
    "text": "Consider the following Leslie matrix L and initial population matrix S0: L = [0 0 b3; 0.4 0 0; 0 0.5 0] and S0 = [500; 0; 0]. Investigate the long-term behaviour of the population if: a b3 = 5 b b3 = 3 c b3 = 8",
    "answer": "S1 = [0; 200; 0], S2 = [0; 0; 100] each time, then S3 = [100b3; 0; 0]. a b3 = 5: S3 = S6 = S9 = [500; 0; 0]: periodic (repeats every 3 years). b b3 = 3: S3 = [300; 0; 0], S6 = [180; 0; 0], S9 = [108; 0; 0]: decreasing (× 0.6 every 3 years). c b3 = 8: S3 = [800; 0; 0], S6 = [1280; 0; 0], S9 = [2048; 0; 0]: increasing (× 1.6 every 3 years)."
+  },
+  {
+   "id": "YT-2A-1",
+   "sub": "2A",
+   "text": "You try 1: public transport/start time; team sport/100 m time; height/arm span",
+   "mirrors": "Cambridge 2A Example 1",
+   "written": "2026-11-25",
+   "used_in": "S6 slides"
+  },
+  {
+   "id": "YT-2B-4",
+   "sub": "2B",
+   "text": "You try 4: ten Year 12 students, distance (near/far) and public transport (yes/no)",
+   "mirrors": "Cambridge 2B Example 4",
+   "written": "2026-11-25",
+   "used_in": "S6 slides"
+  },
+  {
+   "id": "YT-2B-6",
+   "sub": "2B",
+   "text": "You try 6: 600 students, social media use by year level (48.0/62.5/75.0 daily)",
+   "mirrors": "Cambridge 2B Example 6",
+   "written": "2026-11-25",
+   "used_in": "S6 slides"
+  },
+  {
+   "id": "EX-2A-2bc",
+   "sub": "2A",
+   "text": "Example 2 parts b, c: blood pressure/age; umbrellas sold/rain",
+   "mirrors": "Cambridge 2A Example 2",
+   "written": "2026-11-25",
+   "used_in": "S6 slides"
+  },
+  {
+   "id": "YT-2A-2bc",
+   "sub": "2A",
+   "text": "You try 2 parts b, c: phone time/year level; fuel used/distance",
+   "mirrors": "Edrolo 2C WE1",
+   "written": "2026-11-25",
+   "used_in": "S6 slides"
   }
  ]
 }

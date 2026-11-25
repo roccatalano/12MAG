@@ -13,14 +13,14 @@ def twoway(id_, rv, ev, cats, rows, total=None, totcol=None, tothead='Total', cl
     a (key, text) cell is blank until a step with tf:id:key. Cells have data-k = 100*row + col (tc:id:k), rows data-r (hr:id:r);
     the total row is row 9."""
     def c(x, k):
-        if isinstance(x, tuple): return f'<td data-k="{k}"><span data-f="{x[0]}">{x[1]}</span></td>'
-        return f'<td data-k="{k}">{x}</td>'
+        if isinstance(x, tuple): return f'<td data-k="{k}" data-i="{k}"><span data-f="{x[0]}">{x[1]}</span></td>'
+        return f'<td data-k="{k}" data-i="{k}">{x}</td>'
     n = len(cats) + (1 if totcol else 0)
-    h = (f'<tr><th class="zcorner"></th><th colspan="{len(cats)}"><i>{ev}</i></th>' + ('<th class="zcorner"></th>' if totcol else '') + '</tr>'
-         f'<tr><th><i>{rv}</i></th>' + ''.join(f'<th>{x}</th>' for x in cats) + (f'<th>{tothead}</th>' if totcol else '') + '</tr>')
+    h = (f'<tr><th class="zcorner"></th><th colspan="{len(cats)}" data-i="ev"><i>{ev}</i></th>' + ('<th class="zcorner"></th>' if totcol else '') + '</tr>'
+         f'<tr><th data-i="rv"><i>{rv}</i></th>' + ''.join(f'<th data-i="c{j}">{x}</th>' for j, x in enumerate(cats)) + (f'<th>{tothead}</th>' if totcol else '') + '</tr>')
     for r, (lab, cells) in enumerate(rows):
         cc = list(cells) + ([totcol[r]] if totcol else [])
-        h += f'<tr data-r="{r}"><td class="l">{lab}</td>' + ''.join(c(x, 100 * r + j) for j, x in enumerate(cc)) + '</tr>'
+        h += f'<tr data-r="{r}"><td class="l" data-i="l{r}">{lab}</td>' + ''.join(c(x, 100 * r + j) for j, x in enumerate(cc)) + '</tr>'
     if total:
         h += '<tr data-r="9" class="ztot"><td class="l"><b>Total</b></td>' + ''.join(c(x, 900 + j) for j, x in enumerate(total)) + '</tr>'
     return f'<table class="ztab ztw {cls}" id="{id_}">{h}</table>'
@@ -68,8 +68,8 @@ def scat(id_, pts, xr, yr, xl, yl, line=None, w=520, h=360, build=False, grid=Tr
         if grid: s += f'<line x1="{X0}" y1="{py(y):.1f}" x2="{X1}" y2="{py(y):.1f}" stroke="#e5e5e5"/>'
         s += f'<text x="{X0-7}" y="{py(y)+5:.1f}" font-size="14" text-anchor="end">{_f(y)}</text>'
     s += (f'<line x1="{X0}" y1="{Y0}" x2="{X1}" y2="{Y0}" stroke="#000" stroke-width="2"/><line x1="{X0}" y1="{Y0}" x2="{X0}" y2="{Y1}" stroke="#000" stroke-width="2"/>'
-          f'<text x="{(X0+X1)/2}" y="{h-10}" font-size="15" text-anchor="middle" font-style="italic">{xl}</text>'
-          f'<text transform="translate(18 {(Y0+Y1)/2}) rotate(-90)" font-size="15" text-anchor="middle" font-style="italic">{yl}</text>')
+          f'<text data-i="xl" x="{(X0+X1)/2}" y="{h-10}" font-size="15" text-anchor="middle" font-style="italic">{xl}</text>'
+          f'<text data-i="yl" transform="translate(18 {(Y0+Y1)/2}) rotate(-90)" font-size="15" text-anchor="middle" font-style="italic">{yl}</text>')
     s += '<g class="zsp">' + ''.join(f'<circle cx="{px(x):.1f}" cy="{py(y):.1f}" r="{r}" fill="#000"/>' for x, y in pts) + '</g>'
     if line:
         a, b = line; x0, x1 = xr[0], xr[1]

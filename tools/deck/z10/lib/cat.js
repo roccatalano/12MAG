@@ -29,3 +29,4 @@
  function upd(sl){sl.querySelectorAll('svg.zmorph').forEach(sv=>{let s=0;sl.querySelectorAll('.st.show[data-do]').forEach(st=>st.dataset.do.split(' ').forEach(a=>{const [op,id,x]=a.split(':');if(op==='mo'&&id===sv.id)s=Math.max(s,+x)}));if(s!==sv._s)set(sv,s)})}
  document.querySelectorAll('svg.zmorph').forEach(sv=>{sv._s=0;set(sv,0)});
  new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target;if(t.classList&&t.classList.contains('st')){const sl=t.closest('.slide');if(sl&&!seen.has(sl)&&sl.querySelector('svg.zmorph')){seen.add(sl);upd(sl)}}})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});})();
+window.ZGROW=1;

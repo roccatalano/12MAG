@@ -127,3 +127,11 @@ Each click re-applies every shown step's actions, so marks build up and stay; â†
 - S2 fits its stem plots before `zfit` (one line in its `LESSON_JS`), also to stay exactly as approved.
 - `lib/num.css` and `lib/cat.css` both style `.zft` tables; a deck using both modules should be checked carefully.
 - Chapter file: decks load only when their tab is first shown (the fit scripts measure the slides and break in a hidden frame).
+
+## Rocco's slide rules (25 Nov 2026, from the S6 corrections)
+- MC options go down the page, one per line. Put the actual question on its own line, apart from the context (`ASK()`).
+- Working: write the formula first, then substitute with colour-coded values (`HL()` in the question + `CB()` in KaTeX, with matching colours). Then one step per line, going down the page, never several `=` on one row. Use the space.
+- New learning slides must say what the tool is FOR (why a two-way table, what association means) and be guided, not a list of definitions.
+- Highlight what is being counted or read in the question/table (`hl:` op). Use the same highlight colours everywhere.
+- Reports in Examples: show the template first, then fill it in (`tplw()` in s6_build.py). You trys: no report box; the steps go through the template sentence by sentence.
+- Everything must fit (check.py: 0 clips). Never name a class `zcb` (it's the check-in tick box) or `zbox`.

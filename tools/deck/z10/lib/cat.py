@@ -18,6 +18,7 @@ def bchart(id_, cats, vals, ymax, ystep, xl, yl, full=False, w=520, h=340):
 def schart(id_, bars, names, scale, tick, yl, xl='', full=False, w=420, h=340):
     """bars: [(label, [segment values bottom->top])]; segments data-i = bar*10 + seg"""
     X0, Y0, Y1 = 70, h - 50, 20; n = len(bars); slot = 140; bw = 90; X1 = X0 + slot * n + 10
+    w = max(w, X1 + 30 + 9 * max(len(x) for x in names))   # always room for the legend (Rocco, 25 Nov: things must fit)
     py = lambda y: Y0 - y / scale * (Y0 - Y1)
     ax = ''.join(f'<line x1="{X0-5}" y1="{py(y)}" x2="{X0}" y2="{py(y)}" stroke="#000"/><text x="{X0-8}" y="{py(y)+5}" font-size="14" text-anchor="end">{y}</text>' for y in range(0, scale + 1, tick))
     ax += f'<line x1="{X0}" y1="{Y0}" x2="{X1}" y2="{Y0}" stroke="#000" stroke-width="2"/><line x1="{X0}" y1="{Y0}" x2="{X0}" y2="{Y1}" stroke="#000" stroke-width="2"/>'

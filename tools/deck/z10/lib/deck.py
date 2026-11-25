@@ -117,7 +117,23 @@ def casbox(cid, ti_note=None):
 # ================= ONE TEMPLATE FOR EVERY QUESTION SLIDE =================
 # bar [tag | title | source pill]; top: question (+ marks) | Key idea (+ VCAA % badge for exam questions);
 # body: figure / data / MC options | working, one idea per click -> green ✓ Answer (-> % bars for MC, Watch out for short answer)
-TAGS = {'ex': 'Example', 'yt': 'You try', 'apk': 'APK', 'exam': 'Exam practice', 'exit': 'Exit task', 'cas': 'CAS example'}
+TAGS = {'dn': 'Do Now', 'ex': 'Example', 'yt': 'You try', 'apk': 'APK', 'exam': 'Exam practice', 'exit': 'Exit task', 'cas': 'CAS example'}
+
+def ASK(ctx, ask):
+    """Question text: the context, then the question asked on its own line with a gap above it (Rocco, 25 Nov)."""
+    return f'{ctx}<span class="zask">{ask}</span>'
+
+
+def HL(i, t, c=''):
+    """A value in a question that a working step highlights with hl:<id>:<i>[:b|g] (wrap the question in an element with that id)."""
+    return f'<span data-i="{i}">{t}</span>'
+
+
+KC = {'': '#ffd54f', 'b': '#90caf9', 'g': '#a5d6a7'}
+def CB(t, c=''):
+    """The same value inside KaTeX working, on the same colour as its hl highlight in the question (colour-coded substitution)."""
+    return r'\colorbox{' + KC[c] + '}{$' + t + '$}'
+
 
 def W(t, do=None):
     return st(t, do=do)

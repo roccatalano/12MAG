@@ -82,7 +82,7 @@ table.z5 th,table.z5 td{border:1.5px solid currentColor;padding:3px 16px;text-al
 .slide.z .st.zdis,.slide.z .st.ztrap{color:#3d2380;background:#f1ebfd;border:2px solid #6b3fc9;padding:6px 10px;font-size:19px!important;line-height:1.35}
 .slide.z .st.ztrap{margin-top:auto!important}
 .zsc{font-size:16px;color:#555}
-.zmc{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px;width:100%}
+.zmc{display:grid;grid-template-columns:1fr;gap:6px 10px;margin-top:10px;width:100%}  /* options listed down the page (Rocco, 25 Nov) */
 .zmc>div{position:relative;border:2px solid #000;padding:6px 60px 6px 10px;font-size:22px;background:#fff;transition:background .3s}
 .zmc>div>*{position:relative;z-index:1}
 .zmc .pb{position:absolute!important;left:0;top:0;bottom:0;width:0;background:rgba(80,90,110,.16);transition:width .9s ease;z-index:0}
@@ -226,3 +226,6 @@ table.zfill th,table.zfill td{border:1.5px solid #d00000!important;min-width:56p
 .slide.apks .zfig{flex-direction:row!important;align-items:center!important;gap:18px;padding-top:6px!important;justify-content:center!important}.slide.apks .zfig .zstem{flex:none}.slide.apks .zw .st.zs{font-size:19px!important;margin:3px 0!important;line-height:1.55}.slide.apks .zfig svg.zbx{flex:1 1 0!important;min-width:0;max-height:none!important;width:auto}
 .zstem .zkey.zkh{opacity:0}.zstem .zkey.zkh.on{opacity:1}
 .zstem .zkey.zkh.on{animation:zkp .6s}@keyframes zkp{0%{background:#fff3a8}100%{background:#fff}}
+
+/* Rocco, 25 Nov: the question asked sits on its own line, a gap below the context */
+.zask{display:block;margin-top:14px}
