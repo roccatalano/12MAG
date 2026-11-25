@@ -8,13 +8,16 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from lib.deck import *
 from lib.assoc import *
+from ch2_dn import donow, DN_CSS
+import lib.deck as _dk; _dk.AUTO_ASK = True
 lesson('2I Which graph?')
 
 title_slide('Which graph?', ['2I Which graph? (pp. 155–156)'])
 LI = ['To choose an appropriate graph to display the association between two variables.']
 SC = ['I can classify each variable as categorical or numerical.', 'I can identify the explanatory and response variables.', 'I can choose an appropriate graph for two variables from their types.']
-SEQ = ['Key ideas', 'Before you draw: two questions', 'Which graph?', 'Summary table', 'Check-in and coursework']
+SEQ = ['Do Now: four VCAA questions', 'Key ideas', 'Before you draw: two questions', 'Which graph?', 'Summary table', 'Check-in and coursework']
 overview('2I', LI, SC, SEQ, 'Learning intention and success criteria written for 12MAG (the textbook prints none for 2I)')
+donow(11)
 
 keyslide('2I',
     [('Categorical variable', 'data that are labels or groups (e.g. sex, school type, yes/no)'),
@@ -67,4 +70,4 @@ LESSON_CSS = r'''
 .zfc .zlab{font-size:17px;color:#333;text-align:center;margin:0!important}
 .ztab.zbig{font-size:20px;margin:10px auto}.ztab.zbig td,.ztab.zbig th{padding:8px 14px}
 '''
-build('S11-slides.html', '12MAG S11 · Which graph? · Slides', css=LESSON_CSS)
+build('S11-slides.html', '12MAG S11 · Which graph? · Slides', css=LESSON_CSS + DN_CSS)

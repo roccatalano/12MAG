@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'l06'))
 from lib.deck import *
 from lib.cat import *
 from lib.assoc import *
+from ch2_dn import donow, DN_CSS
+import lib.deck as _dk; _dk.AUTO_ASK = True
 from figs import INC, CO2, corr, rcloud
 H9 = [100, 99, 95, 63, 81, 94, 96, 81, 73, 53, 57, 77, 51, 41]
 H3 = [87, 75, 67, 57, 57, 74, 71, 62, 53, 54, 36, 39, 30, 32]
@@ -29,9 +31,10 @@ LI = ['To be able to calculate the value of the coefficient of determination.',
 SC = ['I can calculate the value of the coefficient of determination.',
       'I can use the coefficient of determination to assess the strength of the association in terms of the explained variation.',
       'I understand that correlation does not imply causation.']
-SEQ = ['Activating prior knowledge', 'Key ideas and formulas', 'The coefficient of determination · Example 17', 'Interpreting r² · Examples 18–20', 'CAS: r and r²',
+SEQ = ['Do Now: four VCAA questions', 'Activating prior knowledge', 'Key ideas and formulas', 'The coefficient of determination · Example 17', 'Interpreting r² · Examples 18–20', 'CAS: r and r²',
        'From r² back to r · Example 21', 'Correlation and causality', 'Exit tasks', 'Check-in and coursework']
 overview('2G–2H', LI, SC, SEQ, CG + ', 2G and 2H Learning intentions; success criteria from the planner card', cols='1.15fr 1fr .85fr')
+donow(10)
 
 S.append(qslide('apk', '1 of 2', 'Correlation does not imply causation', 'Cambridge U1&amp;2 · 7C #6',
     'There is a strong positive correlation between sales of umbrellas and traffic accidents. Can we conclude that decreasing the sales of umbrellas will help decrease the number of traffic accidents?',
@@ -66,18 +69,22 @@ S.append(nl_slide('The coefficient of determination, r²',
     + st('<i>r</i>² is always positive: it has no direction. Square <i>r</i>, don’t square the percentage.', cls='stp')
     + st('<b>Sentence</b>: <b>__ %</b> of the variation in <b>the RV</b> can be explained by the variation in <b>the EV</b>. Name the variables in context: never write ‘the RV’ or ‘x’ and ‘y’ in an answer.', cls='stp'),
     CG + ', 2G pp. 146–148 (bar drawn for 12MAG)'))
+def r2t(id_, pct, rv, ev):
+    """Example (Rocco, 25 Nov): the r² sentence template shown first, filled by the steps."""
+    return ('<div class="zpart ztplw"><div class="ztph">Sentence template</div>' + report(id_, [('a', f'{pct}%'), ' of the variation in ', ('b', rv), ' can be explained by the variation in ', ('c', ev), '.']) + '</div>')
+F2 = r'Start with the formula: $r^2 = r \times r$'
 KI_R2 = r'$r^2 = (r)^2$, then × 100 for a %<div class="kn">__% of the variation in RV is explained by the variation in EV</div>'
 S.append(qslide('ex', 17, 'Calculating the coefficient of determination', 'Cambridge · Example 17',
     'If the correlation between weight and height is <i>r</i> = 0.8, find the value of the coefficient of determination. Express your answer as a percentage.', KI_R2,
-    [r'$r^2 = 0.8^2 = 0.64$', '0.64 × 100 = 64%'], 'The coefficient of determination = <i>r</i>² = 0.8² = 0.64 = <b>64%</b>', CG + ', 2G Example 17 (p. 146)'))
+    [F2, r'$r^2 = \colorbox{#ffd54f}{$0.8$}^2$', r'$r^2 = 0.64$', '0.64 × 100 = 64%'], 'The coefficient of determination = <i>r</i>² = 0.8² = 0.64 = <b>64%</b>', CG + ', 2G Example 17 (p. 146)'))
 VG = 'A study was conducted to explore the effect of the time in minutes spent playing <i>video games</i> on time spent <i>studying</i> in minutes. It was determined that the correlation coefficient, <i>r</i>, for the data collected during the study is 0.6584.'
 S.append(qslide('yt', 17, 'Calculating the coefficient of determination', 'Edrolo 3C WE1a',
-    VG + '<br><b>a.</b> Determine the coefficient of determination, <i>r</i>², correct to four decimal places.', KI_R2, [r'$r^2 = 0.6584^2 = 0.43349\ldots$'], '<i>r</i>² = <b>0.4335</b>',
+    VG + '<br><b>a.</b> Determine the coefficient of determination, <i>r</i>², correct to four decimal places.', KI_R2, [F2, r'$r^2 = \colorbox{#ffd54f}{$0.6584$}^2$', r'$r^2 = 0.43349\ldots$'], '<i>r</i>² = <b>0.4335</b>',
     ED + ', 3C Worked example 1a (p. 179). Working by teacher.'))
 S.append(qslide('ex', 18, 'Interpreting the coefficient of determination', 'Cambridge · Example 18',
     'In the previous example we found the coefficient of determination between height and weight to be 0.64 (or 64%). Interpret this value in terms of the variables weight and height.', KI_R2,
-    ['Weight depends on height: RV weight, EV height.', 'Fill the sentence: 64% · weight · height.'],
-    'The coefficient of determination tells us that <b>64%</b> of the variation in people’s weight is explained by the variation in their height.', CG + ', 2G Example 18 (p. 147)'))
+    [r2t('t18', 64, 'people’s weight', 'their height'), ('The percentage: 0.64 = 64%', 'tf:t18:a'), ('Weight depends on height: RV <i>weight</i>.', 'tf:t18:a,b'), ('EV <i>height</i>.', 'tf:t18:a,b,c')],
+    'The coefficient of determination tells us that <b>64%</b> of the variation in people’s weight is explained by the variation in their height.', CG + ', 2G Example 18 (p. 147)', ans_do='tf:t18:a,b,c'))
 S.append(qslide('yt', 18, 'Interpreting the coefficient of determination', 'Edrolo 3C WE1b',
     VG + '<br><b>b.</b> Interpret the coefficient of determination in terms of time spent studying and time spent playing video games.', KI_R2,
     ['Studying is affected by video games: EV video games, RV studying.', '0.4335 × 100 = 43.35'],
@@ -85,11 +92,12 @@ S.append(qslide('yt', 18, 'Interpreting the coefficient of determination', 'Edro
 
 def we_interp(n, text, r_, rv, ev, pct, ans):
     S.append(qslide('ex', n, 'Calculating and interpreting the coefficient of determination', f'Cambridge · Example {n}', text, KI_R2,
-        [f'$r^2 = ({r_})^2 = {float(r_)**2:.4f}$', f'{float(r_)**2:.4f} × 100 = {pct}% (1 d.p.)', f'RV {rv} · EV {ev}'], ans, CG + f', 2G Example {n} (pp. 147–148)'))
+        [r2t(f't{n}', pct, rv, ev), F2, r'$r^2 = \colorbox{#ffd54f}{$' + r_ + '$}^2$', f'$r^2 = {float(r_)**2:.4f}$', (f'{float(r_)**2:.4f} × 100 = {pct}% (1 d.p.)', f'tf:t{n}:a'),
+         (f'RV: {rv}', f'tf:t{n}:a,b'), (f'EV: {ev}', f'tf:t{n}:a,b,c')], ans, CG + f', 2G Example {n} (pp. 147–148)', ans_do=f'tf:t{n}:a,b,c', cls='tight zs16'))
 def yt_w(n, id_, r_, rv, ev):
     y = YTW[id_]; a = y['answer'].split('; ', 1)
     S.append(qslide('yt', n, 'Calculating and interpreting the coefficient of determination', 'Written for 12MAG',
-        y['text'].replace('r = ', '<i>r</i> = '), KI_R2, [f'$r^2 = ({r_})^2 = {float(r_)**2:.4f}$', f'RV {rv} · EV {ev}'],
+        y['text'].replace('r = ', '<i>r</i> = '), KI_R2, [F2, r'$r^2 = \colorbox{#ffd54f}{$' + r_ + '$}^2$', f'$r^2 = {float(r_)**2:.4f}$', f'<b>Sentence</b>: __% of the variation in <i>{rv}</i> can be explained by the variation in <i>{ev}</i>.'],
         a[0].replace('r² = ', '<i>r</i>² = ') + '<br>' + a[1][0].upper() + a[1][1:], f'{id_}: written for 12MAG, modelled on {CG} Example {n} (no Edrolo match; planner/written-youtrys.json).'))
 we_interp(19, 'The level of carbon monoxide (CO) in the air measured at the roadside, and the traffic volume at the same location are linearly related, with <i>r</i> = +0.985. Determine the value of the coefficient of determination, write it in percentage terms and interpret. In this relationship, traffic volume is the explanatory variable.',
           '0.985', 'carbon monoxide level', 'traffic volume', '97.0', 'Therefore, <b>97.0%</b> of the variation in carbon monoxide levels in the air can be explained by the variation in traffic volume.')
@@ -112,11 +120,11 @@ S.append(qslide('cas', '', 'Finding r and r²', 'Data: Cambridge · 2F CAS 2',
 KI_BACK = r'$r = \pm\sqrt{r^2}$<div class="kn">the <b>sign</b> comes from the direction of the scatterplot</div>'
 S.append(qslide('ex', 21, 'Calculating the correlation coefficient from the coefficient of determination', 'Cambridge · Example 21',
     'For the relationship described by this scatterplot, the coefficient of determination = 0.5210.<br>Determine the value of the correlation coefficient, <i>r</i>, rounded to four decimal places.',
-    KI_BACK, [r'$r = \pm\sqrt{0.5210} = \pm 0.7218$', 'Direction: the points trend downwards: negative.'], '<i>r</i> = <b>−0.7218</b>', CG + ', 2G Example 21 (p. 148; scatterplot drawn for 12MAG)',
+    KI_BACK, [r'Start with the formula: $r = \pm\sqrt{r^2}$', r'$r = \pm\sqrt{\colorbox{#ffd54f}{$0.5210$}}$', r'$r = \pm 0.7218$', 'Direction: the points trend downwards: negative.'], '<i>r</i> = <b>−0.7218</b>', CG + ', 2G Example 21 (p. 148; scatterplot drawn for 12MAG)',
     fig=scat('s21', rcloud(-0.7218, 26, 21), (-2.6, 2.6, 9), (-2.6, 2.6, 9), '', '', w=440, h=320, r=4.5, grid=False, ticks=False), figw='.9fr'))
 y21 = YTW['YT-2G-21']
 S.append(qslide('yt', 21, 'Calculating the correlation coefficient from the coefficient of determination', 'Written for 12MAG',
-    y21['text'].replace('r, ', '<i>r</i>, ').replace('r²', '<i>r</i>²'), KI_BACK, [r'$r = \pm\sqrt{0.6384} = \pm 0.7990$', 'Direction: the points trend upwards: positive.'],
+    y21['text'].replace('r, ', '<i>r</i>, ').replace('r²', '<i>r</i>²'), KI_BACK, [r'Start with the formula: $r = \pm\sqrt{r^2}$', r'$r = \pm\sqrt{\colorbox{#ffd54f}{$0.6384$}}$', r'$r = \pm 0.7990$', 'Direction: the points trend upwards: positive.'],
     '<i>r</i> = <b>+0.7990</b>', f'YT-2G-21: written for 12MAG, modelled on {CG} Example 21 (no Edrolo match; planner/written-youtrys.json).',
     fig=scat('s24', rcloud(0.7990, 26, 24), (-2.6, 2.6, 9), (-2.6, 2.6, 9), '', '', w=440, h=320, r=4.5, grid=False, ticks=False), figw='.9fr'))
 
@@ -166,6 +174,9 @@ coursework('2G–2H', 'Coursework · Exercises 2G and 2H', [('Cambridge Exercise
            'Exercise 2G: The coefficient of determination', CG + ', Exercises 2G and 2H; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.zpart.ztplw{border:2.5px solid #000;padding:6px 10px;margin-bottom:8px}
+.ztplw .ztph{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#555}
+.ztplw .zrep{border:none;padding:2px 0;font-size:16px;line-height:1.5;background:none}
 .slide.z .st.zcard{align-self:start}
 .ztab.zsm2{font-size:14px}.ztab.zsm2 td,.ztab.zsm2 th{padding:1px 5px}
 .zsmall{font-size:13px;color:#555}
@@ -180,4 +191,4 @@ LESSON_CSS = r'''
 .ztri .zt2>span:not(.zta){border:2px solid #000;padding:4px 8px}.ztri .zta{color:#d00000;font-weight:bold}
 .slide.x1s .zmc>div{font-size:15px}
 '''
-build('S10-slides.html', '12MAG S10 · The coefficient of determination · Correlation and causality · Slides', css=LESSON_CSS)
+build('S10-slides.html', '12MAG S10 · The coefficient of determination · Correlation and causality · Slides', css=LESSON_CSS + DN_CSS)

@@ -495,3 +495,9 @@ Chapter 3 revision booklet + solutions built (`tools/revision/ch3/`, 16 pages ea
   slides converted to z10 (S6–S11 + `lib/assoc.py`: two-way tables, grouped bars, scatterplots, back-to-back stem plots, parallel dot/box plots; Do Now and video slides dropped per the z10 rules);
   Ch 2 workbook (`chapter_workbook.py 2`, `tools/coursework/ch2.py`), practice = Insight + Cambridge skill sheets 2B, 2C, 2F (verbatim; sheet answer errors corrected and noted in qdata.py).
   Ch 2 revision booklet answers now sit inside their blanks (same page count both copies, as Ch 1). Wide Insight tables split into stacked chunks of ≤ 8 columns.
+
+## 25 Nov 2026 (later): Ch 2 slides S7–S11 + workbook brought to the S6 standard
+- Do Now slides for S7–S11 are now in code (`tools/deck/z10/ch2_dn.py`, figures in `dn/figs.json` from the 24 Nov G: decks): exam layout, options down the page, ask on its own line, formula first with colour-coded substitution, one step per line. NHT / 2026 items show "No % published".
+- `lib/deck.py`: `AUTO_ASK` (S7–S11 on) puts the final ask of a question on its own line; MC without a % no longer needs OPTDIST.
+- S7 Examples 9–12: SOCS report template shown first, filled line by line. S10 Examples 17–21: formula first, r² sentence template filled. S9 You try 16 moved after the CAS slide (as on G:).
+- Workbook 2A–2B worksheet matches the S6 slides (APK 2 a–f, written You trys 1, 4, 6, Example/You try 2 parts b–c, Example 3 axes, You try sentences). Ch2 slides + workbook copied to AOS 1\Chapter 2 on G:.

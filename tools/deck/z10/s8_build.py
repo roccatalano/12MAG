@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'l05'))
 from lib.deck import *
 from lib.cat import *
 from lib.assoc import *
+from ch2_dn import donow, DN_CSS
+import lib.deck as _dk; _dk.AUTO_ASK = True
 from figs import V18, V16, V20, FOOT, TEST1, TEST2, PART, E13A, E13B, E13C, E14B, E15A, E15B, SLEEP, CROSS, W1, W3
 lesson('2D Two numerical variables · 2E Interpreting a scatterplot')
 
@@ -28,9 +30,10 @@ LI = ['To be able to introduce the scatterplot for displaying data from two nume
       'To be able to use a scatterplot to identify an association between two variables.',
       'From the scatterplot, be able to classify an association according to: direction, which may be positive or negative; form, which may be linear or non-linear; strength, which may be weak, moderate or strong.']
 SC = ['I can construct a scatterplot using a CAS calculator.', 'I can classify the direction, form and strength of an association from a scatterplot.']
-SEQ = ['Activating prior knowledge', 'Key ideas and formulas', 'The scatterplot', 'CAS: scatterplots · You try', 'Direction · Example 13', 'Form · Example 14',
+SEQ = ['Do Now: four VCAA questions', 'Activating prior knowledge', 'Key ideas and formulas', 'The scatterplot', 'CAS: scatterplots · You try', 'Direction · Example 13', 'Form · Example 14',
        'Strength · Example 15', 'Exit tasks', 'Check-in and coursework']
 overview('2D–2E', LI, SC, SEQ, CG + ', 2D and 2E Learning intentions; success criteria from the planner card', cols='1.2fr 1fr .8fr')
+donow(8)
 
 # ---- APK
 FT = ('<table class="ztab zsm2"><tr><th>height</th><th>foot length</th><th>height</th><th>foot length</th></tr>'
@@ -198,4 +201,4 @@ LESSON_CSS = r'''
 .zsocs .zsr{display:flex;gap:8px;align-items:baseline;margin:2px 0}.zsocs .zsr>b{min-width:78px}
 .zgrid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center;font-size:15px;margin:10px 0}
 '''
-build('S8-slides.html', '12MAG S8 · Investigating associations between two numerical variables · Slides', css=LESSON_CSS)
+build('S8-slides.html', '12MAG S8 · Investigating associations between two numerical variables · Slides', css=LESSON_CSS + DN_CSS)

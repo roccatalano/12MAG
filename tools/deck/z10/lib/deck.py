@@ -73,7 +73,7 @@ def table_hl(id_, rows, cls='ztab'):
         h += f'<tr><th>{hd}</th>' + ''.join(f'<td data-k="{r*100+c}">{v}</td>' for c, v in enumerate(cells)) + '</tr>'
     return f'<table class="{cls}" id="{id_}">{h}</table>'
 def mc(opts, dist):
-    return '<div class="zmc">' + ''.join(f'<div data-o="{L}"><span class="pb"></span><b>{L}.</b> {o}<span class="pc">{d}%</span></div>' for (L, o), d in zip(opts, dist)) + '</div>'
+    return '<div class="zmc">' + ''.join(f'<div data-o="{L}"><span class="pb"></span><b>{L}.</b> {o}<span class="pc">{"" if d is None else f"{d}%"}</span></div>' for (L, o), d in zip(opts, dist or [None] * len(opts))) + '</div>'
 def ki(head, body): return f'<div class="ki"><div class="kh">{head}</div><div class="kb">{body}</div></div>'
 def J2(xs): return ','.join(str(x) for x in xs)
 
@@ -141,8 +141,18 @@ def W(t, do=None):
 def part(lab):
     return f'<div class="zpart">{lab}</div>'
 
+AUTO_ASK = False   # S7 on (Rocco, 25 Nov): the final sentence(s) of a question (the ask) go on their own line
+def auto_ask(q):
+    import re as _re
+    cut = max(q.rfind('<br>') + 4 if '<br>' in q else -1, q.rfind('</table>') + 8 if '</table>' in q else -1, q.rfind('</div>') + 6 if '</div>' in q else -1)
+    tail = q[cut:] if cut > 0 else ''
+    if cut <= 0 or not _re.sub(r'<[^>]+>', '', tail).strip():
+        return q
+    return q[:cut] + f'<span class="zask">{tail.strip()}</span>'
 def qslide(kind, num, title, pill, q, kib, steps, answer, src, fig='', figw='1fr', marks=None, cmd=None,
            vcaa=None, opts=None, key=None, dis=None, watch=None, ans_do='', cls='', stack=False, parts=None):
+    if AUTO_ASK and kind in ('ex', 'yt', 'apk', 'exit') and q and 'zask' not in q and not parts:
+        q = auto_ask(q)
     yt = kind in ('yt',)
     tag = TAGS[kind] + (f' {num}' if num else '')
     mk = f' <span class="zmk">({marks} mark{"s" if marks and marks > 1 else ""})</span>' if marks else ''
@@ -161,7 +171,7 @@ def qslide(kind, num, title, pill, q, kib, steps, answer, src, fig='', figw='1fr
             body += st(f'<span class="zok">✓ Answer</span> {ans}', True, do=pdo, cls='zpa')
     elif opts:  # multiple choice exam question
         body += st(f'<span class="zok">✓ Answer</span> <b>{key}</b>' + (f' · {answer}' if answer else ''), True, do=f'key:{key}')
-        body += st('<span class="zsc">How did students answer? Bars show the % choosing each option.</span>',
+        if vcaa is not None or OPTDIST.get(num or title): body += st('<span class="zsc">How did students answer? Bars show the % choosing each option.</span>',
                    do=f'key:{key} pct stat:{vcaa}' + (f' dis:{dis[0]}' if dis else ''))
     if parts: pass
     elif not opts:
@@ -169,14 +179,15 @@ def qslide(kind, num, title, pill, q, kib, steps, answer, src, fig='', figw='1fr
         body += st(f'<span class="zok">✓ Answer</span> {answer}', True, do=sd)
         if watch:
             body += st(f'<span class="zdl zw2">Watch out</span> {watch}', cls='zdis')
-    figcol = fig + (mc(opts, OPTDIST[num or title]) if opts else '')
+    figcol = fig + (mc(opts, OPTDIST.get(num or title)) if opts else '')
     grid = f'grid-template-columns:{figw} 1fr' if figcol else 'grid-template-columns:1fr'
     figh = f'<div class="zfig zcol">{figcol}</div>' if figcol else ''
     head = f'<div class="bar{" ytb" if yt else ""}"><span class="tag">{tag}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
-    if vcaa is not None:   # exam layout: question + data (+ options) left; badge, key idea, working right
+    if vcaa is not None or kind == 'dn':   # exam layout: question + data (+ options) left; badge, key idea, working right
+        badge = stat() if vcaa is not None else '<div class="dnnp">No % published: ' + ('the 2026 examiner report is not out yet.' if '2026' in pill else 'NHT examiner reports give answers only.') + '</div>'
         return (f'<section class="slide z ex k-{kind} exam {cls}">{head}'
                 f'<div class="zb" style="grid-template-columns:{figw} 1fr;margin-top:14px"><div class="zfig zcol zmcq"><div class="zq">{q}{mk}</div>{figcol}</div>'
-                f'<div class="zw"><div class="zside zrow2">{stat()}</div>{ki("Key idea", kib)}{body}</div></div>{foot(src)}</section>')
+                f'<div class="zw"><div class="zside zrow2">{badge}</div>{ki("Key idea", kib)}{body}</div></div>{foot(src)}</section>')
     if stack:
         return (f'<section class="slide z ex{" yt" if yt else ""} k-{kind} {cls}">{head}'
                 f'<div class="top"><div class="q">{q}{mk}</div><div class="zside">{side}</div></div>'

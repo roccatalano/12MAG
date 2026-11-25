@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'l04'))
 from lib.deck import *
 from lib.cat import *
 from lib.assoc import *
+from ch2_dn import donow, DN_CSS
+import lib.deck as _dk; _dk.AUTO_ASK = True
 from figs import EX9, EX10, EX11, EX12, YT1, YT2, YT3, YT4, NT27, V19Q2, V21Q4, V19Q3, V17
 lesson('2C Numerical and categorical variables')
 
@@ -46,10 +48,11 @@ LI = ['To be able to use parallel dot plots to identify and describe the associa
 SC = ['I can use parallel dot plots to identify and describe the association between a numerical variable and a categorical variable.',
       'I can use back-to-back stem plots to display and describe the association between a numerical variable and a categorical variable.',
       'I can use parallel boxplots to display and describe the association between a numerical variable and a categorical variable.']
-SEQ = ['CFAT 1.2.1 (20 minutes, 2A–2B)', 'Activating prior knowledge', 'Key ideas and formulas', 'Comparing groups with SOCS', 'Parallel dot plots · Example 9',
+SEQ = ['CFAT 1.2.1 (20 minutes, 2A–2B)', 'Do Now: four VCAA questions', 'Activating prior knowledge', 'Key ideas and formulas', 'Comparing groups with SOCS', 'Parallel dot plots · Example 9',
        'Back-to-back stem plots · Example 10', 'Parallel boxplots · Examples 11, 12', 'CAS: parallel boxplots', 'Exit tasks', 'Check-in and coursework']
 overview('2C', LI, SC, SEQ, CG + ', 2C Learning intentions; success criteria: one per display', cols='1.15fr 1.05fr .8fr')
 cfat('CFAT 1.2.1', 'Explanatory and response variables, two-way tables', '2A–2B', 17)
+donow(7)
 
 # ---- APK
 KI_CS = 'Compare <b>centre</b> (medians) and <b>spread</b> (IQRs)<div class="kn">quote the value for every group, then conclude</div>'
@@ -103,30 +106,40 @@ S.append(nl_slide('Comparing a numerical variable across groups',
 # ---- Examples 9-12 and You trys
 D = '<span>$</span>'   # a dollar sign KaTeX leaves alone
 def rep(lines, concl):
-    """SOCS comparison report as working steps: one verbatim line per letter (None = skip), then the conclusion is the answer."""
+    """You try: SOCS lines as working steps, sentence by sentence (no report box); the conclusion is the answer."""
     lab = ['<b>S</b>hape', '<b>O</b>utliers', '<b>C</b>entre', '<b>S</b>pread']
     return [f'{l}: {x}' for l, x in zip(lab, lines) if x], concl
+def rept(id_, lines, concl):
+    """Example (Rocco, 25 Nov): the SOCS report template is shown first, then each step fills one line."""
+    lab = ['<b>S</b>hape', '<b>O</b>utliers', '<b>C</b>entre', '<b>S</b>pread', '<b>Conclusion</b>']
+    ks = 'abcde'; toks = []; steps = []; done = []
+    for i, (l, x) in enumerate(zip(lab, list(lines) + [concl])):
+        if not x: continue
+        toks += [f'<div class="ztl">{l}: ', (ks[i], x), '</div>']; done.append(ks[i])
+        steps.append('<div class="zpart zfl0"></div>' + st(('▸ ' + l) if i < 4 else '▸ <b>Conclude</b>', do=f'tf:{id_}:' + ','.join(done), cls='zfl'))
+    box = '<div class="zpart ztplw"><div class="ztph">SOCS report template</div>' + report(id_, toks) + '</div>'
+    return [box] + steps, 'The completed report (above).', f'tf:{id_}:' + ','.join(done)
 KI_SOCSC = 'Compare with <b>SOCS</b>: medians and IQRs for every group<div class="kn">differences → associated</div>'
-st9, a9 = rep([None, None, 'The median number of sit-ups performed after attending the gym program (M = 32) is higher than the median number of sit-ups performed before attending the gym program (M = 26).',
+st9, a9, d9 = rept('r9', [None, None, 'The median number of sit-ups performed after attending the gym program (M = 32) is higher than the median number of sit-ups performed before attending the gym program (M = 26).',
                'The variability in the number of sit-ups has also increased from IQR = 6 to IQR = 10.'], 'Thus we can conclude that the number of sit-ups performed is associated with completing the gym program.')
 S.append(qslide('ex', 9, 'Using a parallel dot plot to identify and describe associations', 'Cambridge · Example 9',
     'The parallel dot plots below display the distribution of the number of sit-ups performed by 15 people before and after they had completed a gym program.<br>'
     'Do the parallel dot plots support the contention that the number of sit-ups performed is associated with completing the gym program? Write a brief explanation that compares the distributions.',
-    KI_SOCSC, ['RV: <i>sit-ups</i> · EV: <i>gym program</i>. 15 values: M = 8th dot, Q<sub>1</sub> = 4th, Q<sub>3</sub> = 12th. Before: M = 26, IQR = 30 − 24 = 6; after: M = 32, IQR = 36 − 26 = 10.'] + st9,
-    a9, CG + ', 2C Example 9 (pp. 123–124; dot plots redrawn; report in SOCS order)',
-    fig=pdots('w9d', [('Before', EX9[0][1]), ('After', EX9[1][1])], 22, 54, 2, 'number of sit-ups', w=600, row=110, lab_w=80), figw='1fr', cls='tight zs16'))
+    KI_SOCSC, st9,
+    a9, CG + ', 2C Example 9 (pp. 123–124; dot plots redrawn; report in SOCS order)', ans_do=d9,
+    fig='<div class="zfigc">' + pdots('w9d', [('Before', EX9[0][1]), ('After', EX9[1][1])], 22, 54, 2, 'number of sit-ups', w=600, row=110, lab_w=80) + '<div class="zcalc">15 values: M = 8th dot, Q<sub>1</sub> = 4th, Q<sub>3</sub> = 12th<br>Before: M = 26, IQR = 30 − 24 = 6<br>After: M = 32, IQR = 36 − 26 = 10</div></div>', figw='.8fr', cls='tight zs16 zchips'))
 S.append(qslide('yt', 9, 'Constructing parallel dot plots', 'Edrolo 2B WE2',
     'A grade 5/6 class took a maths test on fractions. The <i>number of marks</i>, by grade, was recorded.<br>Grade 5: &nbsp;2 &nbsp;4 &nbsp;5 &nbsp;5 &nbsp;5 &nbsp;6 &nbsp;6 &nbsp;7 &nbsp;7 &nbsp;7 &nbsp;7 &nbsp;9<br>Grade 6: &nbsp;5 &nbsp;6 &nbsp;6 &nbsp;7 &nbsp;8 &nbsp;8 &nbsp;8 &nbsp;8 &nbsp;9 &nbsp;9 &nbsp;9 &nbsp;10',
     'One dot plot per group on the <b>same scale</b><div class="kn">stack repeated values</div>', [], None, ED + ', 2B Worked example 2 (pp. 121–122). Working by teacher.',
     parts=[('a', 'Construct parallel dot plots to display this data.', ['Two identical axes, 2 to 10; a dot for each value, stacking repeats.'], 'The parallel dot plots opposite.', 'tf:y9f:a'),
            ('b', 'Which grade has a larger range of <i>number of marks</i>?', ['Grade 5: 9 − 2 = 7 marks · Grade 6: 10 − 5 = 5 marks'], 'Grade 5')],
     fig='<div class="zrep zhid" id="y9f"><span class="zrb" data-f="a">' + pdots('y9d', [('Grade 5', YT2[0][1]), ('Grade 6', YT2[1][1])], 2, 10, 1, 'number of marks', w=560, row=110, lab_w=90) + '</span></div>', figw='1fr'))
-st10, a10 = rep([None, None, 'The median life expectancy has increased between 1970 and 2010, from M = 67 years to M = 76 years.',
+st10, a10, d10 = rept('r10', [None, None, 'The median life expectancy has increased between 1970 and 2010, from M = 67 years to M = 76 years.',
                  'Over the same period life expectancy has also become less variable (IQR in 1970 = 12.5 years; IQR in 2010 = 8 years).'], 'There is an association between year and life expectancy.')
 S.append(qslide('ex', 10, 'Using a back-to-back stem plot to identify and describe associations', 'Cambridge · Example 10',
     'The back-to-back stem plot below displays the distribution of life expectancy (in years) for the same 13 countries in 1970 and 2010.<br>Do the back-to-back stem plots support the contention that life expectancy has changed between these two time periods?',
     KI_SOCSC, ['RV: <i>life expectancy</i> · EV: <i>year</i> (two values: treated as categorical). 13 values: M = 7th. 1970: M = 67, IQR = 12.5 · 2010: M = 76, IQR = 8.'] + st10,
-    a10, CG + ', 2C Example 10 (pp. 124–125; report in SOCS order)', fig=b2('w10s', EX10, ('1970', '2010'), '2|5 = 52 years · 6|7 = 67 years'), figw='.8fr', cls='tight'))
+    a10, CG + ', 2C Example 10 (pp. 124–125; report in SOCS order)', ans_do=d10, fig=b2('w10s', EX10, ('1970', '2010'), '2|5 = 52 years · 6|7 = 67 years'), figw='.7fr', cls='tight zs16 zchips'))
 S.append(qslide('yt', 10, 'Constructing a back-to-back stem plot', 'Edrolo 2B WE1',
     'The ‘Abbotsford Avengers’ soccer team beat the ‘East Melbourne Eagles’ in the final. In order for the ‘East Melbourne Eagles’ to see what they needed to improve on, they collected the <i>successful passes</i> (%) for each member of both teams.<br>'
     'Abbotsford Avengers: 64 68 70 53 57 62 74 77 36 41 66<br>East Melbourne Eagles: 59 90 83 87 88 76 82 83 91 78 75',
@@ -144,13 +157,13 @@ S.append(nl_slide('Using parallel boxplots to compare groups',
     + st('<b>Shape</b>: whiskers and median position', cls='stp') + st('<b>Outliers</b>: the separate dots', cls='stp')
     + st('Each section (whisker, half-box) holds about 25% of the group. Compare with SOCS, then say whether the variables are associated.', cls='stp') + '</div></div>',
     CG + ', 2C p. 125 (pulse-rate boxplots, Example 11)'))
-st11, a11 = rep(['The distributions of resting pulse rates for both male and female students were approximately symmetric.', 'One male was found to have an extremely low pulse rate of 40, while another had an extremely high pulse rate of 120.',
+st11, a11, d11 = rept('r11', ['The distributions of resting pulse rates for both male and female students were approximately symmetric.', 'One male was found to have an extremely low pulse rate of 40, while another had an extremely high pulse rate of 120.',
                  'On average, the resting pulse rate for males is lower (median: male = 65, female = 72)', 'and less variable than that for females (IQR: male = 10, female = 15).'],
                 'There is an association between resting pulse rate and gender.')
 S.append(qslide('ex', 11, 'Comparing distributions across two groups using parallel boxplots', 'Cambridge · Example 11',
     'Use the following parallel boxplots to compare the pulse rates (in beats/minute) for a group of 70 male students and 90 female students.',
-    KI_SOCSC, st11, a11, CG + ', 2C Example 11 (pp. 125–126; boxplots redrawn; report in SOCS order)',
-    fig=pbox(EX11, 40, 120, 10, 'Resting pulse rate', w=620, row=90, lab_w=90, minor=5), figw='1fr', cls='tight zs16'))
+    KI_SOCSC, st11, a11, CG + ', 2C Example 11 (pp. 125–126; boxplots redrawn; report in SOCS order)', ans_do=d11,
+    fig=pbox(EX11, 40, 120, 10, 'Resting pulse rate', w=620, row=90, lab_w=90, minor=5), figw='.8fr', cls='tight zs16 zchips'))
 S.append(qslide('yt', 11, 'Constructing parallel boxplots', 'Edrolo 2B WE3',
     'Daniel went to his local cafe every Sunday for a year and counted the number of people wearing Salomon shoes and the number of people wearing Crocs. The five-number summaries for both shoe brands are recorded.<br>Salomons: 2, 4, 5, 9, 15<br>Crocs: 0, 2, 4, 7, 8',
     'One axis for every group<div class="kn">box Q₁ to Q₃, median line, whiskers to min and max</div>', [], None, ED + ', 2B Worked example 3 (pp. 122–123). Working by teacher.',
@@ -158,15 +171,15 @@ S.append(qslide('yt', 11, 'Constructing parallel boxplots', 'Edrolo 2B WE3',
             'The parallel boxplots opposite.', 'tf:y11f:a'),
            ('b', 'For which shoe brand was the <i>number of people</i> positively skewed?', ['Long right whisker, median near Q₁.'], 'Salomons')],
     fig='<div class="zrep zhid" id="y11f"><span class="zrb" data-f="a">' + pbox(YT3, 0, 15, 1, 'number of people', w=560, row=90, lab_w=100) + '</span></div>', figw='1fr', cls='tight zs16'))
-st12, a12 = rep(['The shape of the distribution of salaries changes with age group, from symmetric for 20−29-year-olds, to progressively more positively skewed as age increases.',
+st12, a12, d12 = rept('r12', ['The shape of the distribution of salaries changes with age group, from symmetric for 20−29-year-olds, to progressively more positively skewed as age increases.',
                  f'There are no outliers in the 20-29 and 30-39 age group. Outliers also begin to appear at {D}110 000 for the 40-49 age group, and at {D}119 000, {D}126 000 and {D}140 000 for the 50-65 age group.',
                  f'The median salaries increase across the age groups, from {D}64 000 for 20−29 year-olds to {D}72 000 for 50−65 year-olds.',
                  f'The salaries also became more variable, with the IQR increasing from around {D}12 000 for 20−29-year-olds to around {D}20 000 for 50−65-year-olds.'],
                 'In this industry there is an association between salary and age group.')
 S.append(qslide('ex', 12, 'Comparing distributions across more than two groups using parallel boxplots', 'Cambridge · Example 12',
     'Use the parallel boxplots below to compare the salary distribution for workers in a certain industry across four different age groups: 20–29 years, 30–39 years, 40–49 years and 50–65 years.',
-    KI_SOCSC, st12, a12, CG + ', 2C Example 12 (pp. 126–127; boxplots redrawn; report in SOCS order)',
-    fig=pbox(EX12, 40, 140, 10, 'Salary ($’000)', w=620, row=70, lab_w=110, minor=2), figw='1fr', cls='tight zs16'))
+    KI_SOCSC, st12, a12, CG + ', 2C Example 12 (pp. 126–127; boxplots redrawn; report in SOCS order)', ans_do=d12,
+    fig=pbox(EX12, 40, 140, 10, 'Salary ($’000)', w=620, row=70, lab_w=110, minor=2), figw='.75fr', cls='tight zs16 zchips w12x'))
 st12y, a12y = rep(['In relation to shape, the distribution of price is positively skewed in locations further from a city in NSW and approximately symmetrical in the inner suburbs.', None,
                    'In relation to centre, the median price increases as the location is closer to a city in NSW.', 'In relation to spread, the range and IQR of price tends to be larger in locations closer to a city in NSW.'],
                   'The parallel boxplots show that price and location are associated. The closer a 3-bedroom house is to a city in NSW, the higher the price of the house.')
@@ -217,6 +230,13 @@ coursework('2C', 'Coursework · Exercise 2C', [('Cambridge Exercise 2C', 'Q1–1
            'Exercise 2C: Numerical and categorical', CG + ', Exercise 2C; Chapter 2 workbook practice questions')
 
 LESSON_CSS = r'''
+.zpart.ztplw{border:2.5px solid #000;padding:6px 10px;margin-bottom:8px}
+.ztplw .ztph{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#555}
+.ztplw .zrep{border:none;padding:2px 0;font-size:13.5px;line-height:1.3;background:none}
+.ztplw .ztl{margin:2px 0}
+.slide.zchips .zw .st.final{margin-top:4px!important}.slide.zchips .ztplw{margin-bottom:4px;padding:4px 8px}.slide.zchips .zw .st.zfl{font-size:14px!important}
+.zcalc{font-size:16px;color:#d00000;margin-top:10px;line-height:1.4}.slide.w12x .ztplw .zrep{font-size:12.5px;line-height:1.25}
+.zpart.zfl0{display:none}.slide.zchips .zw{flex-flow:row wrap;align-content:flex-start}.slide.zchips .zw>*{flex:0 0 100%}.slide.zchips .zw>.st.zfl{flex:0 0 auto}.slide.z .zw .st.zfl{display:inline-block!important;margin:0 10px 0 0!important;font-size:16px!important}
 .slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:15.5px!important;line-height:1.3!important;margin:2px 0!important}
 
 .ztab.zsm2{font-size:15px}.ztab.zsm2 td,.ztab.zsm2 th{padding:1px 6px}
@@ -228,4 +248,4 @@ LESSON_CSS = r'''
 .zrep.zhid .zrb>*{opacity:0;transition:opacity .4s}.zrep.zhid .zrb.on>*{opacity:1}
 .zb2b{font-size:22px}
 '''
-build('S7-slides.html', '12MAG S7 · Investigating the association between a numerical and a categorical variable · Slides', css=LESSON_CSS)
+build('S7-slides.html', '12MAG S7 · Investigating the association between a numerical and a categorical variable · Slides', css=LESSON_CSS + DN_CSS)

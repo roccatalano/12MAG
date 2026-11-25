@@ -15,6 +15,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'l06'))
 from lib.deck import *
 from lib.cat import *
 from lib.assoc import *
+from ch2_dn import donow, DN_CSS
+import lib.deck as _dk; _dk.AUTO_ASK = True
 from figs import INC, CO2, GRADE, LECT, AGEGRP, AGE, HT, corr, rcloud
 FOOT = [(172, 24), (172, 22), (177, 28), (165, 20), (176, 28), (155, 25), (166, 22), (166, 30), (182, 32), (160, 26), (153, 22), (177, 28), (172, 26), (173, 25), (185, 40), (159, 24)]
 lesson('2F The correlation coefficient r')
@@ -42,9 +44,10 @@ LI = ['To introduce Pearson’s correlation coefficient r as a measure of the st
       'To be able to classify the strength of a linear association as weak, moderate or strong based on the value of Pearson’s correlation coefficient r.']
 SC = ['I can use technology to determine the value of the correlation coefficient r.',
       'I can classify the strength of a linear association as weak, moderate or strong based on the value of the correlation coefficient r.']
-SEQ = ['CFAT 1.2.2 (20 minutes, 2C–2D)', 'Activating prior knowledge', 'Key ideas and formulas', 'What r measures', 'Classifying r · Example 16', 'CAS: finding r', 'Exit task', 'Check-in and coursework']
+SEQ = ['CFAT 1.2.2 (20 minutes, 2C–2D)', 'Do Now: four VCAA questions', 'Activating prior knowledge', 'Key ideas and formulas', 'What r measures', 'Classifying r · Example 16', 'CAS: finding r', 'Exit task', 'Check-in and coursework']
 overview('2F', LI, SC, SEQ, CG + ', 2F Learning intentions; success criteria from the planner card', cols='1.15fr 1fr .85fr')
 cfat('CFAT 1.2.2', 'Numerical vs categorical variables, scatterplots', '2C–2D', 16)
+donow(9)
 
 # ---- APK
 FS = scat('a1s', FOOT, (150, 190, 10), (15, 45, 5), 'height (cm)', 'foot length (cm)', w=440, h=300, r=5)
@@ -100,16 +103,6 @@ S.append(qslide('ex', 16, 'Classifying the strength of a linear association', 'C
            ('c', '<i>r</i> = 0.992', ['The value 0.992 is more than 0.75 and less than 1. That is, 0.75 ≤ <i>r</i> ≤ 1'], 'strong, positive', 'hr:w16:0'),
            ('d', '<i>r</i> = −0.159', ['The value −0.159 is more than −0.25 and less than 0.25. That is, −0.25 &lt; <i>r</i> &lt; 0.25'], 'no association', 'hr:w16:3')],
     fig=strt('w16'), figw='.75fr', cls='tight zs16'))
-YT = ('<table class="ztab zsm2"><tr><th><i>grade</i> (%)</th>' + ''.join(f'<td>{g}</td>' for g in GRADE) + '</tr><tr><th><i>lectures attended</i></th>' + ''.join(f'<td>{l}</td>' for l in LECT) + '</tr></table>')
-S.append(qslide('yt', 16, 'Calculating and interpreting r', 'Edrolo 2D WE1',
-    'A survey followed the study habits of a group of first-year uni students with the aim of predicting their <i>grade</i>, as a percentage, from the number of <i>lectures attended</i>. The results are shown in the following table.' + YT,
-    'Check: numerical, linear, no outliers → then use <i>r</i>', [], None, ED + ', 2D Worked example 1 (pp. 146–148). Working by teacher.',
-    parts=[('a', 'Is the Pearson correlation coefficient, <i>r</i>, an appropriate statistic for this data set?', ['RV <i>grade</i>, EV <i>lectures attended</i>; the scatterplot shows no curve: linear and numerical.'],
-            'Yes, the Pearson correlation coefficient is an appropriate statistic for this data set.'),
-           ('b', 'Determine the value of the correlation coefficient. Give the value correct to two decimal places.', [f'CAS (X: lectures, Y: grade): <i>r</i> = {corr(LECT, GRADE):.4f}…'], '<i>r</i> = 0.85'),
-           ('c', 'If possible, describe the association between the variables in terms of strength, direction, and form.', [], 'Strong, positive, linear association (0.75 ≤ 0.85 ≤ 1; 0.85 is positive)')],
-    fig=scat('y16s', list(zip(LECT, GRADE)), (0, 12, 2), (40, 100, 10), 'lectures attended', 'grade (%)', w=440, h=300, r=5), figw='.85fr', cls='tight zs16'))
-
 # ---- CAS
 IT = ('<table class="ztab zsm2"><tr><th>Income ($’000)</th>' + ''.join(f'<td>{x}</td>' for x in INC) + '</tr><tr><th>CO<sub>2</sub> (tonnes)</th>' + ''.join(f'<td>{x}</td>' for x in CO2) + '</tr></table>')
 S.append(qslide('cas', '', 'Finding the correlation coefficient r', 'Cambridge · 2F CAS 2',
@@ -118,6 +111,16 @@ S.append(qslide('cas', '', 'Finding the correlation coefficient r', 'Cambridge �
     'Linear Regression gives <i>r</i> (and <i>r</i>²)', ['Enter <b>income</b> (x) and <b>co2</b> (y).', 'Linear Regression (a + bx) → read <i>r</i>.'],
     f'<i>r</i> = {corr(INC, CO2):.4f}… = <b>0.82</b> (2 d.p.): a strong positive linear association.', CG + ', 2F CAS 2 (pp. 142–143). CAS steps: planner CAS guide (correlation-r).',
     fig=casbox('correlation-r'), figw='1.2fr'))
+
+YT = ('<table class="ztab zsm2"><tr><th><i>grade</i> (%)</th>' + ''.join(f'<td>{g}</td>' for g in GRADE) + '</tr><tr><th><i>lectures attended</i></th>' + ''.join(f'<td>{l}</td>' for l in LECT) + '</tr></table>')
+S.append(qslide('yt', 'CAS', 'Calculating and interpreting r', 'Edrolo 2D WE1',
+    'A survey followed the study habits of a group of first-year uni students with the aim of predicting their <i>grade</i>, as a percentage, from the number of <i>lectures attended</i>. The results are shown in the following table.' + YT,
+    'Check: numerical, linear, no outliers → then use <i>r</i>', [], None, ED + ', 2D Worked example 1 (pp. 146–148). Working by teacher.',
+    parts=[('a', 'Is the Pearson correlation coefficient, <i>r</i>, an appropriate statistic for this data set?', ['RV <i>grade</i>, EV <i>lectures attended</i>; the scatterplot shows no curve: linear and numerical.'],
+            'Yes, <i>r</i> is appropriate.'),
+           ('b', 'Determine the value of the correlation coefficient. Give the value correct to two decimal places.', [f'CAS (X: lectures, Y: grade): <i>r</i> = {corr(LECT, GRADE):.4f}…'], '<i>r</i> = 0.85'),
+           ('c', 'If possible, describe the association between the variables in terms of strength, direction, and form.', [], 'Strong (0.85 ≥ 0.75), positive (0.85 &gt; 0), linear association')],
+    fig=scat('y16s', list(zip(LECT, GRADE)), (0, 12, 2), (40, 100, 10), 'lectures attended', 'grade (%)', w=440, h=300, r=5), figw='.65fr', cls='tight zs16'))
 
 # ---- exit
 EX = ('<table class="ztab zsm2"><tr><th></th>' + ''.join(f'<th>{g}</th>' for g in AGEGRP) + '</tr><tr><th><i>Mean age</i> (years)</th>' + ''.join(f'<td>{a}</td>' for a in AGE)
@@ -145,4 +148,4 @@ LESSON_CSS = r'''
 .zgal7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
 .slide.z .st.zgi{text-align:center;font-size:17px;margin:0!important}
 '''
-build('S9-slides.html', '12MAG S9 · Strength of a linear relationship: the correlation coefficient · Slides', css=LESSON_CSS)
+build('S9-slides.html', '12MAG S9 · Strength of a linear relationship: the correlation coefficient · Slides', css=LESSON_CSS + DN_CSS)
