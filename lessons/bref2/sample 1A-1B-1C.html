@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#000}
+.pg{width:210mm;height:297mm;display:flex;flex-direction:column}
+.card{height:148.5mm;padding:7mm 9mm 6mm;border-bottom:1px dashed #888;position:relative;overflow:hidden;font-size:9.6pt;line-height:1.32}
+.card:last-child{border-bottom:none}
+.hd{display:flex;align-items:baseline;gap:3mm;border-bottom:1.6px solid #000;padding-bottom:1.2mm;margin-bottom:2.6mm}
+.hd .c{font-size:15pt;font-weight:bold}.hd .t{font-size:12.5pt;font-weight:bold}.hd .s{margin-left:auto;font-size:8pt;color:#555}
+h3{font-size:10.2pt;margin:2.6mm 0 1mm}
+h3:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.f{text-align:center;font-size:11.5pt;margin:1.4mm 0;font-family:"Times New Roman",serif}
+.f i{font-family:"Times New Roman",serif}
+.key{background:#e8e8e8;padding:1.6mm 2.6mm;margin:2mm 0;border-left:2.2px solid #000}
+.key b:first-child{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.6mm}
+.tpl{border:1.4px solid #000;padding:1.6mm 2.6mm;margin:1.6mm 0}
+.tpl .l{font-size:8pt;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.6mm}
+.bl{display:inline-block;min-width:14mm;border-bottom:1px solid #000}
+table.t{border-collapse:collapse;margin:1mm auto;font-size:9pt}
+table.t th,table.t td{border:1px solid #000;padding:.6mm 2.2mm;text-align:center}
+table.t th{background:#e8e8e8}
+ol,ul{margin:.6mm 0 .6mm 5mm;padding:0}li{margin:.4mm 0}
+.sm{font-size:8.4pt;color:#333}
+svg{display:block;margin:1mm auto}
+
+.full{height:297mm;padding:9mm 11mm 8mm;font-size:9.4pt;line-height:1.3;overflow:hidden}
+.cyc{display:flex;gap:1.2mm;margin:0 0 3mm}
+.cyc div{flex:1;border:1.3px solid #000;padding:1.2mm 1.5mm;font-size:8pt;text-align:center;position:relative;background:#fff}
+.cyc div b{display:block;font-size:9pt}
+.cyc div.on{background:#000;color:#fff}
+.cyc div:not(:last-child)::after{content:"▶";position:absolute;right:-3.4mm;top:50%;transform:translateY(-50%);font-size:8pt;color:#000;z-index:2}
+.step{display:grid;grid-template-columns:24mm 1fr;gap:4mm;border-top:1.2px solid #000;padding:2.2mm 0}
+.step .n{font-weight:bold;font-size:10.5pt}.step .n span{display:block;font-size:8pt;font-weight:normal;color:#444}
+.ex{font-size:8.4pt;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;color:#444;margin:.6mm 0}
+.chips{display:flex;flex-wrap:wrap;gap:1mm}.chips span{border:1px solid #000;padding:0 1.6mm;font-size:8.5pt}
+.cas{border:1.6px solid #000;padding:2mm 3mm;margin-top:2mm}
+.cas h3{margin:0 0 1.5mm}
+.scr{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.scr .s{font-size:8.4pt}.scr .s b{display:block}
+.mock{font-size:7pt;color:#666;text-align:right;margin-top:1mm}
+
+.qbox{border:1.6px solid #000;padding:2.2mm 3mm;margin-bottom:2.4mm;font-size:9pt}
+.qbox .qh{display:flex;justify-content:space-between;font-weight:bold;font-size:9.4pt;margin-bottom:1mm}
+.oy{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:.2mm 5mm;margin:1mm 0 1mm 4mm;font-size:8.8pt}
+.side{border-left:1.2px solid #000;padding-left:3mm}
+.tip{border:1.2px dashed #000;padding:1.4mm 2.4mm;margin:1.6mm 0;font-size:8.6pt}
+.tip b:first-child{display:block;font-size:7.8pt;text-transform:uppercase;letter-spacing:.4px}
+.sd{font-size:8.4pt;background:#e8e8e8;padding:1.4mm 2.4mm;margin-bottom:2mm}
+.sd b{display:block;font-size:7.8pt;text-transform:uppercase;letter-spacing:.4px}
+.pt{display:grid;grid-template-columns:1fr 52mm;gap:4mm;border-top:1.2px solid #000;padding:1.4mm 0}
+.full.v3{font-size:9pt;padding-top:7mm;padding-bottom:4mm}.v3 .pt{padding:1mm 0}.v3 .sd{margin-bottom:1.4mm}.v3 .oy{grid-template-columns:repeat(10,auto);gap:.2mm 3.4mm}.v3 .qbox table.t{display:inline-table;vertical-align:top}.v3 .cas svg{width:128px;height:auto}
+.pt .h{font-weight:bold;font-size:10pt;margin-bottom:.8mm}
+.ans{font-weight:bold}
+</style></head><body><div class="pg"><div class="card"><div class="hd"><span class="c">1A</span><span class="t">Types of data</span><span class="s">Chapter 1 · Data analysis</span></div><svg width="300" height="120" viewBox="0 0 300 120" font-size="11" font-family="Arial">
+<rect x="110" y="2" width="80" height="22" fill="#e8e8e8" stroke="#000"/><text x="150" y="17" text-anchor="middle" font-weight="bold">Data</text>
+<line x1="150" y1="24" x2="70" y2="44" stroke="#000"/><line x1="150" y1="24" x2="230" y2="44" stroke="#000"/>
+<rect x="20" y="44" width="100" height="22" fill="#fff" stroke="#000"/><text x="70" y="59" text-anchor="middle" font-weight="bold">Categorical</text>
+<rect x="180" y="44" width="100" height="22" fill="#fff" stroke="#000"/><text x="230" y="59" text-anchor="middle" font-weight="bold">Numerical</text>
+<line x1="70" y1="66" x2="35" y2="86" stroke="#000"/><line x1="70" y1="66" x2="105" y2="86" stroke="#000"/>
+<line x1="230" y1="66" x2="195" y2="86" stroke="#000"/><line x1="230" y1="66" x2="265" y2="86" stroke="#000"/>
+<text x="35" y="99" text-anchor="middle">nominal</text><text x="105" y="99" text-anchor="middle">ordinal</text>
+<text x="195" y="99" text-anchor="middle">discrete</text><text x="265" y="99" text-anchor="middle">continuous</text>
+<text x="35" y="113" text-anchor="middle" font-size="9" fill="#444">no order</text><text x="105" y="113" text-anchor="middle" font-size="9" fill="#444">has an order</text>
+<text x="195" y="113" text-anchor="middle" font-size="9" fill="#444">counted</text><text x="265" y="113" text-anchor="middle" font-size="9" fill="#444">measured</text></svg>
+<div class="cols"><div>
+<b>Categorical</b>: sorts into groups.<br>
+<b>Nominal</b>: no order (eye colour, postcode).<br><b>Ordinal</b>: natural order (shirt size S/M/L, rating).
+</div><div>
+<b>Numerical</b>: a quantity.<br>
+<b>Discrete</b>: counted (number of pets).<br><b>Continuous</b>: measured (height, time, age).
+</div></div>
+<div class="key"><b>Not sure?</b>Can you average it? No → categorical. Numbers that are only labels (postcodes, codes 1 = yes) are categorical.<br>
+Recorded in groups (‘under 60 kg’, ‘60–80 kg’) → ordinal.</div></div><div class="card"><div class="hd"><span class="c">1B</span><span class="t">Displaying and describing categorical data</span><span class="s">Chapter 1 · Data analysis</span></div>
+<div class="cols"><div>
+<h3>Frequency table</h3>
+<b>Frequency</b> = the count: how many in each category. The frequencies add to the total.<br>
+<b>% frequency</b> = that count as a share of the total:
+<div class="f">% frequency = <span style="display:inline-block;vertical-align:middle;text-align:center"><span style="display:block;border-bottom:1px solid #000;padding:0 2px">frequency</span><span style="display:block">total</span></span> × 100%</div>
+<table class="t"><tr><th>Rating</th><th>Frequency</th><th>% frequency</th></tr><tr><td>bad</td><td>8</td><td>40</td></tr><tr><td>ok</td><td>8</td><td>40</td></tr><tr><td>good</td><td>4</td><td>20</td></tr><tr><th>Total</th><th>20</th><th>100</th></tr></table>
+<div class="sm">% column adds to 100 (99.9 or 100.1 is rounding).</div>
+</div><div>
+<h3>Mode</h3>The <b>modal category</b> is the most common one: tallest bar, longest segment.
+<div style="display:flex;gap:1mm"><svg width="150" height="118" viewBox="0 0 150 118" font-size="9" font-family="Arial">
+<line x1="30" y1="6" x2="30" y2="96" stroke="#000"/><line x1="30" y1="96" x2="145" y2="96" stroke="#000"/>
+<text x="26" y="99" text-anchor="end">0</text><text x="26" y="54" text-anchor="end">20</text><text x="26" y="9" text-anchor="end">40</text>
+<rect x="40" y="24" width="24" height="72" fill="#bbb" stroke="#000"/><rect x="75" y="24" width="24" height="72" fill="#bbb" stroke="#000"/><rect x="110" y="60" width="24" height="36" fill="#bbb" stroke="#000"/>
+<text x="52" y="107" text-anchor="middle">bad</text><text x="87" y="107" text-anchor="middle">ok</text><text x="122" y="107" text-anchor="middle">good</text>
+<text x="10" y="56" transform="rotate(-90 10 56)" text-anchor="middle">%</text><text x="88" y="117" text-anchor="middle">gaps between bars</text></svg><svg width="150" height="118" viewBox="0 0 150 118" font-size="9" font-family="Arial">
+<line x1="30" y1="6" x2="30" y2="96" stroke="#000"/><line x1="30" y1="96" x2="100" y2="96" stroke="#000"/>
+<text x="26" y="99" text-anchor="end">0</text><text x="26" y="54" text-anchor="end">50</text><text x="26" y="9" text-anchor="end">100</text>
+<rect x="45" y="60" width="40" height="36" fill="#fff" stroke="#000"/><rect x="45" y="24" width="40" height="36" fill="#bbb" stroke="#000"/><rect x="45" y="6" width="40" height="18" fill="#555" stroke="#000"/>
+<text x="65" y="81" text-anchor="middle">40%</text><text x="65" y="45" text-anchor="middle">40%</text><text x="65" y="18" text-anchor="middle" fill="#fff">20%</text>
+<rect x="106" y="10" width="8" height="8" fill="#555" stroke="#000"/><text x="117" y="17">good</text>
+<rect x="106" y="24" width="8" height="8" fill="#bbb" stroke="#000"/><text x="117" y="31">ok</text>
+<rect x="106" y="38" width="8" height="8" fill="#fff" stroke="#000"/><text x="117" y="45">bad</text>
+<text x="10" y="56" transform="rotate(-90 10 56)" text-anchor="middle">%</text><text x="65" y="110" text-anchor="middle">one 100% bar</text></svg></div>
+<div class="sm"><b>Bar chart</b>: gaps between bars; ordinal → keep the order.<br><b>Segmented bar chart</b>: one 100% bar; read a segment as top − bottom.</div>
+</div></div>
+<div class="tpl"><div class="l">Report template</div>The <span class="bl">&nbsp;variable&nbsp;</span> of <span class="bl">&nbsp;number&nbsp;</span> <span class="bl">&nbsp;individuals&nbsp;</span> were classified as <span class="bl">&nbsp;categories&nbsp;</span>.
+The majority / most, <span class="bl">&nbsp;%&nbsp;</span>, were <span class="bl">&nbsp;modal category&nbsp;</span>. Of the rest, <span class="bl">&nbsp;%&nbsp;</span> were … and <span class="bl">&nbsp;%&nbsp;</span> were ….</div>
+<div class="sm">“Majority” only if over 50%; otherwise “most”.</div></div></div><div class="pg"><div class="card"><div class="hd"><span class="c">1C</span><span class="t">Displaying and describing numerical data</span><span class="s">Chapter 1 · Data analysis</span></div>
+<div class="cols" style="grid-template-columns:1fr 1fr"><div>
+<h3>Grouped frequency table</h3>
+5–15 equal intervals, no gaps, no overlaps. 30–&lt;35 means at least 30 but less than 35.
+<h3>Histogram</h3>
+Bars <b>touch</b>; one bar per interval; frequency (or %) up.
+</div><div><svg width="160" height="108" viewBox="0 0 160 108" font-size="8" font-family="Arial"><rect x="30" y="77" width="22" height="9" fill="#bbb" stroke="#000"/><rect x="52" y="32" width="22" height="54" fill="#bbb" stroke="#000"/><rect x="74" y="14" width="22" height="72" fill="#bbb" stroke="#000"/><rect x="96" y="41" width="22" height="45" fill="#bbb" stroke="#000"/><rect x="118" y="59" width="22" height="27" fill="#bbb" stroke="#000"/><line x1="30" y1="86" x2="146" y2="86" stroke="#000"/><line x1="30" y1="10" x2="30" y2="86" stroke="#000"/><text x="30" y="97" text-anchor="middle">30</text><text x="52" y="97" text-anchor="middle">35</text><text x="74" y="97" text-anchor="middle">40</text><text x="96" y="97" text-anchor="middle">45</text><text x="118" y="97" text-anchor="middle">50</text><text x="140" y="97" text-anchor="middle">55</text><text x="88" y="106" text-anchor="middle">hours worked</text><text x="12" y="50" transform="rotate(-90 12 50)" text-anchor="middle">frequency</text></svg></div></div>
+<h3>Shape</h3>
+<div style="display:flex;justify-content:space-between"><svg width="112" height="84" viewBox="0 0 112 84" font-size="9" font-family="Arial"><rect x="6" y="48" width="14" height="8" fill="#bbb" stroke="#000"/><rect x="20" y="38" width="14" height="18" fill="#bbb" stroke="#000"/><rect x="34" y="22" width="14" height="34" fill="#bbb" stroke="#000"/><rect x="48" y="10" width="14" height="46" fill="#bbb" stroke="#000"/><rect x="62" y="22" width="14" height="34" fill="#bbb" stroke="#000"/><rect x="76" y="38" width="14" height="18" fill="#bbb" stroke="#000"/><rect x="90" y="48" width="14" height="8" fill="#bbb" stroke="#000"/><line x1="4" y1="56" x2="108" y2="56" stroke="#000"/><text x="56" y="68" text-anchor="middle" font-weight="bold">symmetric</text><text x="56" y="80" text-anchor="middle" fill="#444">mirror image</text></svg><svg width="112" height="84" viewBox="0 0 112 84" font-size="9" font-family="Arial"><rect x="6" y="26" width="14" height="30" fill="#bbb" stroke="#000"/><rect x="20" y="10" width="14" height="46" fill="#bbb" stroke="#000"/><rect x="34" y="22" width="14" height="34" fill="#bbb" stroke="#000"/><rect x="48" y="34" width="14" height="22" fill="#bbb" stroke="#000"/><rect x="62" y="43" width="14" height="13" fill="#bbb" stroke="#000"/><rect x="76" y="49" width="14" height="7" fill="#bbb" stroke="#000"/><rect x="90" y="53" width="14" height="3" fill="#bbb" stroke="#000"/><line x1="4" y1="56" x2="108" y2="56" stroke="#000"/><text x="56" y="68" text-anchor="middle" font-weight="bold">positively skewed</text><text x="56" y="80" text-anchor="middle" fill="#444">tail to the right →</text></svg><svg width="112" height="84" viewBox="0 0 112 84" font-size="9" font-family="Arial"><rect x="6" y="53" width="14" height="3" fill="#bbb" stroke="#000"/><rect x="20" y="49" width="14" height="7" fill="#bbb" stroke="#000"/><rect x="34" y="43" width="14" height="13" fill="#bbb" stroke="#000"/><rect x="48" y="34" width="14" height="22" fill="#bbb" stroke="#000"/><rect x="62" y="22" width="14" height="34" fill="#bbb" stroke="#000"/><rect x="76" y="10" width="14" height="46" fill="#bbb" stroke="#000"/><rect x="90" y="26" width="14" height="30" fill="#bbb" stroke="#000"/><line x1="4" y1="56" x2="108" y2="56" stroke="#000"/><text x="56" y="68" text-anchor="middle" font-weight="bold">negatively skewed</text><text x="56" y="80" text-anchor="middle" fill="#444">← tail to the left</text></svg></div>
+<div class="tpl"><div class="l">Describe: SOCS (like a sock)</div>
+<b>S</b>hape: symmetric / positively / negatively skewed · <b>O</b>utliers: none / at … · <b>C</b>entre: about … · <b>S</b>pread: from … to …</div></div></div></body></html>

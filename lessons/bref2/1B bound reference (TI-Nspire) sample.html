@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#000}
+.pg{width:210mm;height:297mm;display:flex;flex-direction:column}
+.card{height:148.5mm;padding:7mm 9mm 6mm;border-bottom:1px dashed #888;position:relative;overflow:hidden;font-size:9.6pt;line-height:1.32}
+.card:last-child{border-bottom:none}
+.hd{display:flex;align-items:baseline;gap:3mm;border-bottom:1.6px solid #000;padding-bottom:1.2mm;margin-bottom:2.6mm}
+.hd .c{font-size:15pt;font-weight:bold}.hd .t{font-size:12.5pt;font-weight:bold}.hd .s{margin-left:auto;font-size:8pt;color:#555}
+h3{font-size:10.2pt;margin:2.6mm 0 1mm}
+h3:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.f{text-align:center;font-size:11.5pt;margin:1.4mm 0;font-family:"Times New Roman",serif}
+.f i{font-family:"Times New Roman",serif}
+.key{background:#e8e8e8;padding:1.6mm 2.6mm;margin:2mm 0;border-left:2.2px solid #000}
+.key b:first-child{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.6mm}
+.tpl{border:1.4px solid #000;padding:1.6mm 2.6mm;margin:1.6mm 0}
+.tpl .l{font-size:8pt;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;margin-bottom:.6mm}
+.bl{display:inline-block;min-width:14mm;border-bottom:1px solid #000}
+table.t{border-collapse:collapse;margin:1mm auto;font-size:9pt}
+table.t th,table.t td{border:1px solid #000;padding:.6mm 2.2mm;text-align:center}
+table.t th{background:#e8e8e8}
+ol,ul{margin:.6mm 0 .6mm 5mm;padding:0}li{margin:.4mm 0}
+.sm{font-size:8.4pt;color:#333}
+svg{display:block;margin:1mm auto}
+
+.full{height:297mm;padding:9mm 11mm 8mm;font-size:9.4pt;line-height:1.3;overflow:hidden}
+.cyc{display:flex;gap:1.2mm;margin:0 0 3mm}
+.cyc div{flex:1;border:1.3px solid #000;padding:1.2mm 1.5mm;font-size:8pt;text-align:center;position:relative;background:#fff}
+.cyc div b{display:block;font-size:9pt}
+.cyc div.on{background:#000;color:#fff}
+.cyc div:not(:last-child)::after{content:"▶";position:absolute;right:-3.4mm;top:50%;transform:translateY(-50%);font-size:8pt;color:#000;z-index:2}
+.step{display:grid;grid-template-columns:24mm 1fr;gap:4mm;border-top:1.2px solid #000;padding:2.2mm 0}
+.step .n{font-weight:bold;font-size:10.5pt}.step .n span{display:block;font-size:8pt;font-weight:normal;color:#444}
+.ex{font-size:8.4pt;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;color:#444;margin:.6mm 0}
+.chips{display:flex;flex-wrap:wrap;gap:1mm}.chips span{border:1px solid #000;padding:0 1.6mm;font-size:8.5pt}
+.cas{border:1.6px solid #000;padding:2mm 3mm;margin-top:2mm}
+.cas h3{margin:0 0 1.5mm}
+.scr{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.scr .s{font-size:8.4pt}.scr .s b{display:block}
+.mock{font-size:7pt;color:#666;text-align:right;margin-top:1mm}
+</style></head><body><div class="pg"><div class="full">
+<div class="hd"><span class="c">1B</span><span class="t">Displaying and describing categorical data</span><span class="s">Chapter 1 · Data analysis · TI-Nspire</span></div>
+<div class="cyc"><div class="on"><b>1 Question</b>the variable</div><div class="on"><b>2 Collect</b>the values</div><div class="on"><b>3 Tabulate</b>frequency table</div><div class="on"><b>4 Display</b>the graph</div><div class="on"><b>5 Report</b>describe it</div></div>
+
+<div class="step"><div class="n">1 Question<span>name the variable</span></div><div>
+Ask a question about ONE variable. Say what type it is (1A).
+<div class="ex">Worked example</div><i>“How do students rate the school canteen?”</i> &nbsp;Variable: <i>rating</i> (bad, ok, good) · <b>categorical, ordinal</b></div></div>
+
+<div class="step"><div class="n">2 Collect<span>the raw values</span></div><div>
+Record one value for each person. Raw data is hard to read: we need to organise it.
+<div class="ex">Worked example · 20 students</div><div class="chips"><span>bad</span><span>bad</span><span>ok</span><span>ok</span><span>good</span><span>bad</span><span>good</span><span>ok</span><span>ok</span><span>ok</span><span>bad</span><span>ok</span><span>bad</span><span>bad</span><span>good</span><span>ok</span><span>bad</span><span>ok</span><span>good</span><span>bad</span></div></div></div>
+
+<div class="step"><div class="n">3 Tabulate<span>frequency table</span></div><div style="display:grid;grid-template-columns:1fr 1.1fr;gap:4mm"><div>
+<ol><li>List every category.</li><li>Count (tally) each one: the <b>frequency</b>.</li><li>Add the total.</li><li>Turn each count into a %.</li></ol>
+<div class="f">percentage = <span style="display:inline-block;vertical-align:middle;text-align:center"><span style="display:block;border-bottom:1px solid #000;padding:0 2px">count</span><span style="display:block">total</span></span> × 100%</div>
+<div class="sm">Check: the counts add to the total; the % add to 100.</div></div><div>
+<div class="ex">Worked example</div>
+<table class="t"><tr><th>Rating</th><th>Frequency</th><th>%</th></tr><tr><td>bad</td><td>8</td><td>8/20 × 100 = 40</td></tr><tr><td>ok</td><td>8</td><td>8/20 × 100 = 40</td></tr><tr><td>good</td><td>4</td><td>4/20 × 100 = 20</td></tr><tr><th>Total</th><th>20</th><th>100</th></tr></table></div></div></div>
+
+<div class="step"><div class="n">4 Display<span>the graph</span></div><div style="display:grid;grid-template-columns:1fr auto auto;gap:3mm;align-items:center"><div>
+<b>Bar chart</b>: one bar per category, <b>gaps</b> between bars, height = frequency or %.<br>
+<b>Segmented bar chart</b>: ONE bar to 100%, cut into the % of each category, with a key.<br>
+<span class="sm">Ordinal data: keep the categories in order (bad, ok, good).</span></div><svg width="150" height="118" viewBox="0 0 150 118" font-size="9" font-family="Arial">
+<line x1="30" y1="6" x2="30" y2="96" stroke="#000"/><line x1="30" y1="96" x2="145" y2="96" stroke="#000"/>
+<text x="26" y="99" text-anchor="end">0</text><text x="26" y="54" text-anchor="end">20</text><text x="26" y="9" text-anchor="end">40</text>
+<rect x="40" y="24" width="24" height="72" fill="#bbb" stroke="#000"/><rect x="75" y="24" width="24" height="72" fill="#bbb" stroke="#000"/><rect x="110" y="60" width="24" height="36" fill="#bbb" stroke="#000"/>
+<text x="52" y="107" text-anchor="middle">bad</text><text x="87" y="107" text-anchor="middle">ok</text><text x="122" y="107" text-anchor="middle">good</text>
+<text x="10" y="56" transform="rotate(-90 10 56)" text-anchor="middle">%</text><text x="88" y="117" text-anchor="middle">gaps between bars</text></svg><svg width="150" height="118" viewBox="0 0 150 118" font-size="9" font-family="Arial">
+<line x1="30" y1="6" x2="30" y2="96" stroke="#000"/><line x1="30" y1="96" x2="100" y2="96" stroke="#000"/>
+<text x="26" y="99" text-anchor="end">0</text><text x="26" y="54" text-anchor="end">50</text><text x="26" y="9" text-anchor="end">100</text>
+<rect x="45" y="60" width="40" height="36" fill="#fff" stroke="#000"/><rect x="45" y="24" width="40" height="36" fill="#bbb" stroke="#000"/><rect x="45" y="6" width="40" height="18" fill="#555" stroke="#000"/>
+<text x="65" y="81" text-anchor="middle">40%</text><text x="65" y="45" text-anchor="middle">40%</text><text x="65" y="18" text-anchor="middle" fill="#fff">20%</text>
+<rect x="106" y="10" width="8" height="8" fill="#555" stroke="#000"/><text x="117" y="17">good</text>
+<rect x="106" y="24" width="8" height="8" fill="#bbb" stroke="#000"/><text x="117" y="31">ok</text>
+<rect x="106" y="38" width="8" height="8" fill="#fff" stroke="#000"/><text x="117" y="45">bad</text>
+<text x="10" y="56" transform="rotate(-90 10 56)" text-anchor="middle">%</text><text x="65" y="110" text-anchor="middle">one 100% bar</text></svg></div></div>
+
+<div class="step"><div class="n">5 Report<span>describe it</span></div><div>
+Name the <b>mode</b> (the category with the highest frequency) and quote its %. If two categories tie, name both.
+<div class="tpl"><div class="l">Template</div>The majority / most of the <span class="bl">&nbsp;group&nbsp;</span> were <span class="bl">&nbsp;mode&nbsp;</span> (<span class="bl">&nbsp;&nbsp;%&nbsp;&nbsp;</span>).
+<span class="sm">“Majority” only if the % is over 50.</span></div>
+<div class="ex">Worked example</div>The canteen ratings were split: the most common ratings were bad and ok (40% each); only 20% rated it good.</div></div>
+
+<div class="cas"><h3>Do it on CAS · TI-Nspire</h3><div class="scr">
+<div class="s"><svg width="150" height="112" viewBox="0 0 150 112" font-family="Arial" font-size="8"><rect x="1" y="1" width="148" height="110" rx="4" fill="#f4f4f4" stroke="#000"/><rect x="1" y="1" width="148" height="13" rx="4" fill="#d0d0d0" stroke="#000"/><text x="6" y="10.5" font-weight="bold">Lists &amp; Spreadsheet</text><rect x="6" y="18" width="138" height="12" fill="#fff" stroke="#999"/><text x="10" y="27" font-weight="bold">A rating</text><rect x="6" y="30" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="39">1</text><text x="30" y="39">“bad”</text><rect x="6" y="42" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="51">2</text><text x="30" y="51">“bad”</text><rect x="6" y="54" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="63">3</text><text x="30" y="63">“ok”</text><rect x="6" y="66" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="75">4</text><text x="30" y="75">“ok”</text><rect x="6" y="78" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="87">5</text><text x="30" y="87">“good”</text><text x="30" y="104">⋮ 20 values</text></svg><b>1 Enter the data</b>Add Lists &amp; Spreadsheet. Name column A <i>rating</i>. Type each value in quotes: “bad”.</div>
+<div class="s"><svg width="150" height="112" viewBox="0 0 150 112" font-family="Arial" font-size="8"><rect x="1" y="1" width="148" height="110" rx="4" fill="#f4f4f4" stroke="#000"/><rect x="1" y="1" width="148" height="13" rx="4" fill="#d0d0d0" stroke="#000"/><text x="6" y="10.5" font-weight="bold">Frequency table</text><rect x="6" y="18" width="138" height="12" fill="#fff" stroke="#999"/><text x="10" y="27" font-weight="bold">C value</text><text x="80" y="27" font-weight="bold">D frequency</text><rect x="6" y="30" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="39">bad</text><text x="80" y="39">8</text><rect x="6" y="42" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="51">good</text><text x="80" y="51">4</text><rect x="6" y="54" width="138" height="12" fill="#fff" stroke="#ccc"/><text x="10" y="63">ok</text><text x="80" y="63">8</text><text x="10" y="80" fill="#444">Menu › Data › Frequency Table</text><text x="10" y="92" fill="#444">Data list: rating</text></svg><b>2 Frequency table</b>Click in column C. Menu › Data › Frequency Table. Data list: <i>rating</i> → OK.</div>
+<div class="s"><svg width="150" height="112" viewBox="0 0 150 112" font-family="Arial" font-size="8"><rect x="1" y="1" width="148" height="110" rx="4" fill="#f4f4f4" stroke="#000"/><rect x="1" y="1" width="148" height="13" rx="4" fill="#d0d0d0" stroke="#000"/><text x="6" y="10.5" font-weight="bold">Data &amp; Statistics</text><line x1="24" y1="20" x2="24" y2="92" stroke="#000"/><line x1="24" y1="92" x2="144" y2="92" stroke="#000"/><rect x="32" y="28" width="26" height="64" fill="#bbb" stroke="#000"/><text x="45" y="102" text-anchor="middle">bad</text><rect x="70" y="60" width="26" height="32" fill="#bbb" stroke="#000"/><text x="83" y="102" text-anchor="middle">good</text><rect x="108" y="28" width="26" height="64" fill="#bbb" stroke="#000"/><text x="121" y="102" text-anchor="middle">ok</text><text x="84" y="110" text-anchor="middle" font-weight="bold">rating</text></svg><b>3 Bar chart</b>Add Data &amp; Statistics. Click the horizontal axis and choose <i>rating</i>: a bar chart appears.</div>
+</div><div class="mock">Screens drawn as a mock-up: real screenshots to be added.</div></div>
+</div></div></body></html>

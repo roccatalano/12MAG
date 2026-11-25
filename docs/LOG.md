@@ -501,3 +501,7 @@ Chapter 3 revision booklet + solutions built (`tools/revision/ch3/`, 16 pages ea
 - `lib/deck.py`: `AUTO_ASK` (S7–S11 on) puts the final ask of a question on its own line; MC without a % no longer needs OPTDIST.
 - S7 Examples 9–12: SOCS report template shown first, filled line by line. S10 Examples 17–21: formula first, r² sentence template filled. S9 You try 16 moved after the CAS slide (as on G:).
 - Workbook 2A–2B worksheet matches the S6 slides (APK 2 a–f, written You trys 1, 4, 6, Example/You try 2 parts b–c, Example 3 axes, You try sentences). Ch2 slides + workbook copied to AOS 1\Chapter 2 on G:.
+
+## 25 Nov 2026 (evening): bound reference v2, Chapter 1
+- New builder `tools/bref2/build.py ch1` (replaces tools/bref for Ch 1): each subchapter = our own summary box (key ideas, formulas, templates, diagrams drawn to match their data) + Cambridge yellow key-idea boxes + Cambridge worked examples, cropped verbatim from the PDF at 200 dpi (`tools/bref2/img/ch1/`), inside a 185 × 265 mm dashed cut-out on A4. No CAS (Rocco: CAS needs a rethink). Cards run 1–3 pages.
+- Saved to G: `AOS 1\Chapter 1\Bound reference\` (1A–1I + `Ch1 bound reference (all).pdf`). Print at Actual size.
