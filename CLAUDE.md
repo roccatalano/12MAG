@@ -40,7 +40,7 @@ Every "describe" answer (and later "compare") uses **SOCS, like a sock**, in thi
 - **S**hape: The distribution is symmetric / positively skewed / negatively skewed.
 - **O**utliers: There are no outliers / is an outlier at … / are outliers at … (present or not: goes with the shape).
 - **C**entre: The distribution is centred at <value>, the median / mean / mode (median is unaffected by outliers).
-- **S**pread: The range / IQR is <value> (IQR is unaffected by outliers). Optional: Most values lie between a and b.
+- **S**pread (Rocco, 26 Nov): The middle 50% of values spread from <Q1> (Q1) to <Q3> (Q3), an IQR of <value>. The range is <value>. (IQR is unaffected by outliers.) Centre always names the measure: "centred at <value>, the median".
 Textbook solutions are set out in SOCS order (say so in the source line). Worksheets and bound reference cards use the same template.
 
 ## The planner card is the basis (Rocco, 15 Nov)

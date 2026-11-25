@@ -505,3 +505,8 @@ Chapter 3 revision booklet + solutions built (`tools/revision/ch3/`, 16 pages ea
 ## 25 Nov 2026 (evening): bound reference v2, Chapter 1
 - New builder `tools/bref2/build.py ch1` (replaces tools/bref for Ch 1): each subchapter = our own summary box (key ideas, formulas, templates, diagrams drawn to match their data) + Cambridge yellow key-idea boxes + Cambridge worked examples, cropped verbatim from the PDF at 200 dpi (`tools/bref2/img/ch1/`), inside a 185 × 265 mm dashed cut-out on A4. No CAS (Rocco: CAS needs a rethink). Cards run 1–3 pages.
 - Saved to G: `AOS 1\Chapter 1\Bound reference\` (1A–1I + `Ch1 bound reference (all).pdf`). Print at Actual size.
+
+## 26 Nov 2026: bound reference v3, Chapter 1 (approved style)
+- Builders: `tools/bref3/ch1.py` (styles, diagrams, fonts), `ch1_subs.py` (1A–1I pages), `ch1_cas.py` (CAS pages). One page per subchapter: our summary (content from Cambridge, Study Design, slide templates and the handwritten GenMathNotesFINAL notes now in 02 Sources\Bound references) + that subchapter's Cambridge worked examples; FORMULA boxes, TEMPLATE boxes (SOCS with the 26 Nov spread wording), grey tip boxes; AoS 1 blue; 185 × 265 mm cut-out.
+- CAS pages: Cambridge CAS 1–4 boxes (1C histogram, 1E log histogram, 1F mean and sd, 1G boxplot), TI-Nspire and ClassPad versions.
+- G: `AOS 1\Chapter 1 [Step Up]\Bound Reference\`: each subchapter PDF, each CAS PDF, and `Ch1 bound reference (TI-Nspire).pdf` / `(ClassPad).pdf` (13 pages: subchapters with their CAS pages slotted in). Supersedes tools/bref and tools/bref2.
