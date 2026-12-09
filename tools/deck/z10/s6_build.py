@@ -154,6 +154,34 @@ SV_SEG = sv_seg('place of residence')
 SV_BOX = sv_box('type of vehicle', ('car', 'bus'), 'time to work (minutes)')
 SV_SCA = sv_sca('hours studied', 'test score (%)')
 BVP = lambda c, h, ex, disp, svg: f'<div class="bvp {c}">' + st(f'<div class="bvph"><b>{h}</b><span>{ex}</span></div>') + st(f'<div class="bvar">↓</div><div class="bvpg"><em>{disp}</em>{svg}</div>') + '</div>'
+# ---- Drag-and-drop sort slides (Rocco, 9 Dec; modelled on his 10MAG L03 stem-and-leaf drag). Pairs verbatim from Mathspace 2.01.
+DDJS = r"""<script>(function(){if(window.zdd)return;window.zdd=1;
+function sc(el){var s=el.closest('.slide');return s?s.getBoundingClientRect().width/s.offsetWidth||1:1}
+function dragify(c,onDrop){var sx,sy,d=false;c.style.touchAction='none';
+ c.addEventListener('pointerdown',function(e){d=true;sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId);c.style.transition='none';c.style.zIndex=50;c.classList.add('up');e.stopPropagation();e.preventDefault()});
+ c.addEventListener('pointermove',function(e){if(!d)return;var k=sc(c);c.style.transform='translate('+(e.clientX-sx)/k+'px,'+(e.clientY-sy)/k+'px)'});
+ c.addEventListener('pointerup',function(e){if(!d)return;d=false;c.classList.remove('up');c.style.visibility='hidden';var h=document.elementFromPoint(e.clientX,e.clientY);c.style.visibility='';c.style.zIndex='';
+  if(!onDrop(h&&h.closest('.ddbin'))){c.style.transition='transform .35s ease';c.style.transform='';c.classList.add('shake');setTimeout(function(){c.classList.remove('shake')},600)}});
+ c.addEventListener('click',function(e){e.stopPropagation()})}
+function init(w){var D=JSON.parse(w.dataset.items),ev=w.dataset.kind=='ev',pile=w.querySelector('.ddpile'),fb=w.querySelector('.ddfb'),n=0,left=0;
+ function chip(t,k,bin){var c=document.createElement('div');c.className='ddchip '+k;c.textContent=t;bin.querySelector('.ddin').appendChild(c)}
+ function say(ok,t){fb.className='ddfb '+(ok?'ok':'no');fb.textContent=t}
+ function next(){pile.innerHTML='';if(n>=D.length){say(true,'All sorted!');return}var it=D[n],card=document.createElement('div');card.className='ddcard';
+  if(!ev){card.innerHTML='<b>'+it.a+'</b><i>and</i><b>'+it.b+'</b>';dragify(card,function(bin){if(!bin)return false;if(bin.dataset.k==it.k){chip(it.a+' · '+it.b,it.k,bin);say(true,'✔ '+it.why);n++;next();return true}say(false,'✗ Not that one. What type is each variable?');return false})}
+  else{card.innerHTML='<i>Drag each variable to EV or RV</i>';left=2;[it.a,it.b].forEach(function(v){var c=document.createElement('div');c.className='ddv';c.textContent=v;card.appendChild(c);
+   dragify(c,function(bin){if(!bin)return false;var want=(v==it.ev)?'ev':'rv';if(bin.dataset.k==want){c.remove();chip(v,want,bin);say(true,'✔ '+(want=='ev'?v+' explains the other':v+' responds'));if(--left==0){n++;next()}return true}say(false,'✗ Which one depends on the other?');return false})})}
+  pile.appendChild(card)}
+ w.querySelector('.ddrs').addEventListener('click',function(e){e.stopPropagation();n=0;w.querySelectorAll('.ddin').forEach(function(x){x.innerHTML=''});fb.className='ddfb';fb.textContent=w.dataset.hint;next()});
+ w.addEventListener('pointerdown',function(e){e.stopPropagation()});w.addEventListener('click',function(e){e.stopPropagation()});
+ fb.textContent=w.dataset.hint;next()}
+function go(){document.querySelectorAll('.dd').forEach(init)}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>"""
+import json as _json
+def dd(kind, items, bins, hint):
+    b = ''.join(f'<div class="ddbin {k}" data-k="{k}"><div class="ddh">{h}</div>{sk}<div class="ddin"></div></div>' for k, h, sk in bins)
+    return (DDJS + f'<div class="dd ix dd{kind}" data-kind="{kind}" data-hint="{hint}" data-items=\'{_json.dumps(items, ensure_ascii=False)}\'>'
+            + '<div class="ddtop"><div class="ddpile"></div><div class="ddfb"></div><button class="ddrs">Reset</button></div>'
+            + f'<div class="ddbins">{b}</div></div>')
 S.append(nl_slide('Bivariate data: three kinds',
     '<b>Bivariate data</b>: two variables recorded for each person. The pair of variable types decides the display.',
     '<div class="bv3">'
@@ -162,6 +190,17 @@ S.append(nl_slide('Bivariate data: three kinds',
     + BVP('bvgr', 'Two numerical', 'hours studied and test score', 'scatterplot', SV_SCA)
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
+S.append(nl_slide('Which graph?',
+    'Drag each pair of variables to the graph that suits it.',
+    dd('g', [dict(a='Gender', b='Music preference', k='sy', why='two categorical: segmented bar chart'),
+             dict(a='Day of the week', b='Petrol prices', k='sb', why='one of each: parallel boxplots'),
+             dict(a='Amount of fertiliser used on a plant (g)', b='Height of the plant (cm)', k='sg', why='two numerical: scatterplot'),
+             dict(a='Age of car', b='Car’s value', k='sg', why='two numerical: scatterplot'),
+             dict(a='Speed of the wind', b='Height of the kite', k='sg', why='two numerical: scatterplot'),
+             dict(a='Number of soft drinks consumed per week', b='Number of fillings in students’ teeth', k='sg', why='two numerical: scatterplot')],
+       [('sy', 'segmented bar chart', '<div class="ddsk">' + SV_SEG + '</div>'), ('sb', 'parallel boxplots', '<div class="ddsk">' + SV_BOX + '</div>'), ('sg', 'scatterplot', '<div class="ddsk">' + SV_SCA + '</div>')],
+       'Drag the card to a graph.'),
+    'Mathspace U3&amp;4, 2.01 Response and explanatory variables, Example 2 and Q4, 9, 12, 14, 15 (variable pairs). Working by teacher.'))
 KI_BIV = '<div class="kf">Measured → numerical</div><div class="kx"><b>Grouped</b> → categorical<br>(even with number codes)</div>'
 _bare = lambda v: _re.sub(r'<rect x="245"[^>]*/>', '', _re.sub(r'<text[^>]*>.*?</text>', '', v)).replace('viewBox="0 0 300 185"', 'viewBox="40 0 250 150"')
 def twos(kind, num, title, pill, stem, parts, src):
@@ -192,15 +231,25 @@ twos('yt', 1, 'Identifying associations as categorical or numerical', 'Written f
 S.append(nl_slide('Explanatory and response variables',
     'In bivariate data one variable usually <b>explains</b> the other.',
     '<div class="ev3">'
-    + st('<div class="bvph evb"><b>Explanatory variable (EV)</b><span>the cause or predictor</span></div>')
-    + '<div class="evmid">' + st('<div class="evarr"><span>a change in the <b class="cE">EV</b></span><svg viewBox="0 0 200 24"><path d="M4 12H186" stroke="#1d2b53" stroke-width="4"/><path d="M182 3L198 12L182 21Z" fill="#1d2b53"/></svg><span>explains a change in the <b class="cR">RV</b></span></div>')
-    + st('<div class="evtest"><b>The test</b>Does <i>test score</i> depend on <i>hours studied</i>? <b class="zok2">✓</b><br>Does <i>hours studied</i> depend on <i>test score</i>? <b class="zno2">✗</b></div>') + '</div>'
-    + st('<div class="bvph evr"><b>Response variable (RV)</b><span>the outcome</span></div>') + '</div>'
+    + st('<div class="evc2 evb"><b>Explanatory variable</b><span class="cE">EV</span><em>the cause or predictor</em></div>')
+    + st('<div class="evarr"><span>a change in the <b class="cE">EV</b></span><svg viewBox="0 0 200 24"><path d="M4 12H184" stroke="#1d2b53" stroke-width="4"/><path d="M180 2L198 12L180 22Z" fill="#1d2b53"/></svg><span>explains a change in the <b class="cR">RV</b></span></div>')
+    + st('<div class="evc2 evr"><b>Response variable</b><span class="cR">RV</span><em>the outcome</em></div>') + '</div>'
     + '<div class="ev2">'
-    + st('<div class="bvpg"><em>Two-way table</em><table class="ztab evtab"><tr><th class="evc"><span class="cR">RV</span> ↓ &nbsp; <span class="cE">EV</span> →</th><th class="evh">EV category 1</th><th class="evh">EV category 2</th></tr><tr><th class="rvh">RV category 1</th><td>…</td><td>…</td></tr><tr><th class="rvh">RV category 2</th><td>…</td><td>…</td></tr></table><div class="evcap"><b class="cE">EV</b> across the top (columns) · <b class="cR">RV</b> down the side (rows)</div></div>')
+    + st('<div class="bvpg"><em>Two-way table</em><table class="ztab evtab"><tr><th class="evc"></th><th class="evh">EV category 1</th><th class="evh">EV category 2</th></tr><tr><th class="rvh">RV category 1</th><td>…</td><td>…</td></tr><tr><th class="rvh">RV category 2</th><td>…</td><td>…</td></tr></table><div class="evcap"><b class="cE">EV</b> across the top · <b class="cR">RV</b> down the side</div></div>')
     + st('<div class="bvpg"><em>Scatterplot</em><div class="evsc">' + sv_sca('EV: hours studied', 'RV: test score') + '</div><div class="evcap"><b class="cE">EV</b> on the horizontal axis · <b class="cR">RV</b> on the vertical axis</div></div>')
     + '</div>',
     CG + ', 2A pp. 105–106'))
+S.append(nl_slide('EV or RV?',
+    'Drag each variable to the EV or the RV box.',
+    dd('ev', [dict(a='Number of ice cream cones sold', b='Temperature', ev='Temperature'),
+              dict(a='Revenue from a show', b='Ticket sales', ev='Ticket sales'),
+              dict(a='Sea temperature', b='Amount of healthy coral', ev='Sea temperature'),
+              dict(a='Height of the ball', b='Time', ev='Time'),
+              dict(a='People’s age', b='Time they spend exercising each day', ev='People’s age'),
+              dict(a='The amount of materials needed for costumes', b='The number of performers in the musical', ev='The number of performers in the musical')],
+       [('ev', 'Explanatory variable (EV)', ''), ('rv', 'Response variable (RV)', '')],
+       'Drag both variables.'),
+    'Mathspace U3&amp;4, 2.01 Response and explanatory variables, Example 1 and Q5, 7, 8, 11, 13 (variable pairs). Working by teacher.'))
 def abc(kind, num, title, pill, stem, parts, src, ki_=None):
     """a/b/c cards (Rocco, 9 Dec). parts: (letter, question, [step html], answer). Each step is one click; the answer drops in last."""
     cards = ''.join(f'<div class="zpc3"><div class="zpch"><span class="zpl">{l}</span>{q}</div>' + ''.join(st(x) for x in xs) + st(a, final=True) + '</div>' for l, q, xs, a in parts)
@@ -465,6 +514,22 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
            'Exercise 2A: Bivariate data', CG + ', Exercises 2A and 2B; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.dd{margin-top:4px}.ddtop{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px 12px;align-items:center;justify-items:center;margin-bottom:14px}
+.ddpile{grid-column:1/3;min-height:96px;display:flex;align-items:center;justify-content:center}.ddfb{font-size:17px;color:#777;min-height:24px}.ddfb.ok{color:#23804a;font-weight:700}.ddfb.no{color:#c0392b;font-weight:700}
+.ddrs{grid-row:2;grid-column:2;font:inherit;font-size:13px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:2px 12px;color:#777;cursor:pointer}
+.ddcard{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 22px;box-shadow:0 4px 0 rgba(29,43,83,.15);font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;user-select:none;max-width:560px;text-align:center}
+.ddcard i{font-style:normal;font-size:14px;color:#888}.ddcard.up,.ddv.up{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18)}.shake{animation:ddsh .5s}@keyframes ddsh{25%{margin-left:-8px}50%{margin-left:8px}75%{margin-left:-4px}}
+.ddev .ddcard{cursor:default;flex-direction:row;gap:14px;border-style:dashed;border-color:#bbb;box-shadow:none;padding:12px 16px}.ddev .ddcard i{display:none}
+.ddv{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px 16px;font-size:19px;font-weight:700;cursor:grab;user-select:none;box-shadow:0 3px 0 rgba(29,43,83,.15)}
+.ddbins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ddev .ddbins{grid-template-columns:1fr 1fr}
+.ddbin{background:#fff;border:2px solid var(--line);border-top:6px solid;border-radius:14px;padding:10px 12px;min-height:250px;display:flex;flex-direction:column;align-items:center}
+.ddbin.sy{border-top-color:#e0b400}.ddbin.sb,.ddbin.ev{border-top-color:#4a7fd8}.ddbin.sg,.ddbin.rv{border-top-color:#2e9e5b}.ddev .ddbin{min-height:300px}
+.ddh{font-weight:800;color:var(--navy);font-size:19px}.ddsk svg{width:170px;height:auto;display:block;margin:2px auto 6px}.ddin{display:flex;flex-direction:column;gap:6px;width:100%}
+.ddchip{border-radius:10px;padding:4px 10px;font-size:14px;text-align:center}.ddchip.sy{background:#fff3c4}.ddchip.sb,.ddchip.ev{background:#dce8ff}.ddchip.sg,.ddchip.rv{background:#d8f2df}.ddev .ddchip{font-size:17px;padding:6px 12px}
+.ev3{display:grid!important;grid-template-columns:1fr 1.1fr 1fr!important;gap:20px;align-items:center!important}.evc2{background:#fff;border:2px solid var(--line);border-top:6px solid;border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.evc2 b{font-size:22px;color:var(--navy)}.evc2 span{font-size:30px;font-weight:800}.evc2 em{font-style:normal;color:#777;font-size:16px}
+.ev2{grid-template-columns:1fr 1fr!important;margin-top:22px!important}.ev2 .evtab{font-size:21px!important}.ev2 .evtab td{min-width:110px}.evsc svg{max-height:215px!important}
+.srgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}.srt{background:#fff;border:2px solid var(--line);border-left:6px solid var(--navy);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:center}.srp{font-size:18px;font-weight:700;color:var(--ink);line-height:1.3}.srp span{font-weight:400;font-size:14px;color:#888}.srg{font-size:15px;border:2px dashed #bbb;border-radius:20px;padding:2px 10px;color:#888;align-self:center}.srg.sy{background:#fff3c4;border:2px solid #e0b400;color:#6b5200}.srg.sb{background:#dce8ff;border:2px solid #4a7fd8;color:#1d3f80}.srg.sg{background:#d8f2df;border:2px solid #2e9e5b;color:#16502c}.srt>.st{margin:0!important;white-space:normal!important}.srt>.st::before{content:none!important}.sra{font-size:16px;font-weight:700;border-radius:10px;padding:6px 8px}.sra.sy{background:#fff3c4}.sra.sb{background:#dce8ff}.sra.sg{background:#d8f2df}.sra.sev{background:#f3f6fb;font-weight:600;text-align:left}
 .slide.apk2s:has(.st.final.show) .zfig table{box-shadow:0 0 0 3px #2e8b57,0 0 18px 4px rgba(46,139,87,.45)!important;border-radius:10px}
 .slide.x1s .zpart.zt2{display:flex;align-items:center;gap:18px;padding-top:8px!important;padding-bottom:8px!important}
 .slide.x1s .zpart.zt2 table.ztab.ztw td,.slide.x1s .zpart.zt2 table.ztab.ztw th{padding:2px 12px!important;line-height:1.2}
