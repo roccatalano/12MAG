@@ -95,7 +95,7 @@ S.append(qslide('apk', '1 of 2', 'What do you remember?', 'Cambridge U1&amp;2 ·
      (r'bad: $\dfrac{6}{20} \times 100 = 30$', 'tf:cnt:p0'), (r'ok: $\dfrac{8}{20} \times 100 = 40$', 'tf:cnt:p1'),
      (r'good: $\dfrac{6}{20} \times 100 = 30$', 'tf:cnt:p2'), ('Check: 30 + 40 + 30 = 100', 'tf:cnt:pT')],
     'bad 30%, ok 40%, good 30%', CG12 + ', Chapter 2 skills checklist 2A #2. Working by teacher.',
-    fig=freq_table('cnt', 'Rating', [('bad', 6, '30'), ('ok', 8, '40'), ('good', 6, '30')], (20, '100'), '%'), figw='.8fr', cls='tight'))
+    fig=freq_table('cnt', 'Rating', [('bad', 6, '30'), ('ok', 8, '40'), ('good', 6, '30')], (20, '100'), '%'), figw='1fr', cls='apk2s', twoside=True))
 # ---- APK 2: conversions both ways + rounding (Cambridge U1&2 checklists 1A #1-#4, 10A #1-#2)
 S.append(qslide('apk', '2 of 2', 'Percentages, decimals and rounding', 'Cambridge U1&amp;2 · 1A, 10A',
     'Answer each question.', '<div class="kf">× 100 ⇄ ÷ 100</div><div class="kx"><b>Fractions</b>: divide first.<br>Round at the end.</div>', [], None,
@@ -456,4 +456,10 @@ ul.zgl li{font-size:19px;margin:3px 0;border-radius:4px;padding:0 4px}ul.zgl li.
 .slide.x2s .zmc>div{display:flex;align-items:flex-start;gap:4px;padding:2px 64px 2px 4px}
 .zfigc svg.zch{width:100%!important;max-height:300px!important;min-width:0}
 '''
-build('S6-slides.html', '12MAG S6 · Investigating associations between two categorical variables · Slides', css=LESSON_CSS, theme='cream')
+build('S6-slides.html', '12MAG S6 · Investigating associations between two categorical variables · Slides', css=LESSON_CSS + '''
+/* APK 1 two-sided (Rocco, 9 Dec): data in a neat grid, smaller table */
+.apk2s .zchips{display:grid!important;grid-template-columns:repeat(5,auto);gap:6px;justify-content:start;margin:10px 0}
+.apk2s .zchips .zc{text-align:center;min-width:58px}
+.apk2s table.zft{font-size:17px!important;margin-top:12px}
+.apk2s table.zft th,.apk2s table.zft td{padding:4px 14px!important}
+''', theme='cream')

@@ -149,7 +149,7 @@ def auto_ask(q):
     if cut <= 0 or not _re.sub(r'<[^>]+>', '', tail).strip():
         return q
     return q[:cut] + f'<span class="zask">{tail.strip()}</span>'
-def qslide(kind, num, title, pill, q, kib, steps, answer, src, fig='', figw='1fr', marks=None, cmd=None,
+def qslide(kind, num, title, pill, q, kib, steps, answer, src, fig='', figw='1fr', marks=None, cmd=None, twoside=False,
            vcaa=None, opts=None, key=None, dis=None, watch=None, ans_do='', cls='', stack=False, parts=None):
     if AUTO_ASK and kind in ('ex', 'yt', 'apk', 'exit') and q and 'zask' not in q and not parts:
         q = auto_ask(q)
@@ -183,8 +183,8 @@ def qslide(kind, num, title, pill, q, kib, steps, answer, src, fig='', figw='1fr
     grid = f'grid-template-columns:{figw} 1fr' if figcol else 'grid-template-columns:1fr'
     figh = f'<div class="zfig zcol">{figcol}</div>' if figcol else ''
     head = f'<div class="bar{" ytb" if yt else ""}"><span class="tag">{tag}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
-    if vcaa is not None or kind == 'dn':   # exam layout: question + data (+ options) left; badge, key idea, working right
-        badge = stat() if vcaa is not None else '<div class="dnnp">No % published: ' + ('the 2026 examiner report is not out yet.' if '2026' in pill else 'NHT examiner reports give answers only.') + '</div>'
+    if vcaa is not None or kind == 'dn' or twoside:   # exam layout: question + data (+ options) left; badge, key idea, working right
+        badge = stat() if vcaa is not None else '' if twoside else '<div class="dnnp">No % published: ' + ('the 2026 examiner report is not out yet.' if '2026' in pill else 'NHT examiner reports give answers only.') + '</div>'
         return (f'<section class="slide z ex k-{kind} exam {cls}">{head}'
                 f'<div class="zb" style="grid-template-columns:{figw} 1fr;margin-top:14px"><div class="zfig zcol zmcq"><div class="zq">{q}{mk}</div>{figcol}</div>'
                 f'<div class="zw"><div class="zside zrow2">{badge}</div>{ki("Key idea", kib)}{body}</div></div>{foot(src)}</section>')
