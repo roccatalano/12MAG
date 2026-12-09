@@ -130,26 +130,30 @@ GRID = ('<table class="zkind" id="kg"><tr><th></th><th class="zk1">Categorical</
         '<td data-i="nn"><b>two numerical</b><span>hours studied · test score (%)</span><em>scatterplot</em></td></tr></table>')
 # redesigned 9 Dec (Rocco): two steps, sort then pair, plus a COPY box (model: 10MAG L03 teach slides)
 # redesigned 9 Dec (Rocco): sort, then pair. One card style, rows aligned across both columns.
-BVS = lambda c, h, line: st(f'<div class="bvs {c}"><b>{h}</b><span>{line}</span></div>')
-_ax = '<line x1="30" y1="10" x2="30" y2="150" stroke="#1f2a44" stroke-width="2"/><line x1="30" y1="150" x2="270" y2="150" stroke="#1f2a44" stroke-width="2"/>'
-SV_SEG = ('<svg viewBox="0 0 280 170" class="bvsv">' + _ax
-          + ''.join(f'<rect x="{x}" y="10" width="60" height="{a}" fill="#f2c200"/><rect x="{x}" y="{10+a}" width="60" height="{140-a}" fill="#4a7fd4"/>' for x, a in ((60, 50), (170, 95)))
-          + '<text x="90" y="166" font-size="13" text-anchor="middle" fill="#1f2a44">city</text><text x="200" y="166" font-size="13" text-anchor="middle" fill="#1f2a44">country</text></svg>')
+_ax = '<line x1="50" y1="8" x2="50" y2="140" stroke="#1f2a44" stroke-width="2"/><line x1="50" y1="140" x2="285" y2="140" stroke="#1f2a44" stroke-width="2"/>'
+_yl = lambda t: f'<text x="14" y="74" font-size="13" fill="#1f2a44" text-anchor="middle" transform="rotate(-90 14 74)">{t}</text>'
+_xl = lambda t: f'<text x="168" y="178" font-size="13" fill="#1f2a44" text-anchor="middle" font-weight="700">{t}</text>'
+SV_SEG = ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl('percentage (%)')
+          + ''.join(f'<rect x="{x}" y="8" width="55" height="{a}" fill="#f2c200"/><rect x="{x}" y="{8+a}" width="55" height="{132-a}" fill="#4a7fd4"/>' for x, a in ((80, 45), (180, 90)))
+          + '<text x="107" y="156" font-size="13" fill="#1f2a44" text-anchor="middle">city</text><text x="207" y="156" font-size="13" fill="#1f2a44" text-anchor="middle">country</text>'
+          + '<text x="243" y="14" font-size="10" font-weight="700" fill="#1f2a44">Greens voter</text><rect x="245" y="20" width="10" height="10" fill="#4a7fd4"/><text x="259" y="29" font-size="11" fill="#1f2a44">yes</text><rect x="245" y="36" width="10" height="10" fill="#f2c200"/><text x="259" y="45" font-size="11" fill="#1f2a44">no</text>'
+          + _xl('place of residence') + '</svg>')
 def _box(y, q0, q1, m, q3, q4, c):
     return (f'<line x1="{q0}" y1="{y}" x2="{q1}" y2="{y}" stroke="#1f2a44" stroke-width="2"/><line x1="{q3}" y1="{y}" x2="{q4}" y2="{y}" stroke="#1f2a44" stroke-width="2"/>'
-            f'<rect x="{q1}" y="{y-18}" width="{q3-q1}" height="36" fill="{c}" stroke="#1f2a44" stroke-width="2"/><line x1="{m}" y1="{y-18}" x2="{m}" y2="{y+18}" stroke="#1f2a44" stroke-width="3"/>')
-SV_BOX = ('<svg viewBox="0 0 280 170" class="bvsv">' + _ax + _box(50, 50, 90, 120, 150, 210, '#cfe0fb') + _box(110, 80, 130, 160, 200, 255, '#cfe0fb')
-          + '<text x="24" y="55" font-size="13" text-anchor="end" fill="#1f2a44">new</text><text x="24" y="115" font-size="13" text-anchor="end" fill="#1f2a44">old</text></svg>')
-SV_SCA = ('<svg viewBox="0 0 280 170" class="bvsv">' + _ax
-          + ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#3aa35b" stroke="#1f2a44" stroke-width="1.2"/>' for x, y in ((55,130),(75,122),(90,126),(110,105),(125,110),(145,92),(160,88),(175,80),(195,70),(210,62),(230,50),(250,40),(135,98),(185,84)))
-          + '<text x="150" y="166" font-size="13" text-anchor="middle" fill="#1f2a44">hours studied</text></svg>')
-BVP = lambda c, h, ex, disp, svg: f'<div class="bvp {c}">' + st(f'<div class="bvph"><b>{h}</b><span>{ex}</span></div>') + st(f'<div class="bvar">↓</div><div class="bvpg">{svg}<em>{disp}</em></div>') + '</div>'
+            f'<rect x="{q1}" y="{y-16}" width="{q3-q1}" height="32" fill="{c}" stroke="#1f2a44" stroke-width="2"/><line x1="{m}" y1="{y-16}" x2="{m}" y2="{y+16}" stroke="#1f2a44" stroke-width="3"/>')
+SV_BOX = ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl('type of vehicle') + _box(45, 65, 100, 125, 150, 205, '#cfe0fb') + _box(105, 95, 140, 170, 205, 270, '#cfe0fb')
+          + '<text x="44" y="49" font-size="13" fill="#1f2a44" text-anchor="end">car</text><text x="44" y="109" font-size="13" fill="#1f2a44" text-anchor="end">bus</text>'
+          + _xl('time to work (minutes)') + '</svg>')
+SV_SCA = ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl('test score (%)')
+          + ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#3aa35b" stroke="#1f2a44" stroke-width="1.2"/>' for x, y in ((70,122),(90,115),(105,118),(125,98),(140,103),(160,86),(175,82),(190,74),(210,64),(225,57),(245,46),(265,36),(150,92),(200,78)))
+          + _xl('hours studied') + '</svg>')
+BVP = lambda c, h, ex, disp, svg: f'<div class="bvp {c}">' + st(f'<div class="bvph"><b>{h}</b><span>{ex}</span></div>') + st(f'<div class="bvar">↓</div><div class="bvpg"><em>{disp}</em>{svg}</div>') + '</div>'
 S.append(nl_slide('Bivariate data: three kinds',
     '<b>Bivariate data</b>: two variables recorded for each person. The pair of variable types decides the display.',
     '<div class="bv3">'
-    + BVP('bvy', 'Two categorical', 'residence · votes Greens', 'segmented bar chart', SV_SEG)
-    + BVP('bvb', 'One of each', 'treatment · time to work', 'parallel boxplots', SV_BOX)
-    + BVP('bvgr', 'Two numerical', 'hours studied · test score', 'scatterplot', SV_SCA)
+    + BVP('bvy', 'Two categorical', 'place of residence and Greens voter', 'segmented bar chart', SV_SEG)
+    + BVP('bvb', 'One of each', 'type of vehicle and time to work', 'parallel boxplots', SV_BOX)
+    + BVP('bvgr', 'Two numerical', 'hours studied and test score', 'scatterplot', SV_SCA)
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
 KI_BIV = 'Counted or measured → <b>numerical</b><div class="kn">sorted into groups (even with number codes) → <b>categorical</b></div>'
@@ -485,7 +489,7 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvp .st{white-space:normal!important;margin:0!important;color:inherit!important}.bvp .st::before{content:none!important}.bvp{display:flex;flex-direction:column;align-items:stretch}
 .bvph{background:#fff;border:2px solid var(--line);border-top:8px solid;border-radius:12px;padding:10px 16px;text-align:center}.bvph b{display:block;font-size:23px;color:var(--navy)}.bvph span{font-size:15px;color:var(--slate)}
 .bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
-.bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-top:4px}
+.bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
 .zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
