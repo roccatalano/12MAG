@@ -256,6 +256,7 @@ def abc(kind, num, title, pill, stem, parts, src, ki_=None):
     top = f'<div class="zabct{" zabk" if ki_ else ""}"><div class="zask">{stem}</div>' + (ki('Key idea', ki_) if ki_ else '') + '</div>'
     S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
              + top + '<div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
+GA = lambda n, svg: f'<div class="zga"><em>{n}</em>{svg}</div>'
 EVt = lambda v: f'<span class="vtag vn"><b>EV</b> → {v}</span>'
 RVt = lambda v: f'<span class="vtag vg"><b>RV</b> → {v}</span>'
 TEST = lambda a, b, ok: f'<div class="ztest">Does <i>{a}</i> depend on <i>{b}</i>? <b class="{"zok2" if ok else "zno2"}">{"✓" if ok else "✗"}</b></div>'
@@ -267,20 +268,20 @@ KI_EV = '<div class="kf">Does RV depend on EV?</div><div class="kx"><b>Say it bo
 abc('ex', 2, 'Identifying the response and explanatory variables', 'Cambridge · Example 2',
     'Which is the response variable (RV) and which is the explanatory variable (EV)?',
     [('a', 'We wish to investigate the question, ‘Does the time it takes a student to get to school depend on their mode of transport?’ The variables here are <i>time</i> and <i>mode of transport</i>.',
-      [TEST('time', 'mode of transport', True) + TEST('mode of transport', 'time', False), '<div class="vtags">' + EVt('mode of transport') + RVt('time') + '</div>'], 'EV: mode of transport · RV: time'),
+      [TEST('time', 'mode of transport', True) + TEST('mode of transport', 'time', False), '<div class="vtags">' + EVt('mode of transport') + RVt('time') + '</div>'], GA('parallel boxplots', sv_box('mode of transport', ('car', 'walk'), 'time'))),
      ('b', 'Does a person’s <i>blood pressure</i> depend on their <i>age</i>?',
-      [TEST('blood pressure', 'age', True) + TEST('age', 'blood pressure', False), '<div class="vtags">' + EVt('age') + RVt('blood pressure') + '</div>'], 'EV: age · RV: blood pressure'),
+      [TEST('blood pressure', 'age', True) + TEST('age', 'blood pressure', False), '<div class="vtags">' + EVt('age') + RVt('blood pressure') + '</div>'], GA('scatterplot', sv_sca('age', 'blood pressure'))),
      ('c', 'Is the <i>number of umbrellas sold</i> on a day related to the <i>amount of rain</i> that falls?',
-      [TEST('umbrellas sold', 'rain', True) + TEST('rain', 'umbrellas sold', False), '<div class="vtags">' + EVt('amount of rain') + RVt('umbrellas sold') + '</div>'], 'EV: amount of rain · RV: umbrellas sold')],
+      [TEST('umbrellas sold', 'rain', True) + TEST('rain', 'umbrellas sold', False), '<div class="vtags">' + EVt('amount of rain') + RVt('umbrellas sold') + '</div>'], GA('scatterplot', sv_sca('amount of rain', 'umbrellas sold')))],
     CG + ', 2A Example 2 (p. 106). Parts b and c written for 12MAG (Rocco, 25 Nov).', KI_EV)
 abc('yt', 2, 'Identifying the response and explanatory variables', 'Edrolo 2C WE1',
     'Identify the response variable, <i>RV</i>, and the explanatory variable, <i>EV</i>.',
     [('a', 'The following question was posed: ‘Can the <i>number of ice creams sold</i> be predicted from the <i>temperature</i>?’',
-      [TEST('ice creams sold', 'temperature', True), '<div class="vtags">' + EVt('temperature') + RVt('ice creams sold') + '</div>'], 'RV: ice creams sold · EV: temperature'),
+      [TEST('ice creams sold', 'temperature', True), '<div class="vtags">' + EVt('temperature') + RVt('ice creams sold') + '</div>'], GA('scatterplot', sv_sca('temperature', 'ice creams sold'))),
      ('b', 'Does the <i>time spent on a phone</i> each night depend on a student’s <i>year level</i>?',
-      [TEST('time on phone', 'year level', True), '<div class="vtags">' + EVt('year level') + RVt('time on phone') + '</div>'], 'RV: time on phone · EV: year level'),
+      [TEST('time on phone', 'year level', True), '<div class="vtags">' + EVt('year level') + RVt('time on phone') + '</div>'], GA('parallel boxplots', sv_box('year level', ('11', '12'), 'time on phone'))),
      ('c', 'Can a car’s <i>fuel used</i> on a trip be predicted from the <i>distance travelled</i>?',
-      [TEST('fuel used', 'distance', True), '<div class="vtags">' + EVt('distance travelled') + RVt('fuel used') + '</div>'], 'RV: fuel used · EV: distance travelled')],
+      [TEST('fuel used', 'distance', True), '<div class="vtags">' + EVt('distance travelled') + RVt('fuel used') + '</div>'], GA('scatterplot', sv_sca('distance travelled', 'fuel used')))],
     ED + ', 2C Worked example 1 (p. 132). Parts b and c written for 12MAG (Rocco, 25 Nov). Working by teacher.', KI_EV)
 AX = lambda id_, xl, yl: scat(id_, [], (0, 10, 2), (0, 10, 2), xl, yl, w=440, h=300)
 S.append(qslide('ex', 3, 'Identifying the response and explanatory variables', 'Cambridge · Example 3',
@@ -514,6 +515,7 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
            'Exercise 2A: Bivariate data', CG + ', Exercises 2A and 2B; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.zpc3 .st.final:has(.zga){background:#fff!important;border:2px solid var(--line)!important;padding:6px 10px!important}.zpc3 .st.final:has(.zga)::before{content:none!important}.zga em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;text-align:center}.zga svg{width:100%;max-height:165px;display:block}
 .dd{margin-top:4px}.ddtop{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px 12px;align-items:center;justify-items:center;margin-bottom:14px}
 .ddpile{grid-column:1/3;min-height:96px;display:flex;align-items:center;justify-content:center}.ddfb{font-size:17px;color:#777;min-height:24px}.ddfb.ok{color:#23804a;font-weight:700}.ddfb.no{color:#c0392b;font-weight:700}
 .ddrs{grid-row:2;grid-column:2;font:inherit;font-size:13px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:2px 12px;color:#777;cursor:pointer}
