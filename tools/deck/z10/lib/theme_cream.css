@@ -86,4 +86,8 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zworkc .zwh{color:var(--navy);margin-bottom:4px}
 .zworkc .st{margin-bottom:8px!important}
 .slide.z .st.final{border-left-width:8px!important;border-radius:12px!important;padding:8px 14px!important}
-.zworkc{flex:none!important}.zworkc:not(:has(.st.show)){visibility:hidden}
+.zworkc{flex:none!important}
+/* all three cards on screen from the start, then filled in (Rocco, 9 Dec) */
+.slide.z .zw .st.final:not(.show){opacity:1!important;transform:none!important;color:transparent!important;background:#fff!important;border-color:var(--line)!important;border-left-color:var(--green)!important}
+.slide.z .zw .st.final:not(.show) *:not(.zok){visibility:hidden}
+.slide.z .zw .st.final:not(.show) .zok{opacity:.55}
