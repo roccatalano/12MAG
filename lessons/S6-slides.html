@@ -677,12 +677,10 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .slide.z .st .katex{color:var(--navy)}
 .slide.z .st b{color:var(--ink)}
 
-/* VCAA % tile, top right of the question (Rocco, 9 Dec) */
-.zqrow{display:flex;gap:14px;align-items:flex-start}.zqrow>.zq{flex:1;min-width:0}
-.zstat.ztile{flex:none;width:136px!important;padding:6px 6px!important;display:flex;flex-direction:column;align-items:center;margin:0;padding:6px 14px;border-radius:14px;border:2px solid var(--line)!important;background:#fff;white-space:nowrap;line-height:1.1}
-.zstat.ztile .zk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--slate)}
-.zstat.ztile b{font-size:30px;font-weight:900;color:var(--navy)}
-.zstat.ztile .zc2{font-size:11px;font-weight:700;color:var(--slate)}
+/* VCAA % tile in the title bar, beside the source pill (Rocco, 9 Dec) */
+.zstat.ztile{flex:none;width:auto!important;display:inline-flex;align-items:baseline;gap:6px;padding:3px 12px!important;border-radius:999px;border:2px solid var(--line)!important;background:#fff;white-space:nowrap;margin:0}
+.zstat.ztile b{font-size:18px;font-weight:900;color:var(--navy)}
+.zstat.ztile .zpcl{flex:none!important;width:auto!important;font-size:13px;font-weight:700;color:var(--slate)}
 .zstat.ztile.done{background:#e8f5ec;border-color:var(--green)!important}.zstat.ztile.done b{color:var(--green)}
 .zside.zrow2:empty{display:none}
 </style></head><body>
@@ -1113,9 +1111,8 @@ window.ZGROW=1;
   if(op==='tf'&&el.classList.contains('zrep2'))x.split(',').forEach(k=>el.querySelector(`[data-f="${k}"]`)?.classList.add('on'))}))}
  document.querySelectorAll('.slide.z').forEach(za);
  new MutationObserver(ms=>{const seen=new Set();ms.forEach(m=>{const t=m.target;if(t.classList&&t.classList.contains('st')){const sl=t.closest('.slide.z');if(sl&&!seen.has(sl)){seen.add(sl);za(sl)}}})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});})();
-// theme 'cream' (Rocco, 9 Dec 2026): the VCAA % tile sits top right of the exam question itself, not in the working column
-document.querySelectorAll('.slide .zstat').forEach(t=>{const sl=t.closest('.slide'),q=sl&&sl.querySelector('.zq');if(!q)return;
-  const b=t.querySelector('b');t.classList.add('ztile');t.innerHTML='';const k=document.createElement('span');k.className='zk';k.textContent='VCAA';
-  const c=document.createElement('span');c.className='zc2';c.textContent='answered correctly';t.append(k,b,c);
-  const row=document.createElement('div');row.className='zqrow';q.parentNode.insertBefore(row,q);row.append(q,t)});
+// theme 'cream' (Rocco, 9 Dec 2026): the VCAA % is a small tile in the title bar, next to the VCAA source pill
+document.querySelectorAll('.slide .zstat').forEach(t=>{const sl=t.closest('.slide'),bar=sl&&sl.querySelector('.bar');if(!bar)return;
+  const b=t.querySelector('b');t.classList.add('ztile');t.innerHTML='';const c=document.createElement('span');c.className='zpcl';c.textContent='answered correctly';t.append(b,c);
+  const sub=bar.querySelector('.sub');sub?sub.after(t):bar.append(t)});
 </script></body></html>
