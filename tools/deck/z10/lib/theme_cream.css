@@ -72,3 +72,12 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .slide.z .zw .st:not(.final):not(.fig)::before,.slide.z .zcol>.st:not(.final):not(.fig)::before{content:'→ ';color:#b7ad99;font-weight:800}
 .slide.z .st .katex{color:var(--navy)}
 .slide.z .st b{color:var(--ink)}
+
+/* VCAA % tile, top right of the question (Rocco, 9 Dec) */
+.zqrow{display:flex;gap:14px;align-items:flex-start}.zqrow>.zq{flex:1;min-width:0}
+.zstat.ztile{flex:none;width:128px!important;display:flex;flex-direction:column;align-items:center;margin:0;padding:6px 14px;border-radius:14px;border:2px solid var(--line)!important;background:#fff;white-space:nowrap;line-height:1.1}
+.zstat.ztile .zk{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--slate)}
+.zstat.ztile b{font-size:30px;font-weight:900;color:var(--navy)}
+.zstat.ztile .zc2{font-size:12px;font-weight:700;color:var(--slate)}
+.zstat.ztile.done{background:#e8f5ec;border-color:var(--green)!important}.zstat.ztile.done b{color:var(--green)}
+.zside.zrow2:empty{display:none}

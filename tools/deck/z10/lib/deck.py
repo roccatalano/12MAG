@@ -266,6 +266,7 @@ def build(out, page_title, css='', js='', css_first=False, theme=None):
         C += _read('theme_' + theme + '.css')
         head = head.replace('</head>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"></head>', 1)
     J = _read('core.js').replace('__CFU__', open(os.path.join(SH, 'cfu.json')).read()) + ''.join(_read(m + '.js') for m in _MODS) + js
+    if theme: J += _read('theme_' + theme + '.js')
     sl = [x.replace('<section class="slide', '<section data-cfu="%s" class="slide' % _cfu_of(x), 1) if _cfu_of(x) else x for x in S]
     html = head.replace('</head>', '<style>' + C + '</style></head>') + '\n'.join(sl) + tail.replace('</body>', '<script>' + J + '</script></body>')
     path = out if os.path.isabs(out) or os.sep in out else os.path.join(LESSONS, out)
