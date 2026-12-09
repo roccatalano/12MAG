@@ -24,3 +24,7 @@ document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createE
   const ok=xs.filter(x=>x!==null);if(ok.length<2)return;const mx=Math.max(...ok);ms.forEach((m,k)=>{if(xs[k]!==null)m.style.marginLeft=(mx-xs[k])+'px'})});
   const run=()=>{align();setTimeout(align,300)};addEventListener('load',run);document.fonts&&document.fonts.ready.then(run);setTimeout(run,1200);addEventListener('resize',run);
   let mo=0;new MutationObserver(()=>{if(mo)return;mo=1;setTimeout(()=>{mo=0;align();setTimeout(align,250)},30)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})})();
+// cards appear one at a time (Rocco, 9 Dec): click → empty card (ask the class), click → its contents
+document.querySelectorAll('.slide.k-dn .zw,.slide.k-exit .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(!ki||!ki.querySelector('.kb.zkis'))return;
+  [ki,w.querySelector(':scope>.zworkc')].forEach(c=>c&&c.classList.add('st','zshell'));
+  const f=w.querySelector(':scope>.st.final');if(f){const s=document.createElement('div');s.className='st zshell zfins';f.before(s);s.append(f)}});

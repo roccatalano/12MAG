@@ -133,3 +133,6 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zcasc .zcn{font-weight:800;color:var(--teal)}
 .zcasc .zcr{white-space:normal}.zcasc code{white-space:nowrap}
 .zcasc .zcw{font-size:13px;color:var(--slate)}.zcasc code{font-size:15px}
+.zw>.st.zshell{white-space:normal;font-size:inherit;margin-top:10px}
+.zw>.st.zshell::before{content:none!important}
+.zfins{margin:6px 0 0!important}
