@@ -49,6 +49,10 @@ S.append(qslide('dn', '1 of 4', 'Review of 1H', 'VCAA 2024 Exam 1 Q7',
         (r'$s = 4.4$', 'hl:d1q:0 hl:d1q:1:b hl:d1q:2:g')],
     'the standard deviation is 4.4', VC.format(2024, 1, 7), marks=1, vcaa=82, figw='1fr',
     opts=[('A', '1.1'), ('B', '2.3'), ('C', '4.4'), ('D', '6.95')], key='C'))
+# 'Easier with CAS' card (Rocco, 9 Dec): its own step, between the working and the answer
+S[-1] = S[-1].replace('<div class="st zs final ', '<div class="st zcasc"><div class="zcah">Easier with CAS</div>'
+    '<div class="zcr"><code>solve(−1.75=(48−55.7)/s, s)</code> <span class="zcn">→ s = 4.4</span></div>'
+    '<div class="zcr zcw">TI-Nspire: menu → Algebra → Solve · ClassPad: Action → Advanced → solve</div></div><div class="st zs final ', 1)
 OPTDIST['2 of 4'] = [4, 84, 6, 4, 1]
 S.append(qslide('dn', '2 of 4', 'Review of 1H', 'VCAA 2023 Exam 1 Q5',
     '<span id="d2q">' + ASK(f'The heights of a group of Year 8 students have a mean of {HL(0, "163.56 cm")} and a standard deviation of {HL(1, "8.14 cm")}.<br>'

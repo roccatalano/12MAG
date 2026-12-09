@@ -126,3 +126,10 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zworkc .zlab{flex:none;white-space:nowrap;color:var(--slate);font-family:Nunito,system-ui,sans-serif}
 .zworkc .zlab:not(:empty){padding-right:10px}
 .zworkc .zm{flex:none}
+/* 'Easier with CAS' card (Rocco, 9 Dec) */
+.slide.z .st.zcasc{white-space:normal;border:2px solid var(--line);border-left:8px solid var(--teal);border-radius:12px;background:#fff;padding:6px 12px;margin:0 0 10px!important;font-size:15px!important;color:var(--ink);line-height:1.45}
+.zcasc .zcah{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.zcasc code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef6f6;border-radius:5px;padding:0 5px;font-size:14px}
+.zcasc .zcn{font-weight:800;color:var(--teal)}
+.zcasc .zcr{white-space:normal}.zcasc code{white-space:nowrap}
+.zcasc .zcw{font-size:13px;color:var(--slate)}.zcasc code{font-size:15px}
