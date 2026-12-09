@@ -104,14 +104,14 @@ S.append(nl_slide('Direction of an association',
 KI_DIR = 'Upwards left to right → <b>positive</b>; downwards → <b>negative</b><div class="kn">no pattern → no association</div>'
 S.append(qslide('ex', 13, 'Direction of association', 'Cambridge · Example 13',
     'Classify each of the following scatterplots as exhibiting positive, negative or no association. Where there is an association, describe the direction of the association in terms of the variables in the scatterplot and what it means in terms of the variables involved.',
-    KI_DIR, [('<b>a</b> The points trend downwards from left to right. The direction of the association is negative. Reaction times tend to decrease as the drug dose increases.', 'sl:w13a'),
-             '<b>b</b> There is no pattern in the scatterplot of diameter against age. There is no association between diameter and age.',
-             ('<b>c</b> The points trend upwards from left to right. The direction of the association is positive. Taller mothers tend to have taller daughters.', 'sl:w13a sl:w13c')],
+    KI_DIR, [('a: trend downwards → negative; reaction time tends to decrease as dose increases.', 'sl:w13a'),
+             'b: no pattern → no association between diameter and age.',
+             ('c: trend upwards → positive; taller mothers tend to have taller daughters.', 'sl:w13a sl:w13c')],
     '<b>a</b> negative · <b>b</b> no association · <b>c</b> positive', CG + ', 2E Example 13 (pp. 135–136; scatterplots redrawn)', ans_do='sl:w13a sl:w13c',
-    fig='<div class="zrow3"><div>a' + scat('w13a', E13A, (0, 6, 1), (0, 70, 10), 'Dose (mg)', 'Reaction time (min)', seg=((0, 62), (5.5, 8)), w=320, h=250, r=4) + '</div>'
-        + '<div>b' + scat('w13b', E13B, (20, 36, 4), (0, 25, 5), 'Age (years)', 'Diameter (cm)', w=320, h=250, r=4) + '</div>'
-        + '<div>c' + scat('w13c', E13C, (145, 180, 5), (145, 180, 5), 'Height mother', 'Height daughter', seg=((148, 156), (178, 180)), w=320, h=250, r=4) + '</div></div>',
-    stack=True, cls='tight zs16'))
+    fig='<div class="e13g"><div>a' + scat('w13a', E13A, (0, 6, 1), (0, 70, 10), 'Dose (mg)', 'Reaction time (min)', seg=((0, 62), (5.5, 8)), w=280, h=150, r=4) + '</div>'
+        + '<div>b' + scat('w13b', E13B, (20, 36, 4), (0, 25, 5), 'Age (years)', 'Diameter (cm)', w=280, h=150, r=4) + '</div>'
+        + '<div>c' + scat('w13c', E13C, (145, 180, 5), (145, 180, 5), 'Height mother', 'Height daughter', seg=((148, 156), (178, 180)), w=280, h=150, r=4) + '</div></div>',
+    figw='1.4fr', cls='tight zs16 e13'))
 S.append(qslide('yt', 13, 'Interpreting the direction of an association', 'Edrolo U1&amp;2 6B WE3',
     'The relationship between customer satisfaction and burger patty size at a fast food restaurant is shown in the following scatterplot.<br>Interpret the correlation between <i>burger patty diameter</i> and <i>customer satisfaction level</i>.',
     KI_DIR, [('The values follow an upward trend from left to right: positive.', 'sl:y13s'), 'In context: an increase in the EV goes with an increase in the RV.'],
@@ -180,18 +180,20 @@ S.append(qslide('exit', '1 of 2', 'Show what you know', 'VCAA 2018 Exam 2 Q2b',
 TT = ('<table class="ztab zxs2"><tr><th>Apparent temperature (°C)</th>' + ''.join(f'<td>{b}</td>' for a, b in V16) + '</tr><tr><th>Actual temperature (°C)</th>' + ''.join(f'<td>{a}</td>' for a, b in V16) + '</tr></table>')
 S.append(qslide('exit', '2 of 2', 'Show what you know', 'VCAA 2016 Exam 2 Q3a',
     'The data in the table below shows a sample of actual temperatures and apparent temperatures recorded at the weather station. A scatterplot of the data is also shown.<br>'
-    'The data will be used to investigate the association between the variables <i>apparent temperature</i> and <i>actual temperature</i>.' + TT
+    'The data will be used to investigate the association between the variables <i>apparent temperature</i> and <i>actual temperature</i>.' + TT + '<div class="zfigc">' + scat('x2s', V16, (20, 29, 1), (16, 26, 1), 'actual temperature (°C)', 'apparent temperature (°C)', w=380, h=230, r=4) + '<span class="x2n"><i>n</i> = 13 · <i>r</i>² = 0.97</span></div>'
     + 'Use the scatterplot to describe the association between <i>apparent temperature</i> and <i>actual temperature</i> in terms of strength, direction and form.',
     KI_DFS, ['Strength: points tightly clustered: strong.', 'Direction: trend upwards: positive.', 'Form: follows a straight line: linear.'],
     'The association is <b>strong, positive and linear</b>.', ED + ', 2C Q16 (VCAA 2016 Further Mathematics Exam 2 Core Q3a; original wording); % from the examiner report.',
-    fig='<div class="zfigc">' + scat('x2s', V16, (20, 29, 1), (16, 26, 1), 'actual temperature (°C)', 'apparent temperature (°C)', w=460, h=320, r=4.5) + '<span><i>n</i> = 13 · <i>r</i>² = 0.97</span></div>',
-    figw='.9fr', marks=1, vcaa=78, cls='tight', watch='‘positively skewed’ describes one distribution, not an association. Use strength, direction and form.'))
+    fig='',
+    figw='.9fr', marks=1, vcaa=78, cls='tight x2s8', watch='‘positively skewed’ describes one distribution, not an association. Use strength, direction and form.'))
 
 checkin(SC)
 coursework('2D–2E', 'Coursework · Exercises 2D and 2E', [('Cambridge Exercise 2D', 'Q1–6'), ('Cambridge Exercise 2E', 'Q1–2'), ('Practice booklet', '2D section (Insight)')],
            'Exercise 2D: Two numerical variables', CG + ', Exercises 2D and 2E; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.slide table.ztab.zxs2 td,.slide table.ztab.zxs2 th{padding:1px 4px!important;font-size:10px}
+.e13g{display:grid;grid-template-columns:1fr 1fr;gap:4px}.e13g svg{max-height:190px}.x2s8 .zq{font-size:15px}.x2s8 .zfigc{display:flex;align-items:center;gap:10px}.x2s8 #x2s{width:300px!important;height:190px!important;min-height:190px!important;max-height:none!important;max-width:none!important}
 .slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:15.5px!important;line-height:1.3!important;margin:2px 0!important}
 
 .ztab.zsm2{font-size:14px}.ztab.zsm2 td,.ztab.zsm2 th{padding:1px 5px}
@@ -201,4 +203,4 @@ LESSON_CSS = r'''
 .zsocs .zsr{display:flex;gap:8px;align-items:baseline;margin:2px 0}.zsocs .zsr>b{min-width:78px}
 .zgrid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center;font-size:15px;margin:10px 0}
 '''
-build('S8-slides.html', '12MAG S8 · Investigating associations between two numerical variables · Slides', css=LESSON_CSS + DN_CSS)
+build('S8-slides.html', '12MAG S8 · Investigating associations between two numerical variables · Slides', css=LESSON_CSS + DN_CSS, theme='cream')

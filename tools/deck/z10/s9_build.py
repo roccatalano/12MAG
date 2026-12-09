@@ -58,19 +58,19 @@ S.append(qslide('apk', '1 of 3', 'Estimating and calculating r', 'Cambridge U1&a
     '<i>r</i> close to ±1: points close to a line<div class="kn">sign = direction</div>',
     ['Estimate: positive, more scattered than <i>r</i> = 0.9, about like <i>r</i> = 0.7: <i>r</i> ≈ 0.6 to 0.7.', 'CAS: lists height (EV) and foot (RV) → Linear Regression → <i>r</i> = 0.6567…'],
     f'<i>r</i> ≈ 0.7 (estimate); <i>r</i> = <b>{r_foot:.3f}</b>', CG12 + ', Chapter 7 skills checklist 7C #4 (data from 7B #2, p. 457; plots drawn for 12MAG; ‘page 420’ = the <i>r</i> gallery in Cambridge U1&amp;2). Working by teacher.',
-    fig='<div class="zrowc" style="align-items:center">' + FS + GAL + '</div>', figw='1.5fr', cls='tight'))
+    fig='<div class="zrowc" style="align-items:center">' + FS + GAL + '</div>', figw='1.5fr', cls='tight', twoside=True))
 S.append(qslide('apk', '2 of 3', 'Classifying the strength of r', 'Cambridge U1&amp;2 · 7C #5',
     'Use the table on page 428 to classify the value of the correlation coefficient, <i>r</i>, between height and foot length as weak, moderate or strong.',
     'Find where <i>r</i> sits in the table', [(f'<i>r</i> = {r_foot:.3f}: 0.5 ≤ {r_foot:.3f} &lt; 0.75', 'hr:a2t:1')],
     f'<i>r</i> = {r_foot:.3f}: a <b>moderate</b> positive linear association.', CG12 + ', Chapter 7 skills checklist 7C #5 (‘page 428’ = the strength table, as Cambridge U3&amp;4 p. 143). Working by teacher.',
-    fig=strt('a2t'), figw='.8fr'))
+    fig=strt('a2t'), figw='.8fr', twoside=True))
 OPTDIST['3 of 3'] = [11, 8, 3, 67, 11]
 S.append(qslide('apk', '3 of 3', 'Interpreting an association', 'VCAA 2016 Exam 1 Q12',
     'There is a strong positive association between a country’s Human Development Index and its carbon dioxide emissions.<br>From this information, it can be concluded that',
     'Positive: higher values go with higher values<div class="kn">association is not cause</div>',
-    ['Positive: higher values of one variable go with higher values of the other.', 'An association does not tell us that changing one variable changes the other: A and B ✗'],
+    ['Direction: higher values of one variable go with higher values of the other.', 'Cause?: an association does not tell us that changing one variable changes the other: A and B ✗'],
     'countries with higher HDI tend to have higher CO₂ emissions.', ED12 + ', 6B Q15 (VCAA 2016 Further Mathematics Exam 1 Q12; original wording); % from the examiner report.',
-    figw='1fr', marks=1, vcaa=67,
+    figw='1.6fr', marks=1, vcaa=67, cls='s9mc',
     opts=[('A', 'increasing a country’s carbon dioxide emissions will increase the Human Development Index of the country.'), ('B', 'decreasing a country’s carbon dioxide emissions will increase the Human Development Index of the country.'),
           ('C', 'this association must be a chance occurrence and can be safely ignored.'), ('D', 'countries that have higher human development indices tend to have higher levels of carbon dioxide emissions.'),
           ('E', 'countries that have higher human development indices tend to have lower levels of carbon dioxide emissions.')], key='D'))
@@ -86,11 +86,11 @@ keyslide('2F',
 
 ROW = '<div class="zgal7">' + ''.join(st(f'{mini(r, 11 + k, 170, 140)}<i>r</i> = {r:+g}'.replace('= +0<', '= 0<'), cls='stp zgi') for k, r in enumerate([-1, -0.7, -0.3, 0, 0.5, 0.9, 1])) + '</div>'
 S.append(nl_slide('Pearson’s correlation coefficient, r',
-    'One number for a linear association: −1 ≤ <i>r</i> ≤ +1. The <b>sign</b> gives the direction; the <b>size</b> gives the strength. <span class="hint">Click to reveal.</span>',
+    'One number for a linear association: −1 ≤ <i>r</i> ≤ +1. The <b>sign</b> gives the direction; the <b>size</b> gives the strength.',
     ROW + st('<i>r</i> = ±1: a perfect linear association · <i>r</i> ≈ 0: no linear association. Read the sign for direction, then the size for strength.', cls='stp ztest'),
     CG + ', 2F pp. 140–141 (plots drawn for 12MAG)'))
 S.append(nl_slide('Classifying the strength of a linear association',
-    'Find where <i>r</i> sits in the table. Watch the ends: 0.75 is <b>strong</b>, 0.5 is <b>moderate</b>, 0.25 is <b>weak</b>. <span class="hint">Click to reveal.</span>',
+    'Find where <i>r</i> sits in the table. Watch the ends: 0.75 is <b>strong</b>, 0.5 is <b>moderate</b>, 0.25 is <b>weak</b>.',
     '<div class="cols" style="grid-template-columns:1fr 1fr"><div class="col zc">' + strt('lst') + '</div><div class="col">'
     + st('<b>1</b> Positive: strong, moderate, weak', do='hr:lst:0,1,2', cls='stp') + st('<b>2</b> Close to 0: no association', do='hr:lst:3', cls='stp')
     + st('<b>3</b> Negative: weak, moderate, strong', do='hr:lst:4,5,6', cls='stp')
@@ -108,9 +108,9 @@ IT = ('<table class="ztab zsm2"><tr><th>Income ($’000)</th>' + ''.join(f'<td>{
 S.append(qslide('cas', '', 'Finding the correlation coefficient r', 'Cambridge · 2F CAS 2',
     'The following data show the per capita income (in $’000) and the per capita carbon dioxide emissions (in tonnes) of 11 countries.' + IT
     + 'Determine the value of Pearson’s correlation coefficient rounded to two decimal places.',
-    'Linear Regression gives <i>r</i> (and <i>r</i>²)', ['Enter <b>income</b> (x) and <b>co2</b> (y).', 'Linear Regression (a + bx) → read <i>r</i>.'],
+    'Linear Regression gives <i>r</i> (and <i>r</i>²)', ['Enter: <b>income</b> (x) and <b>co2</b> (y).', 'Read: Linear Regression (a + bx) → read <i>r</i>.'],
     f'<i>r</i> = {corr(INC, CO2):.4f}… = <b>0.82</b> (2 d.p.): a strong positive linear association.', CG + ', 2F CAS 2 (pp. 142–143). CAS steps: planner CAS guide (correlation-r).',
-    fig=casbox('correlation-r'), figw='1.2fr'))
+    fig=casbox('correlation-r'), figw='1.2fr', twoside=True))
 
 YT = ('<table class="ztab zsm2"><tr><th><i>grade</i> (%)</th>' + ''.join(f'<td>{g}</td>' for g in GRADE) + '</tr><tr><th><i>lectures attended</i></th>' + ''.join(f'<td>{l}</td>' for l in LECT) + '</tr></table>')
 S.append(qslide('yt', 'CAS', 'Calculating and interpreting r', 'Edrolo 2D WE1',
@@ -132,14 +132,17 @@ S.append(qslide('exit', '1 of 1', 'Show what you know', 'VCAA 2020 Exam 2 Q6b',
     'Strength and direction <b>only</b>', ['Strength: the points lie very close to the line: strong.', 'Direction: mean height decreases as mean age increases: negative.'],
     'The association is <b>strong</b> and <b>negative</b>.', ED + ', 2C Q17 (VCAA 2020 Further Mathematics Exam 2 Core Q6b; original wording; scatterplot redrawn); % = average mark, from the examiner report.',
     fig=scat('x1s', list(zip(AGE, HT)), (20, 90, 10), (155, 170, 5), 'mean age (years)', 'mean height (cm)', seg=((20, 168.0), (90, 156.0)), shown=True, w=460, h=300, r=4.5),
-    figw='.9fr', marks=1, vcaa=50, cls='tight', watch='answer only what is asked: extra information that is wrong (e.g. ‘non-linear’) loses the mark.'))
+    figw='1.3fr', marks=1, vcaa=50, cls='tight s9x', watch='answer only what is asked: extra information that is wrong (e.g. ‘non-linear’) loses the mark.'))
 
 checkin(SC)
 coursework('2F', 'Coursework · Exercise 2F', [('Cambridge Exercise 2F', 'Q1–4'), ('Practice booklet', '2F section (Insight + skill sheet)')],
            'Exercise 2F: The correlation coefficient', CG + ', Exercise 2F; Chapter 2 workbook practice questions')
 
 LESSON_CSS = r'''
-.slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:15.5px!important;line-height:1.3!important;margin:2px 0!important}
+.slide.s9mc .zmc>*{padding-top:3px!important;padding-bottom:3px!important}.slide.s9mc .zmc{font-size:15px}
+.slide.s9x .zfig .zq{font-size:16px!important}.slide.s9x .zfig svg{min-height:210px;max-height:240px}
+
+.slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:18px!important;line-height:1.3!important;margin:2px 0!important}
 
 .ztab.zsm2{font-size:14px}.ztab.zsm2 td,.ztab.zsm2 th{padding:1px 5px}
 .ztab.zstr{font-size:18px}.ztab.zstr tr.hl td{background:#fff2a8;font-weight:bold}
@@ -148,4 +151,4 @@ LESSON_CSS = r'''
 .zgal7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
 .slide.z .st.zgi{text-align:center;font-size:17px;margin:0!important}
 '''
-build('S9-slides.html', '12MAG S9 · Strength of a linear relationship: the correlation coefficient · Slides', css=LESSON_CSS + DN_CSS)
+build('S9-slides.html', '12MAG S9 · Strength of a linear relationship: the correlation coefficient · Slides', css=LESSON_CSS + DN_CSS, theme='cream')
