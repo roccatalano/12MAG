@@ -3,13 +3,13 @@ document.querySelectorAll('.slide .zstat').forEach(t=>{const sl=t.closest('.slid
   const b=t.querySelector('b');t.classList.add('ztile');t.innerHTML='';const c=document.createElement('span');c.className='zpcl';c.textContent='answered correctly';t.append(b,c);
   const sub=bar.querySelector('.sub');sub?sub.after(t):bar.append(t)});
 // three stacked cards in the working column (Rocco, 9 Dec): Key idea · Working · Answer
-document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if((!ki&&!w.closest('.k-apk,.k-dn,.k-exit,.twos'))||w.querySelector('.final.zpa'))return;
+document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if((!ki&&!w.closest('.k-apk,.k-dn,.k-exit,.k-ex,.k-yt,.twos'))||w.querySelector('.final.zpa'))return;
   const sts=[...w.children].filter(e=>e.classList.contains('st')&&!e.classList.contains('final')&&!e.classList.contains('zdis')&&!e.classList.contains('ztrap')&&!e.classList.contains('zcasc'));
   const fin=w.querySelector(':scope>.st.final');const work=fin?sts.filter(e=>e.compareDocumentPosition(fin)&Node.DOCUMENT_POSITION_FOLLOWING):sts;
   if(!work.length)return;const c=document.createElement('div');c.className='zworkc';const h=document.createElement('div');h.className='zwh';h.textContent='Working';c.append(h);
   work[0].before(c);work.forEach(e=>c.append(e))});
 // Do Now and exit tasks: the Key idea is the first click (retrieval first: Rocco, 9 Dec)
-document.querySelectorAll('.slide.k-dn .ki .kb,.slide.k-exit .ki .kb,.slide.k-apk .ki .kb,.slide.twos .ki .kb,.slide.zabc .ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
+document.querySelectorAll('.slide.k-ex .ki .kb,.slide.k-yt .ki .kb,.slide.k-dn .ki .kb,.slide.k-exit .ki .kb,.slide.k-apk .ki .kb,.slide.twos .ki .kb,.slide.zabc .ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
 // question stem: each sentence its own short paragraph (Rocco, 9 Dec)
 document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
 // Working card: labels ('Start with the formula', 'Substitute') left-aligned with an arrow, then the maths with every = lined up (Rocco, 9 Dec)
@@ -25,8 +25,8 @@ document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createE
   const run=()=>{align();setTimeout(align,300)};addEventListener('load',run);document.fonts&&document.fonts.ready.then(run);setTimeout(run,1200);addEventListener('resize',run);
   let mo=0;new MutationObserver(()=>{if(mo)return;mo=1;setTimeout(()=>{mo=0;align();setTimeout(align,250)},30)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})})();
 // cards appear one at a time (Rocco, 9 Dec): click → empty card (ask the class), click → its contents
-document.querySelectorAll('.slide.k-dn .ki,.slide.k-exit .ki,.slide.k-apk .ki,.slide.zabc .ki').forEach(k=>{if(!k.closest('.zw')&&k.querySelector('.kb.zkis'))k.classList.add('st','zshell')});
-document.querySelectorAll('.slide.k-apk .st.final,.slide.zabc .st.final').forEach(f=>f.classList.add('zfin1'));
-document.querySelectorAll('.slide.k-dn .zw,.slide.k-exit .zw,.slide.k-apk .zw,.slide.twos .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(ki&&!ki.querySelector('.kb.zkis'))return;
+document.querySelectorAll('.slide.k-ex .ki,.slide.k-yt .ki,.slide.k-dn .ki,.slide.k-exit .ki,.slide.k-apk .ki,.slide.zabc .ki').forEach(k=>{if(!k.closest('.zw')&&k.querySelector('.kb.zkis'))k.classList.add('st','zshell')});
+document.querySelectorAll('.slide.k-ex .st.final,.slide.k-yt .st.final,.slide.k-apk .st.final,.slide.zabc .st.final').forEach(f=>f.classList.add('zfin1'));
+document.querySelectorAll('.slide.k-ex .zw,.slide.k-yt .zw,.slide.k-dn .zw,.slide.k-exit .zw,.slide.k-apk .zw,.slide.twos .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(ki&&!ki.querySelector('.kb.zkis'))return;
   [ki,w.querySelector(':scope>.zworkc')].forEach(c=>c&&c.classList.add('st','zshell'));
   const f=w.querySelector(':scope>.st.final');if(f)f.classList.add('zfin1')});

@@ -189,54 +189,69 @@ twos('yt', 1, 'Identifying associations as categorical or numerical', 'Written f
     'YT-2A-1: written for 12MAG (mirrors Cambridge 2A Example 1). Working by teacher.')
 
 # ---- NL: EV and RV (redesigned 25 Nov: a test to find which variable depends on which)
-S.append(nl_slide('Explanatory and response variables: which depends on which?',
-    'In bivariate data one variable usually <b>explains</b> the other. Find out which with one test: say the sentence both ways round. <span class="hint">Click to reveal.</span>',
-    '<div class="zevrv"><div class="zbx zev">Explanatory variable<br><small>EV · the cause or predictor</small></div><div class="zarr">explains →</div><div class="zbx zrv">Response variable<br><small>RV · the outcome</small></div></div>'
-    + '<div class="cols" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="col">'
-    + st('<b>The test</b>: “Does ___ depend on ___?”', cls='stp')
-    + st('Does <i>test score</i> depend on <i>hours studied</i>? <b class="zok2">✓ makes sense</b>', cls='stp')
-    + st('Does <i>hours studied</i> depend on <i>test score</i>? <b class="zno2">✗ backwards</b>', cls='stp')
-    + st('So EV = <i>hours studied</i>, RV = <i>test score</i>.', cls='stp') + '</div><div class="col">'
-    + st('<b>Where they go</b>', cls='stp')
-    + st('Two-way table: EV across the <b>columns</b>, RV down the <b>rows</b>.', cls='stp')
-    + st('Scatterplot: EV on the <b>horizontal</b> axis, RV on the <b>vertical</b> axis.', cls='stp')
-    + st('Question words: “predict <b>RV</b> from <b>EV</b>” · “does <b>RV</b> depend on <b>EV</b>?”', cls='stp') + '</div></div>',
+S.append(nl_slide('Explanatory and response variables',
+    'In bivariate data one variable usually <b>explains</b> the other.',
+    '<div class="bv3">'
+    + f'<div class="bvp bvb">' + st('<div class="bvph"><b>Explanatory variable (EV)</b><span>the cause or predictor</span></div>') + '</div>'
+    + f'<div class="bvp" style="justify-content:center">' + st('<div class="evtest"><b>The test</b>Does <i>test score</i> depend on <i>hours studied</i>? <b class="zok2">✓</b><br>Does <i>hours studied</i> depend on <i>test score</i>? <b class="zno2">✗</b></div>') + '</div>'
+    + f'<div class="bvp bvgr">' + st('<div class="bvph"><b>Response variable (RV)</b><span>the outcome</span></div>') + '</div></div>'
+    + '<div class="bv3 bv2">'
+    + '<div class="bvp">' + st('<div class="bvpg"><em>two-way table</em><table class="ztab evtab"><tr><th></th><th colspan="2" class="evh">EV → columns</th></tr><tr><th class="rvh">RV ↓ rows</th><td>…</td><td>…</td></tr><tr><th class="rvh"></th><td>…</td><td>…</td></tr></table></div>') + '</div>'
+    + '<div class="bvp">' + st('<div class="bvpg"><em>scatterplot</em>' + sv_sca('EV: hours studied', 'RV: test score') + '</div>') + '</div>'
+    + '<div class="bvp">' + st('<div class="bvpg"><em>question words</em><div class="evq">“predict <b>RV</b> from <b>EV</b>”<br>“does <b>RV</b> depend on <b>EV</b>?”</div></div>') + '</div>'
+    + '</div>',
     CG + ', 2A pp. 105–106'))
-KI_EV = '“Does <b>RV</b> depend on <b>EV</b>?”<div class="kn">say it both ways round: keep the one that makes sense</div>'
-S.append(qslide('ex', 2, 'Identifying the response and explanatory variables', 'Cambridge · Example 2',
-    'Which is the response variable (RV) and which is the explanatory variable (EV)?', KI_EV, [], None,
-    CG + ', 2A Example 2 (p. 106). Parts b and c written for 12MAG (Rocco, 25 Nov).',
-    parts=[('a', ASK('We wish to investigate the question, ‘Does the time it takes a student to get to school depend on their mode of transport?’', 'The variables here are <i>time</i> and <i>mode of transport</i>.'),
-            ['Does <i>time</i> depend on <i>mode of transport</i>? ✓', 'Does <i>mode of transport</i> depend on <i>time</i>? ✗'], 'EV: <i>mode of transport</i> · RV: <i>time</i>'),
-           ('b', 'Does a person’s <i>blood pressure</i> depend on their <i>age</i>?', ['Does <i>blood pressure</i> depend on <i>age</i>? ✓'], 'EV: <i>age</i> · RV: <i>blood pressure</i>'),
-           ('c', 'Is the <i>number of umbrellas sold</i> on a day related to the <i>amount of rain</i> that falls?', ['Does <i>umbrellas sold</i> depend on <i>rain</i>? ✓ (not the other way round)'],
-            'EV: <i>amount of rain</i> · RV: <i>number of umbrellas sold</i>')], cls='tight zs16'))
-S.append(qslide('yt', 2, 'Identifying the response and explanatory variables', 'Edrolo 2C WE1',
-    'Identify the response variable, <i>RV</i>, and the explanatory variable, <i>EV</i>.', KI_EV, [], None,
-    ED + ', 2C Worked example 1 (p. 132). Parts b and c written for 12MAG (Rocco, 25 Nov). Working by teacher.',
-    parts=[('a', 'The following question was posed: ‘Can the <i>number of ice creams sold</i> be predicted from the <i>temperature</i>?’', [],
-            'RV: <i>number of ice creams sold</i> · EV: <i>temperature</i>'),
-           ('b', 'Does the <i>time spent on a phone</i> each night depend on a student’s <i>year level</i>?', [], 'RV: <i>time spent on a phone</i> · EV: <i>year level</i>'),
-           ('c', 'Can a car’s <i>fuel used</i> on a trip be predicted from the <i>distance travelled</i>?', [], 'RV: <i>fuel used</i> · EV: <i>distance travelled</i>')], cls='tight'))
+def abc(kind, num, title, pill, stem, parts, src, ki_=None):
+    """a/b/c cards (Rocco, 9 Dec). parts: (letter, question, [step html], answer). Each step is one click; the answer drops in last."""
+    cards = ''.join(f'<div class="zpc3"><div class="zpch"><span class="zpl">{l}</span>{q}</div>' + ''.join(st(x) for x in xs) + st(a, final=True) + '</div>' for l, q, xs, a in parts)
+    top = f'<div class="zabct{" zabk" if ki_ else ""}"><div class="zask">{stem}</div>' + (ki('Key idea', ki_) if ki_ else '') + '</div>'
+    S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
+             + top + '<div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
+EVt = lambda v: f'<span class="vtag vn"><b>EV</b> → {v}</span>'
+RVt = lambda v: f'<span class="vtag vg"><b>RV</b> → {v}</span>'
+TEST = lambda a, b, ok: f'<div class="ztest">Does <i>{a}</i> depend on <i>{b}</i>? <b class="{"zok2" if ok else "zno2"}">{"✓" if ok else "✗"}</b></div>'
+KI_SC = '<div class="kf">EV → horizontal axis</div><div class="kx"><b>RV → vertical axis</b><br>We predict the RV from the EV.</div>'
+KI_TW = '<div class="kf">EV → columns</div><div class="kx"><b>RV → rows.</b> Count each pair.<br>Totals add to the sample size.</div>'
+KI_SB = '<div class="kf">One 100% bar per EV</div><div class="kx"><b>Segments = RV categories.</b><br>Each segment ends at the running total.</div>'
+KI_RD = '<div class="kf">Compare one segment</div><div class="kx"><b>Heights differ → associated.</b><br>Quote both percentages.</div>'
+KI_EV = '<div class="kf">Does RV depend on EV?</div><div class="kx"><b>Say it both ways round.</b><br>Keep the one that makes sense.</div>'
+abc('ex', 2, 'Identifying the response and explanatory variables', 'Cambridge · Example 2',
+    'Which is the response variable (RV) and which is the explanatory variable (EV)?',
+    [('a', 'We wish to investigate the question, ‘Does the time it takes a student to get to school depend on their mode of transport?’ The variables here are <i>time</i> and <i>mode of transport</i>.',
+      [TEST('time', 'mode of transport', True) + TEST('mode of transport', 'time', False), '<div class="vtags">' + EVt('mode of transport') + RVt('time') + '</div>'], 'EV: mode of transport · RV: time'),
+     ('b', 'Does a person’s <i>blood pressure</i> depend on their <i>age</i>?',
+      [TEST('blood pressure', 'age', True) + TEST('age', 'blood pressure', False), '<div class="vtags">' + EVt('age') + RVt('blood pressure') + '</div>'], 'EV: age · RV: blood pressure'),
+     ('c', 'Is the <i>number of umbrellas sold</i> on a day related to the <i>amount of rain</i> that falls?',
+      [TEST('umbrellas sold', 'rain', True) + TEST('rain', 'umbrellas sold', False), '<div class="vtags">' + EVt('amount of rain') + RVt('umbrellas sold') + '</div>'], 'EV: amount of rain · RV: umbrellas sold')],
+    CG + ', 2A Example 2 (p. 106). Parts b and c written for 12MAG (Rocco, 25 Nov).', KI_EV)
+abc('yt', 2, 'Identifying the response and explanatory variables', 'Edrolo 2C WE1',
+    'Identify the response variable, <i>RV</i>, and the explanatory variable, <i>EV</i>.',
+    [('a', 'The following question was posed: ‘Can the <i>number of ice creams sold</i> be predicted from the <i>temperature</i>?’',
+      [TEST('ice creams sold', 'temperature', True), '<div class="vtags">' + EVt('temperature') + RVt('ice creams sold') + '</div>'], 'RV: ice creams sold · EV: temperature'),
+     ('b', 'Does the <i>time spent on a phone</i> each night depend on a student’s <i>year level</i>?',
+      [TEST('time on phone', 'year level', True), '<div class="vtags">' + EVt('year level') + RVt('time on phone') + '</div>'], 'RV: time on phone · EV: year level'),
+     ('c', 'Can a car’s <i>fuel used</i> on a trip be predicted from the <i>distance travelled</i>?',
+      [TEST('fuel used', 'distance', True), '<div class="vtags">' + EVt('distance travelled') + RVt('fuel used') + '</div>'], 'RV: fuel used · EV: distance travelled')],
+    ED + ', 2C Worked example 1 (p. 132). Parts b and c written for 12MAG (Rocco, 25 Nov). Working by teacher.', KI_EV)
 AX = lambda id_, xl, yl: scat(id_, [], (0, 10, 2), (0, 10, 2), xl, yl, w=440, h=300)
 S.append(qslide('ex', 3, 'Identifying the response and explanatory variables', 'Cambridge · Example 3',
     ASK('Can we predict people’s height (in cm) from their wrist measurement? The variables in this investigation are <i>height</i> and <i>wrist measurement</i>.',
         'Which is the response variable (RV) and which is the explanatory variable (EV)?'),
-    'On a scatterplot: <b>EV</b> on the horizontal axis<div class="kn"><b>RV</b> on the vertical axis</div>',
-    [('“predict <i>height</i> from <i>wrist measurement</i>”: we predict FROM the EV.', None),
-     ('EV: <i>wrist measurement</i> → the horizontal axis', ''),
-     ('RV: <i>height</i> → the vertical axis', '')],
+    KI_SC,
+    [('Key words: “predict <i>height</i> from <i>wrist</i>”', None),
+     ('EV: <i>wrist measurement</i> (we predict FROM it)', ''),
+     ('RV: <i>height</i> (what we predict)', '')],
     '<span class="zkb">EV: <i>wrist measurement</i></span><br><span class="zkg">RV: <i>height</i></span>', CG + ', 2A Example 3 (p. 106; axes drawn for 12MAG)',
-    fig=AX('e3s', 'wrist measurement (EV)', 'height (RV)'), figw='.9fr'))
+    fig=AX('e3s', 'wrist measurement (EV)', 'height (RV)'), figw='.9fr', twoside=True))
 SP = [(0, 98), (1, 90), (2, 110), (3, 122), (4, 125), (5, 130), (6, 137), (7, 145), (8, 166), (9, 192), (10, 188)]
 S.append(qslide('yt', 3, 'Identifying the response and explanatory variables', 'Edrolo 2C WE2',
     ASK('A study was conducted on the association between <i>daily sugar intake</i> and the <i>number of soft drinks consumed per week</i>. The following scatterplot displays the data that was collected.',
         'Identify the response variable, <i>RV</i>, and the explanatory variable, <i>EV</i>.'),
-    'On a scatterplot: <b>EV</b> on the horizontal axis<div class="kn"><b>RV</b> on the vertical axis</div>',
-    [('Read the horizontal axis: the EV.', ''), ('Read the vertical axis: the RV.', '')],
+    KI_SC,
+    [('Horizontal axis: soft drinks per week → EV', ''), ('Vertical axis: daily sugar intake → RV', '')],
     '<span class="zkg">RV: <i>daily sugar intake</i></span><br><span class="zkb">EV: <i>number of soft drinks consumed per week</i></span>',
     ED + ', 2C Worked example 2 (p. 132; scatterplot redrawn). Working by teacher.',
-    fig=scat('y3s', SP, (0, 10, 2), (0, 200, 50), 'number of soft drinks consumed per week', 'daily sugar intake (g)', w=500, h=340), figw='1fr'))
+    fig=scat('y3s', SP, (0, 10, 2), (0, 200, 50), 'number of soft drinks consumed per week', 'daily sugar intake (g)', w=500, h=340), figw='1fr', twoside=True))
 
 # ---- NL: two-way frequency table (rethought 25 Nov: what it is for, then build it)
 GT = twoway('gt', 'Attitude to gun control', 'Residence', ['Country', 'City'], [('For', [('a', '32'), ('b', '30')]), ('Against', [('c', '26'), ('d', '12')])],
@@ -262,15 +277,15 @@ H4 = lambda t, c='': f'hl:s4a:{t}{c} hl:s4b:{t}{c}'
 S.append(qslide('ex', 4, 'Constructing a two-way frequency table', 'Cambridge · Example 4',
     ASK('The following data were obtained when a sample of ten Year 9 students were asked if they intended to go to university (<i>university</i>). The gender of the student was also recorded.',
         'Create a two-way frequency table from these data.'),
-    'EV labels the <b>columns</b>, RV the <b>rows</b><div class="kn">count each PAIR; the totals add to the sample size</div>',
-    ['Intention may depend on gender: <i>gender</i> = EV (columns), <i>university</i> = RV (rows).',
-     ('Count <b>Male and Yes</b>: students 2, 6 → 2', H4(idx(ST, 'Male', 'Yes')) + ' tf:w4:a'),
-     ('Count <b>Female and Yes</b>: students 1, 4, 7, 10 → 4', H4(idx(ST, 'Female', 'Yes'), ':b') + ' tf:w4:a,b'),
-     ('Count <b>Male and No</b>: students 5, 8 → 2', H4(idx(ST, 'Male', 'No'), ':g') + ' tf:w4:a,b,c'),
-     ('Count <b>Female and No</b>: students 3, 9 → 2', H4(idx(ST, 'Female', 'No')) + ' tf:w4:a,b,c,d'),
-     ('Totals: rows 6, 4 · columns 4, 6 · 10 = the number of students', 'tf:w4:a,b,c,d,e,f,g,h,i')],
-    'The two-way table opposite.', CG + ', 2B Example 4 (pp. 110–111)',
-    fig=f'<div class="zfigc"><div class="zrowc">{STT("s4a", ST, range(5))}{STT("s4b", ST, range(5, 10))}</div>{W4}</div>', figw='1fr', cls='tight'))
+    KI_TW,
+    ['Variables: <i>gender</i> = EV (columns) · <i>university</i> = RV (rows)',
+     ('Male, Yes: students 2, 6 → 2', H4(idx(ST, 'Male', 'Yes')) + ' tf:w4:a'),
+     ('Female, Yes: students 1, 4, 7, 10 → 4', H4(idx(ST, 'Female', 'Yes'), ':b') + ' tf:w4:a,b'),
+     ('Male, No: students 5, 8 → 2', H4(idx(ST, 'Male', 'No'), ':g') + ' tf:w4:a,b,c'),
+     ('Female, No: students 3, 9 → 2', H4(idx(ST, 'Female', 'No')) + ' tf:w4:a,b,c,d'),
+     ('Totals: rows 6, 4 · columns 4, 6 · total 10 ✓', 'tf:w4:a,b,c,d,e,f,g,h,i')],
+    'Male: 2 yes, 2 no · Female: 4 yes, 2 no', CG + ', 2B Example 4 (pp. 110–111)',
+    fig=f'<div class="zfigc"><div class="zrowc">{STT("s4a", ST, range(5))}{STT("s4b", ST, range(5, 10))}</div>{W4}</div>', figw='1fr', cls='tight', twoside=True))
 PT4 = [('Far', 'Yes'), ('Near', 'No'), ('Far', 'Yes'), ('Near', 'No'), ('Far', 'No'), ('Near', 'Yes'), ('Far', 'Yes'), ('Near', 'No'), ('Far', 'Yes'), ('Far', 'No')]
 Y4T = twoway('y4t', 'Public transport', 'Distance', ['Near', 'Far'], [('Yes', [('a', '1'), ('b', '4')]), ('No', [('c', '3'), ('d', '2')])],
              total=[('g', '4'), ('h', '6'), ('i', '10')], totcol=[('e', '5'), ('f', '5')])
@@ -278,14 +293,14 @@ H4y = lambda t, c='': f'hl:s5a:{t}{c} hl:s5b:{t}{c}'
 S.append(qslide('yt', 4, 'Constructing a two-way frequency table', 'Written for 12MAG',
     ASK('The following data were obtained when a sample of ten Year 12 students were asked if they usually catch public transport to school (<i>public transport</i>). How far each student lives from school (<i>distance</i>: near or far) was also recorded.',
         'Create a two-way frequency table from these data.'),
-    'EV labels the <b>columns</b>, RV the <b>rows</b><div class="kn">count each PAIR; the totals add to the sample size</div>',
-    ['Catching public transport may depend on distance: <i>distance</i> = EV (columns), <i>public transport</i> = RV (rows).',
-     ('Near and Yes: student 6 → 1 · Far and Yes: students 1, 3, 7, 9 → 4', H4y(idx(PT4, 'Near', 'Yes')) + ' ' + H4y(idx(PT4, 'Far', 'Yes'), ':b') + ' tf:y4t:a,b'),
-     ('Near and No: students 2, 4, 8 → 3 · Far and No: students 5, 10 → 2', H4y(idx(PT4, 'Near', 'No'), ':g') + ' ' + H4y(idx(PT4, 'Far', 'No')) + ' tf:y4t:a,b,c,d'),
-     ('Totals: rows 5, 5 · columns 4, 6 · 10 = the number of students', 'tf:y4t:a,b,c,d,e,f,g,h,i')],
-    'The two-way table opposite.', 'YT-2B-4: written for 12MAG (mirrors Cambridge 2B Example 4). Working by teacher.',
+    KI_TW,
+    ['Variables: <i>distance</i> = EV (columns) · <i>public transport</i> = RV (rows)',
+     ('Yes: near 1 (student 6) · far 4 (students 1, 3, 7, 9)', H4y(idx(PT4, 'Near', 'Yes')) + ' ' + H4y(idx(PT4, 'Far', 'Yes'), ':b') + ' tf:y4t:a,b'),
+     ('No: near 3 (students 2, 4, 8) · far 2 (students 5, 10)', H4y(idx(PT4, 'Near', 'No'), ':g') + ' ' + H4y(idx(PT4, 'Far', 'No')) + ' tf:y4t:a,b,c,d'),
+     ('Totals: rows 5, 5 · columns 4, 6 · total 10 ✓', 'tf:y4t:a,b,c,d,e,f,g,h,i')],
+    'Near: 1 yes, 3 no · Far: 4 yes, 2 no', 'YT-2B-4: written for 12MAG (mirrors Cambridge 2B Example 4). Working by teacher.',
     fig=f'<div class="zfigc"><div class="zrowc">{STT("s5a", PT4, range(5), ("<i>Distance</i>", "<i>Public transport</i>"))}{STT("s5b", PT4, range(5, 10), ("<i>Distance</i>", "<i>Public transport</i>"))}</div>{Y4T}</div>',
-    figw='1fr', cls='tight'))
+    figw='1fr', cls='tight', twoside=True))
 
 # ---- NL: percentaged tables and association (simplified 25 Nov)
 GT2 = twoway('gt2', 'Attitude to gun control', 'Residence', ['Country', 'City'], [('For', ['32', '30']), ('Against', ['26', '12'])], total=['58', '42', '100'], totcol=['62', '38'], cls='zsm')
@@ -304,53 +319,54 @@ def tplw(id_, toks):  # the report template shown from the start in the working 
     return '<div class="zpart ztplw"><div class="ztph">Report template</div>' + report(id_, toks) + '</div>'
 W5 = twoway('w5', 'University', 'Gender', ['Male', 'Female'], [('Yes', ['50', '54']), ('No', ['55', '41'])], total=['105', '95', '200'], totcol=['104', '96'], cls='zsm')
 W5P = twoway('w5p', 'University', 'Gender (%)', ['Male', 'Female'], [('Yes', [('a', '47.6%'), ('b', '56.8%')]), ('No', [('c', '52.4%'), ('d', '43.2%')])], total=['100.0%', '100.0%'], cls='zsm')
-KI_ASSOC = 'Percentage down each <b>EV column</b>, then compare <b>one row</b><div class="kn">clearly different % → associated</div>'
+KI_ASSOC = '<div class="kf">% down each EV column</div><div class="kx"><b>Compare one row.</b><br>Clearly different % → associated.</div>'
 S.append(qslide('ex', 5, 'Describing an association from a percentaged table (2 × 2)', 'Cambridge · Example 5',
     ASK('Are males and females in Year 9 equally likely to indicate an intention to go to university? Data from interviews with 200 Year 9 students are summarised in the following table.',
         'Write a brief report addressing this question and quoting appropriate percentages.'),
     KI_ASSOC,
     [tplw('w5r', ['In this sample of ', ('a', '200 Year 9 students'), ', a greater proportion of ', ('b', 'females'), ' than ', ('c', 'males'), ' (', ('d', '56.8%'), ' compared with ', ('e', '47.6%'),
                   ') were intending to go to university. There ', ('f', 'is'), ' an association between ', ('g', 'gender'), ' and ', ('h', 'intention to go to university'), '.']),
-     (r'Male column: $\dfrac{50}{105} \times 100 = 47.6\%$ yes', 'hl:w5:0,900 tf:w5p:a,c'),
-     (r'Female column: $\dfrac{54}{95} \times 100 = 56.8\%$ yes', 'hl:w5:1,901:b tf:w5p:a,b,c,d'),
-     ('Sentence 1: the sample, then compare the <b>Yes</b> row.', 'tf:w5p:a,b,c,d hl:w5p:0,1 tf:w5r:a,b,c,d,e'),
-     ('Sentence 2: 56.8% and 47.6% are clearly different → associated.', 'tf:w5p:a,b,c,d tf:w5r:a,b,c,d,e,f,g,h')],
-    'The completed report (above).', CG + ', 2B Example 5 (p. 114, report verbatim)',
-    fig='<div class="zfigc">' + W5 + W5P + '</div>', figw='.75fr', cls='tight zs16', ans_do='tf:w5p:a,b,c,d tf:w5r:a,b,c,d,e,f,g,h'))
+     (r'Male: $\dfrac{50}{105} \times 100 = 47.6\%$ yes', 'hl:w5:0,900 tf:w5p:a,c'),
+     (r'Female: $\dfrac{54}{95} \times 100 = 56.8\%$ yes', 'hl:w5:1,901:b tf:w5p:a,b,c,d'),
+     ('Sentence 1: the sample, then compare the Yes row', 'tf:w5p:a,b,c,d hl:w5p:0,1 tf:w5r:a,b,c,d,e'),
+     ('Sentence 2: 56.8% vs 47.6% clearly differ → associated', 'tf:w5p:a,b,c,d tf:w5r:a,b,c,d,e,f,g,h')],
+    'males 47.6% vs females 56.8%: associated', CG + ', 2B Example 5 (p. 114, report verbatim)',
+    fig='<div class="zfigc">' + W5 + W5P + '</div>', figw='.75fr', cls='tight zs16', ans_do='tf:w5p:a,b,c,d tf:w5r:a,b,c,d,e,f,g,h', twoside=True))
 Y4 = twoway('y4', 'preference', 'age', ['under 20', '%', '20 and over', '%'], [('hardcopy', ['20', '56%', '15', '75%']), ('digital', ['16', '44%', '5', '25%'])], total=['36', '100%', '20', '100%'])
 S.append(qslide('yt', 5, 'Describing an association from a percentaged two-way table', 'Edrolo 2A WE4',
     ASK('A group of people were surveyed on their <i>preference</i> towards reading hardcopy or digital books. Their <i>age</i> (under 20, 20 and over) was recorded along with their book <i>preference</i> (hardcopy, digital). The results were displayed in a two-way percentage frequency table.',
         'Is there an association between <i>age</i> and <i>preference</i>? Justify your answer by quoting appropriate percentages.'),
     KI_ASSOC,
-    [('Compare the <b>hardcopy</b> row: 56% (under 20) vs 75% (20 and over).', 'hl:y4:1 hl:y4:3:b'),
-     ('<b>Sentence 1</b>: In this sample, a higher percentage of people aged 20 and over than people under 20 prefer hardcopy books: 75% compared with 56%.', 'hl:y4:1 hl:y4:3:b'),
-     ('<b>Sentence 2</b>: This indicates that <i>preference</i> is associated with <i>age</i>.', 'hl:y4:1 hl:y4:3:b')],
+    [('Compare: hardcopy row, 56% (under 20) vs 75% (20 and over)', 'hl:y4:1 hl:y4:3:b'),
+     ('Sentence 1: In this sample, a higher percentage of people aged 20 and over than people under 20 prefer hardcopy books: 75% compared with 56%.', 'hl:y4:1 hl:y4:3:b'),
+     ('Sentence 2: This indicates that <i>preference</i> is associated with <i>age</i>.', 'hl:y4:1 hl:y4:3:b')],
     'Yes: 75% vs 56% prefer hardcopy, so <i>preference</i> and <i>age</i> are associated.', ED + ', 2A Worked example 4 (p. 110). Working by teacher.',
-    fig=Y4, figw='.9fr', cls='tight'))
+    fig=Y4, figw='.9fr', cls='tight', twoside=True))
 W6 = twoway('w6', 'Interest in sport', 'Age group (%)', ['Under 18 years', '19–25 years', '26–35 years', '36–50 years'],
             [('High', ['56.5', '50.2', '40.7', '35.0']), ('Medium', ['30.1', '34.4', '36.8', '44.7']), ('Low', ['13.4', '15.4', '22.5', '20.3'])], total=['100.0'] * 4, cls='zsm')
 S.append(qslide('ex', 6, 'Describing associations from a percentaged table (3 × 3)', 'Cambridge · Example 6',
-    '<span id="e6q">' + ASK(f'A survey was conducted with 1000 males under 50 years old. As part of this survey, they were asked to rate their {HL("v1", "interest in sport")} as ‘high’, ‘medium’, or ‘low’. Their {HL("v2", "age group")} was also recorded as ‘under 18’, ‘19–25’, ‘26–35’ and ‘36–50’.',
-                            'The results are displayed in the table.') + '</span>',
-    KI_ASSOC, [], None, CG + ', 2B Example 6 (pp. 115–116)',
-    parts=[('a', 'Which is the explanatory variable, <i>interest in sport</i> or <i>age group</i>?',
-            [], '<i>Age group</i> is the EV: <i>interest in sport</i> depends on <i>age group</i>.'),
-           ('b', 'Is there an association between <i>interest in sport</i> and <i>age group</i>? Write a brief response quoting appropriate percentages.',
-            [tplw('w6r', [('a', 'There is an association between the level of interest in sport and age.'), ' ', ('b', 'A high level of interest in sport is seen to decrease steadily across the age categories'),
-                          ' ', ('c', 'from 56.5% for under 18 years, 50.2% for 19–25 years, 40.7% for 26–35 years to, at its lowest, 35% for 36–50 years.')]), ], 'The % differ → associated; row <b>High</b> falls as age rises.', 'hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b,c')],
-    fig=W6, figw='.7fr', cls='tight zs16 e6s'))
+    '<span id="e6q">' + ASK(f'A survey was conducted with 1000 males under 50 years old. As part of this survey, they were asked to rate their {HL("v1", "interest in sport")} as ‘high’, ‘medium’, or ‘low’. Their {HL("v2", "age group")} was also recorded as ‘under 18’, ‘19–25’, ‘26–35’ and ‘36–50’. The results are displayed in the table.',
+                            '<b>a</b> Which is the explanatory variable, <i>interest in sport</i> or <i>age group</i>?<br><b>b</b> Is there an association between <i>interest in sport</i> and <i>age group</i>? Write a brief response quoting appropriate percentages.') + '</span>',
+    KI_ASSOC,
+    [tplw('w6r', [('a', 'There is an association between the level of interest in sport and age.'), ' ', ('b', 'A high level of interest in sport is seen to decrease steadily across the age categories'),
+                  ' ', ('c', 'from 56.5% for under 18 years, 50.2% for 19–25 years, 40.7% for 26–35 years to, at its lowest, 35% for 36–50 years.')]),
+     ('a: <i>interest in sport</i> depends on <i>age group</i> → EV = <i>age group</i>', 'hl:w6:ev:b'),
+     ('b: compare the High row: 56.5 → 50.2 → 40.7 → 35.0', 'hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b'),
+     ('Write: quote all four percentages', 'hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b,c')],
+    'EV = age group · associated: high falls 56.5% → 35%', CG + ', 2B Example 6 (pp. 115–116)',
+    fig=W6, figw='1fr', cls='tight', ans_do='hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b,c', twoside=True))
 Y6 = twoway('y6', 'Social media use', 'Year level (%)', ['Year 7–8', 'Year 9–10', 'Year 11–12'],
             [('Daily', ['48.0', '62.5', '75.0']), ('Weekly', ['32.0', '25.0', '18.5']), ('Rarely', ['20.0', '12.5', '6.5'])], total=['100.0'] * 3, cls='zsm')
 S.append(qslide('yt', 6, 'Describing associations from a percentaged table (3 × 3)', 'Written for 12MAG',
-    ASK('A survey was conducted with 600 secondary school students. As part of this survey, they were asked how often they use social media: ‘daily’, ‘weekly’ or ‘rarely’. Their year level was also recorded as ‘Year 7–8’, ‘Year 9–10’ or ‘Year 11–12’.',
-        'The results are displayed in the table.'),
-    KI_ASSOC, [], None, 'YT-2B-6: written for 12MAG (mirrors Cambridge 2B Example 6). Working by teacher.',
-    parts=[('a', 'Which is the explanatory variable, <i>social media use</i> or <i>year level</i>?', [('Does <i>social media use</i> depend on <i>year level</i>? ✓', 'hl:y6:ev:b')], '<i>Year level</i> is the EV.'),
-           ('b', 'Is there an association between <i>social media use</i> and <i>year level</i>? Write a brief response quoting appropriate percentages.',
-            [('<b>Sentence 1</b>: There is an association between social media use and year level.', None),
-             ('<b>Sentence 2</b>: Daily social media use increases steadily across the year levels, from 48.0% for Year 7–8, to 62.5% for Year 9–10, to 75.0% for Year 11–12.', 'hl:y6:l0 hl:y6:0,1,2')],
-            'Associated: daily use rises 48.0% → 62.5% → 75.0%.', 'hl:y6:l0 hl:y6:0,1,2')],
-    fig=Y6, figw='.8fr', cls='tight zs16'))
+    ASK('A survey was conducted with 600 secondary school students. As part of this survey, they were asked how often they use social media: ‘daily’, ‘weekly’ or ‘rarely’. Their year level was also recorded as ‘Year 7–8’, ‘Year 9–10’ or ‘Year 11–12’. The results are displayed in the table.',
+        '<b>a</b> Which is the explanatory variable, <i>social media use</i> or <i>year level</i>?<br><b>b</b> Is there an association between <i>social media use</i> and <i>year level</i>? Write a brief response quoting appropriate percentages.'),
+    KI_ASSOC,
+    [('a: <i>social media use</i> depends on <i>year level</i> → EV = <i>year level</i>', 'hl:y6:ev:b'),
+     ('b: compare the Daily row: 48.0 → 62.5 → 75.0', 'hl:y6:l0 hl:y6:0,1,2'),
+     ('Sentence 1: There is an association between social media use and year level.', 'hl:y6:l0 hl:y6:0,1,2'),
+     ('Sentence 2: Daily use increases steadily across the year levels, from 48.0% for Year 7–8, to 62.5% for Year 9–10, to 75.0% for Year 11–12.', 'hl:y6:l0 hl:y6:0,1,2')],
+    'a: <i>year level</i> · b: associated, daily use rises 48.0% → 75.0%', 'YT-2B-6: written for 12MAG (mirrors Cambridge 2B Example 6). Working by teacher.',
+    fig=Y6, figw='1fr', cls='tight', ans_do='hl:y6:l0 hl:y6:0,1,2', twoside=True))
 
 # ---- NL: segmented bar chart (25 Nov: what it is for; everything fits)
 SM = twoway('smt', 'Smoking status', 'Education level (%)', ['Year 9 or less', 'Year 10 or 11', 'Year 12', 'University'],
@@ -371,44 +387,44 @@ W7T = twoway('w7', 'Interest in sport', 'Age group (%)', ['Under 18', '19–25',
              [('High', ['56.5', '50.2', '40.7', '35.0']), ('Medium', ['30.1', '34.4', '36.8', '44.7']), ('Low', ['13.4', '15.4', '22.5', '20.3'])], total=['100.0'] * 4, cls='zxs')
 S.append(qslide('ex', 7, 'Constructing a segmented bar chart', 'Cambridge · Example 7',
     'Construct a segmented bar chart to display the association <i>interest in sport</i> and <i>age group</i> displayed in the table in Example 6.',
-    'One 100% bar per <b>EV</b> category<div class="kn">segments = RV; add a key</div>',
-    [('<i>Age group</i> is the EV: horizontal axis. Vertical axis 0% to 100%.', 'ax:w7g'), ('Under 18: High to 56.5 · Medium to 86.6 · Low to 100', 'ax:w7g hl:w7:0,100,200 bg:w7g:0,1,2'),
-     ('19–25: 50.2 · 84.6 · 100', 'ax:w7g hl:w7:1,101,201 bg:w7g:0,1,2,10,11,12'), ('26–35 and 36–50, then the key', 'hl:w7:2,102,202,3,103,203 ' + ALLW7)],
-    'The segmented bar chart opposite.', CG + ', 2B Example 7 (pp. 116–117)',
+    KI_SB,
+    [('Axes: <i>age group</i> (EV) across · 0–100% up', 'ax:w7g'), ('Under 18: High to 56.5 · Medium to 86.6 · Low to 100', 'ax:w7g hl:w7:0,100,200 bg:w7g:0,1,2'),
+     ('19–25: 50.2 · 84.6 · 100', 'ax:w7g hl:w7:1,101,201 bg:w7g:0,1,2,10,11,12'), ('Then: 26–35, 36–50 and the key', 'hl:w7:2,102,202,3,103,203 ' + ALLW7)],
+    'one 100% bar per age group, cut into High · Medium · Low', CG + ', 2B Example 7 (pp. 116–117)',
     fig='<div class="zfigc">' + W7T + schart('w7g', [('Under 18', [56.5, 30.1, 13.4]), ('19–25', [50.2, 34.4, 15.4]), ('26–35', [40.7, 36.8, 22.5]), ('36–50', [35.0, 44.7, 20.3])],
-        ['High', 'Medium', 'Low'], 100, 20, 'Interest in sport (%)', 'Age group (years)', h=300) + '</div>', figw='1.15fr', cls='tight', ans_do=ALLW7))
+        ['High', 'Medium', 'Low'], 100, 20, 'Interest in sport (%)', 'Age group (years)', h=300) + '</div>', figw='1.15fr', cls='tight', ans_do=ALLW7, twoside=True))
 HT_ = twoway('y7t', 'height', 'year level', ['Year 11', 'Year 12'], [('short', ['15%', '20%']), ('average', ['20%', '30%']), ('tall', ['65%', '50%'])], total=['100%', '100%'], cls='zsm')
 S.append(qslide('yt', 7, 'Constructing a percentage segmented bar chart', 'Edrolo 2A WE3',
     ASK('A group of students in Year 11 and Year 12 were asked to describe their <i>height</i> as ‘short’, ‘average’ or ‘tall’. Their responses, as well as their <i>year level</i>, were recorded in the following percentage frequency table.',
         'Use the frequency table to construct a percentage segmented bar chart.'),
-    'One 100% bar per <b>EV</b> category<div class="kn">each segment ends at the previous end + its %</div>',
-    [('<i>Year level</i> is the EV: horizontal axis. Vertical axis 0 to 100%.', 'ax:y7g'),
+    KI_SB,
+    [('Axes: <i>year level</i> (EV) across · 0–100% up', 'ax:y7g'),
      ('Year 11: short ends at 15 · average at 35 · tall at 100', 'ax:y7g hl:y7t:0,100,200 bg:y7g:0,1,2'),
-     ('Year 12: 20 · 50 · 100; add a legend', 'ax:y7g hl:y7t:1,101,201 bg:y7g:0,1,2,10,11,12 lg:y7g')],
-    'The percentage segmented bar chart opposite.', ED + ', 2A Worked example 3 (p. 109). Working by teacher.',
+     ('Year 12: short ends at 20 · average at 50 · tall at 100 · add a key', 'ax:y7g hl:y7t:1,101,201 bg:y7g:0,1,2,10,11,12 lg:y7g')],
+    'one 100% bar per year level, cut into short · average · tall', ED + ', 2A Worked example 3 (p. 109). Working by teacher.',
     fig='<div class="zfigc">' + HT_ + schart('y7g', [('Year 11', [15, 20, 65]), ('Year 12', [20, 30, 50])], ['short', 'average', 'tall'], 100, 20, 'frequency (%)', 'year level', h=300) + '</div>',
-    figw='.9fr', cls='tight', ans_do='ax:y7g bg:y7g:0,1,2,10,11,12 lg:y7g'))
+    figw='.9fr', cls='tight', ans_do='ax:y7g bg:y7g:0,1,2,10,11,12 lg:y7g', twoside=True))
 S.append(qslide('ex', 8, 'Identifying and describing associations from a segmented bar chart', 'Cambridge · Example 8',
     ASK('The percentaged segmented bar chart below shows the association between <i>preferred holiday</i> (country or coast) and <i>age group</i> (under 40, 40 or over) for a sample of 800 visitors to a travel website.',
         'Does the percentaged segmented bar chart support the contention there is an association between <i>preferred holiday</i> and <i>age group</i>?'),
-    'Look <b>across</b> one segment<div class="kn">heights differ → associated; quote the two %</div>',
+    KI_RD,
     [tplw('w8r', ['There ', ('a', 'is'), ' an association between the ', ('b', 'holiday preference'), ' and ', ('c', 'age'), '. Those aged under forty are more likely to choose a coastal holiday (',
                   ('d', '75%'), ') than those aged forty or over (', ('e', '60%'), ').']),
-     ('Compare one segment: <b>coast</b>: 75% (under 40) vs 60% (40 and over).', 'hl:w8g:0 hl:w8g:10:b tf:w8r:d,e'),
-     ('Different heights → associated.', 'hl:w8g:0 hl:w8g:10:b tf:w8r:a,b,c,d,e')],
-    'The completed report (above).', CG + ', 2B Example 8 (p. 117)',
+     ('Compare: coast segment, 75% (under 40) vs 60% (40 and over)', 'hl:w8g:0 hl:w8g:10:b tf:w8r:d,e'),
+     ('Decide: different heights → associated', 'hl:w8g:0 hl:w8g:10:b tf:w8r:a,b,c,d,e')],
+    'coast 75% vs 60%: associated', CG + ', 2B Example 8 (p. 117)',
     fig=schart('w8g', [('under 40', [75, 25]), ('40 and over', [60, 40])], ['coast', 'country'], 100, 20, 'Preferred holiday (%)', 'Age group', full=True, h=320), figw='.85fr', cls='tight',
-    ans_do='hl:w8g:0 hl:w8g:10:b tf:w8r:a,b,c,d,e'))
+    ans_do='hl:w8g:0 hl:w8g:10:b tf:w8r:a,b,c,d,e', twoside=True))
 S.append(qslide('yt', 8, 'Describing an association from a percentage segmented bar chart', 'Edrolo 2A WE5',
     ASK('A large group of people between the ages of 18 and 25 were asked what their current <i>employment status</i> was. They were classified as either ‘employed’ or ‘unemployed’. Their <i>age</i> was also recorded and classified as ‘18–21’ or ‘22–25’. The results have been displayed in a percentage segmented bar chart.',
         'Is there an association between <i>employment status</i> and <i>age</i>? Justify your answer by quoting appropriate percentages.'),
-    'Look <b>across</b> one segment<div class="kn">heights differ → associated; quote the two %</div>',
-    [('Compare the <b>employed</b> segment: 40% (18–21) vs 75% (22–25).', 'hl:y8g:0 hl:y8g:10:b'),
-     ('<b>Sentence 1</b>: In this sample, a higher percentage of 22–25 year olds than 18–21 year olds were employed: 75% compared with 40%.', 'hl:y8g:0 hl:y8g:10:b'),
-     ('<b>Sentence 2</b>: This indicates that <i>employment status</i> is associated with <i>age</i>.', 'hl:y8g:0 hl:y8g:10:b')],
+    KI_RD,
+    [('Compare: employed segment, 40% (18–21) vs 75% (22–25)', 'hl:y8g:0 hl:y8g:10:b'),
+     ('Sentence 1: In this sample, a higher percentage of 22–25 year olds than 18–21 year olds were employed: 75% compared with 40%.', 'hl:y8g:0 hl:y8g:10:b'),
+     ('Sentence 2: This indicates that <i>employment status</i> is associated with <i>age</i>.', 'hl:y8g:0 hl:y8g:10:b')],
     'Yes: 75% vs 40% employed, so <i>employment status</i> and <i>age</i> are associated.', ED + ', 2A Worked example 5 (pp. 110–111). Working by teacher.',
     fig=schart('y8g', [('18–21', [40, 60]), ('22–25', [75, 25])], ['employed', 'unemployed'], 100, 20, 'frequency (%)', 'age', full=True, h=320), figw='.85fr', cls='tight',
-    ans_do='hl:y8g:0 hl:y8g:10:b'))
+    ans_do='hl:y8g:0 hl:y8g:10:b', twoside=True))
 
 # ---- Exits
 UK = [('Belfast', 'high', 'small', 52), ('Edinburgh', 'high', 'small', 43), ('London', 'high', 'large', 40), ('Manchester', 'high', 'large', 44), ('Brighton and Hove', 'high', 'small', 35), ('Bournemouth', 'high', 'small', 36),
@@ -424,13 +440,12 @@ S.append(qslide('exit', '1 of 2', 'Show what you know', 'VCAA 2018 Exam 2 Q1d',
     ASK('The data in Table 1 relates to the impact of traffic congestion in 2016 on travel times in 23 cities in the United Kingdom (UK). The four variables in this data set are: <i>city</i> – name of city · <i>congestion level</i> – traffic congestion level (high, medium, low) · <i>size</i> – size of city (large, small) · <i>increase in travel time</i> – increase in travel time due to traffic congestion (minutes per day).'
         f'<div class="zgapt"><b>Table 1</b><div class="zrowc zukw">{UKT("u1", range(12))}{UKT("u2", range(12, 23))}</div></div>',
         'Use the data in Table 1 to complete the following two-way frequency table, Table 2.'),
-    'Count each <b>pair</b> of categories<div class="kn">check: the total = the number of cities</div>',
+    '<div class="kf">Count each pair</div><div class="kx"><b>Check:</b> the total = the number of cities.</div>',
     ['<div class="zpart zt2"><b>Table 2</b>' + X1 + '</div>',
      ('High and large: London, Manchester → 2', HU('high', 'large') + ' tf:x1t:a'),
-     ('Medium: small 4 · large 2', HU('medium', 'small', 'b') + ' ' + HU('medium', 'large', 'g') + ' tf:x1t:a,b,c'),
-     ('Low: small 8 · large 3', HU('low', 'small', 'b') + ' ' + HU('low', 'large', 'g') + ' tf:x1t:a,b,c,d,e'),
-     ('Total large: 2 + 2 + 3 = 7 · check: 16 + 7 = 23 cities', 'tf:x1t:a,b,c,d,e,f')],
-    'Table 2 completed (above).', ED + ', 2A Q11 (VCAA 2018 Further Mathematics Exam 2 Core Q1d); % = average 1.9 out of 2 from the examiner report.',
+     ('Medium, low: small 4, 8 · large 2, 3', HU('medium', 'small', 'b') + ' ' + HU('medium', 'large', 'g') + ' ' + HU('low', 'small', 'b') + ' ' + HU('low', 'large', 'g') + ' tf:x1t:a,b,c,d,e'),
+     ('Total: large 2 + 2 + 3 = 7 · 16 + 7 = 23 ✓', 'tf:x1t:a,b,c,d,e,f')],
+    'large: high 2 · medium 4, 2 · low 8, 3 · total 7', ED + ', 2A Q11 (VCAA 2018 Further Mathematics Exam 2 Core Q1d); % = average 1.9 out of 2 from the examiner report.',
     figw='1.55fr', marks=2, vcaa=94, cls='tight zs16 x1s', ans_do='tf:x1t:a,b,c,d,e,f'))
 OT = lambda d, i, t: (f'<table class="ztab zot"><tr><th></th><th>Under 55</th><th>55 and over</th></tr><tr><td>domestic</td><td>{d[0]}</td><td>{d[1]}</td></tr>'
                       f'<tr><td>international</td><td>{i[0]}</td><td>{i[1]}</td></tr><tr><td><b>Total</b></td><td>{t[0]}</td><td>{t[1]}</td></tr></table>')
@@ -438,9 +453,9 @@ OPTDIST['2 of 2'] = [50, 13, 28, 1, 8]
 S.append(qslide('exit', '2 of 2', 'Show what you know', 'VCAA 2021 Exam 1 Q3',
     ASK('The percentaged segmented bar chart below shows the <i>age</i> (under 55 years, 55 years and over) of visitors at a travel convention, segmented by <i>preferred travel destination</i> (domestic, international). The results could also be summarised in a two-way frequency table.',
         'Which one of the following frequency tables could match the percentaged segmented bar chart?'),
-    'Work out the column % of each table<div class="kn">and compare with the chart</div>',
-    ['Read the chart: under 55: 65% domestic, 35% international · 55 and over: 45% domestic, 55% international.', 'A: 91/140 = 65%, 49/140 = 35%, 90/200 = 45%, 110/200 = 55% ✓'],
-    'Table A gives the same percentages as the chart.', ED + ', 2A Q13 (VCAA 2021 Further Mathematics Exam 1 Core Q3); % from the examiner report.',
+    '<div class="kf">Column % of each table</div><div class="kx"><b>Compare with the chart.</b><br>Only one table matches.</div>',
+    ['Chart: domestic 65% (under 55) · 45% (55 and over)', r'Check A: $\frac{91}{140} = 65\%$ · $\frac{90}{200} = 45\%$ ✓'],
+    'A · its column % match the chart', ED + ', 2A Q13 (VCAA 2021 Further Mathematics Exam 1 Core Q3); % from the examiner report.',
     fig=schart('x2g', [('under 55 years', [65, 35]), ('55 years and over', [45, 55])], ['domestic', 'international'], 100, 20, 'percentage', 'age (years)', full=True, h=250),
     figw='1.7fr', marks=1, vcaa=50, cls='x2s',
     opts=[('A', OT((91, 90), (49, 110), (140, 200))), ('B', OT((65, 35), (45, 55), (110, 90))), ('C', OT((35, 55), (65, 45), (100, 100))), ('D', OT((50, 70), (100, 50), (150, 120))), ('E', OT((71, 39), (29, 61), (100, 100)))], key='A'))
@@ -450,6 +465,10 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
            'Exercise 2A: Bivariate data', CG + ', Exercises 2A and 2B; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.ztab.zuk td,.ztab.zuk th{padding:2px 5px!important;font-size:12.5px}.ztab.zot td,.ztab.zot th{padding:1px 3px!important;font-size:10.5px}.x2s .zmc>div{padding:4px 6px!important}.x2s .zmc>div{min-width:0}.x2s .zmc .pc{font-size:13px!important}
+.zukw{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ztab.zuk{width:100%}.slide table.ztab.zuk td,.slide table.ztab.zuk th{white-space:normal!important}
+.x2s .zmc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+
 #e3s [data-i=xl],#y3s [data-i=xl]{fill:#1565c0!important;font-weight:bold}#e3s [data-i=yl],#y3s [data-i=yl]{fill:#2e7d32!important;font-weight:bold}
 .slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:15.5px!important;line-height:1.3!important;margin:2px 0!important}
 #cn .zc{min-width:44px;text-align:center;font-size:18px}
@@ -503,6 +522,8 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
 .zabct .zask{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 18px;font-size:19px!important;font-weight:400;color:var(--ink)!important}.zopts{margin-top:4px;font-size:inherit;font-weight:400;color:var(--ink)}.zopts span{font-weight:800;color:var(--navy)}
+.evtest{background:#fff;border:2px dashed var(--navy);border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.6;color:var(--ink)}.evtest>b:first-child{display:block;color:var(--navy);font-size:18px}
+.bv2{margin-top:16px!important}.evtab{margin:10px auto!important;font-size:16px}.evh{background:#eef4ff!important}.rvh{background:#eef9f0!important;white-space:nowrap}.evq{font-size:19px;line-height:1.8;color:var(--ink);padding:24px 0}
 .zabct{display:block;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
 .zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
@@ -511,7 +532,7 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .slide.z.zabc .zpc3 .st.final{margin-top:auto!important;margin-bottom:0!important;font-size:19px!important}
 .zgph{text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:4px 8px 2px}.zgph svg{width:auto;height:135px;display:block;margin:0 auto}.zgph svg text{font-size:18px!important}.zgph svg text[transform]{font-size:13px!important}.zgph svg text[font-size="10"],.zgph svg text[font-size="11"]{font-size:15px!important}.zgph em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:15px}
 .vtags{display:flex;flex-direction:column;gap:4px}.vtag{display:block;border-radius:8px;padding:4px 10px;font-size:15px;color:var(--ink);border:1.5px solid}.vtag b{font-weight:800}
-.vn{background:#eef4ff;border-color:#4a7fd4}.vc{background:#fffbe6;border-color:#f2c200}
+.vn{background:#eef4ff;border-color:#4a7fd4}.vg{background:#eef9f0;border-color:#3aa35b}.ztest{font-size:16px;color:var(--ink);margin-bottom:2px}.zabk{display:grid!important;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.vc{background:#fffbe6;border-color:#f2c200}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
 .zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:440px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
 .zpc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}

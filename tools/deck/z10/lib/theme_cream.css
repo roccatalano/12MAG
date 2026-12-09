@@ -139,8 +139,8 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .slide.z .zw .st.final.zfin1:not(.show){opacity:0!important}
 span.zsc{display:none}.st:has(span.zsc){margin:0!important;height:0;min-height:0;padding:0!important;border:0!important}
 /* one text size in every Do Now / exit working card (Rocco, 9 Dec: consistent across slides) */
-.slide.k-dn .zworkc>.st,.slide.k-exit .zworkc>.st,.slide.k-apk .zworkc>.st{font-size:19px!important}
-.slide.k-dn .zw>.st.final,.slide.k-exit .zw>.st.final,.slide.k-apk .zw>.st.final{font-size:20px!important}
+.slide.k-ex .zworkc>.st,.slide.k-yt .zworkc>.st,.slide.k-dn .zworkc>.st,.slide.k-exit .zworkc>.st,.slide.k-apk .zworkc>.st{font-size:19px!important}
+.slide.k-ex .zw>.st.final,.slide.k-yt .zw>.st.final,.slide.k-dn .zw>.st.final,.slide.k-exit .zw>.st.final,.slide.k-apk .zw>.st.final{font-size:20px!important}
 .zworkc .zm{white-space:normal}
 /* data tables as a white card (Rocco, 9 Dec): soft header column, thin row lines, no heavy grid */
 .slide table.ztab{border-collapse:separate!important;border-spacing:0;background:#fff;border:2px solid var(--line)!important;border-radius:12px;overflow:hidden;margin:6px 0 10px}
@@ -157,8 +157,18 @@ span.zsc{display:none}.st:has(span.zsc){margin:0!important;height:0;min-height:0
 .slide.twos .zworkc>.st{font-size:19px!important}
 .zpart{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:18px;line-height:1.45;color:var(--ink)}
 .zpart .zpl{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:14px;margin-right:8px;font-weight:800}
-.zpart [data-f]{display:block;margin-top:6px;color:#1d5c3a;font-weight:800;background:#e8f5ec;border-left:6px solid var(--green);border-radius:8px;padding:4px 10px;opacity:0;transition:opacity .3s}
-.zpart [data-f].on{opacity:1}
+.slide.twos .zpart [data-f]{display:block;margin-top:6px;color:#1d5c3a;font-weight:800;background:#e8f5ec;border-left:6px solid var(--green);border-radius:8px;padding:4px 10px;opacity:0;transition:opacity .3s}
+.slide.twos .zpart [data-f].on{opacity:1}
 .slide.twos .zq,.slide.twos .zq *{font-weight:400}.slide.twos .zq b{font-weight:800}
 .slide.twos .zask{font-size:18px!important;line-height:1.45}
-.slide.twos .zpart{font-size:18px!important}.slide.twos .zpart [data-f]{font-weight:800!important}.slide.twos .zpl{font-weight:800!important}
+.slide.twos .zpart{font-size:18px!important}.slide.twos .slide.twos .zpart [data-f]{font-weight:800!important}.slide.twos .zpl{font-weight:800!important}
+
+/* question stem as a card on Example / You try / exit slides (Rocco, 9 Dec) */
+.slide.k-ex .zq,.slide.k-yt .zq{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 16px}
+.zworkc>.st{white-space:normal!important;overflow:visible!important}
+.slide .zfig .zq{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 16px}
+.zworkc .zm{min-width:0;flex:1 1 auto;white-space:normal!important}.zworkc .zlab:empty{display:none}
+
+.zrep{border:2px solid var(--line)!important;border-radius:12px;font-size:17px!important;line-height:1.7!important}.ztplw{background:transparent!important;border:0!important;padding:0!important}.ztph{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.zrep,.zrep *{font-weight:400!important}.zrep .zrb.on{font-weight:800!important}
+.zrep .zrb.on{color:var(--navy)!important}
