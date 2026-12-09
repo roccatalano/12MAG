@@ -740,6 +740,7 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zw>.st.zshell{white-space:normal;font-size:inherit;margin-top:10px}
 .zw>.st.zshell::before{content:none!important}
 .zfins{margin:6px 0 0!important}
+.slide.z .zw .st.final.zfin1:not(.show){opacity:0!important}
 </style></head><body>
 <div class="stage" id="stage">
 <section class="slide title cover"><h1>Investigating associations between two categorical variables</h1><div class="unit">12MAG · Unit 3 · AOS 1 Data analysis</div><div class="pp" style="font-size:22px;margin-top:14px">Cambridge General Mathematics Units 3&amp;4</div><ul style="list-style:none;padding:0;margin:10px 0 0;font-size:22px;line-height:1.5;text-align:left"><li>2A Bivariate data – Classifying the variables (pp. 104–107)</li><li>2B Investigating associations between categorical variables (pp. 108–119)</li></ul><span class="pg" style="display:none"></span></section>
@@ -1197,5 +1198,5 @@ document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createE
 // cards appear one at a time (Rocco, 9 Dec): click → empty card (ask the class), click → its contents
 document.querySelectorAll('.slide.k-dn .zw,.slide.k-exit .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(!ki||!ki.querySelector('.kb.zkis'))return;
   [ki,w.querySelector(':scope>.zworkc')].forEach(c=>c&&c.classList.add('st','zshell'));
-  const f=w.querySelector(':scope>.st.final');if(f){const s=document.createElement('div');s.className='st zshell zfins';f.before(s);s.append(f)}});
+  const f=w.querySelector(':scope>.st.final');if(f)f.classList.add('zfin1')});
 </script></body></html>
