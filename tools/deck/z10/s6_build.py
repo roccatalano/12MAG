@@ -133,20 +133,26 @@ GRID = ('<table class="zkind" id="kg"><tr><th></th><th class="zk1">Categorical</
 _ax = '<line x1="50" y1="8" x2="50" y2="140" stroke="#1f2a44" stroke-width="2"/><line x1="50" y1="140" x2="285" y2="140" stroke="#1f2a44" stroke-width="2"/>'
 _yl = lambda t: f'<text x="14" y="74" font-size="13" fill="#1f2a44" text-anchor="middle" transform="rotate(-90 14 74)">{t}</text>'
 _xl = lambda t: f'<text x="168" y="178" font-size="13" fill="#1f2a44" text-anchor="middle" font-weight="700">{t}</text>'
-SV_SEG = ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl('percentage (%)')
+def sv_seg(xl, cats=('city', 'country'), lt='Greens voter', lv=('yes', 'no')):
+    return ('<svg viewBox="0 0 340 185" class="bvsv">' + _ax + _yl('percentage (%)')
           + ''.join(f'<rect x="{x}" y="8" width="55" height="{a}" fill="#f2c200"/><rect x="{x}" y="{8+a}" width="55" height="{132-a}" fill="#4a7fd4"/>' for x, a in ((80, 45), (180, 90)))
-          + '<text x="107" y="156" font-size="13" fill="#1f2a44" text-anchor="middle">city</text><text x="207" y="156" font-size="13" fill="#1f2a44" text-anchor="middle">country</text>'
-          + '<text x="243" y="14" font-size="10" font-weight="700" fill="#1f2a44">Greens voter</text><rect x="245" y="20" width="10" height="10" fill="#4a7fd4"/><text x="259" y="29" font-size="11" fill="#1f2a44">yes</text><rect x="245" y="36" width="10" height="10" fill="#f2c200"/><text x="259" y="45" font-size="11" fill="#1f2a44">no</text>'
-          + _xl('place of residence') + '</svg>')
+          + f'<text x="107" y="156" font-size="13" fill="#1f2a44" text-anchor="middle">{cats[0]}</text><text x="207" y="156" font-size="13" fill="#1f2a44" text-anchor="middle">{cats[1]}</text>'
+          + f'<text x="243" y="14" font-size="10" font-weight="700" fill="#1f2a44">{lt}</text><rect x="245" y="20" width="10" height="10" fill="#4a7fd4"/><text x="259" y="29" font-size="11" fill="#1f2a44">{lv[0]}</text><rect x="245" y="36" width="10" height="10" fill="#f2c200"/><text x="259" y="45" font-size="11" fill="#1f2a44">{lv[1]}</text>'
+          + _xl(xl) + '</svg>')
 def _box(y, q0, q1, m, q3, q4, c):
     return (f'<line x1="{q0}" y1="{y}" x2="{q1}" y2="{y}" stroke="#1f2a44" stroke-width="2"/><line x1="{q3}" y1="{y}" x2="{q4}" y2="{y}" stroke="#1f2a44" stroke-width="2"/>'
             f'<rect x="{q1}" y="{y-16}" width="{q3-q1}" height="32" fill="{c}" stroke="#1f2a44" stroke-width="2"/><line x1="{m}" y1="{y-16}" x2="{m}" y2="{y+16}" stroke="#1f2a44" stroke-width="3"/>')
-SV_BOX = ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl('type of vehicle') + _box(45, 65, 100, 125, 150, 205, '#cfe0fb') + _box(105, 95, 140, 170, 205, 270, '#cfe0fb')
-          + '<text x="44" y="49" font-size="13" fill="#1f2a44" text-anchor="end">car</text><text x="44" y="109" font-size="13" fill="#1f2a44" text-anchor="end">bus</text>'
-          + _xl('time to work (minutes)') + '</svg>')
-SV_SCA = ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl('test score (%)')
+def sv_box(yl, groups, xl):
+    return ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl(yl) + _box(45, 65, 100, 125, 150, 205, '#cfe0fb') + _box(105, 95, 140, 170, 205, 270, '#cfe0fb')
+          + f'<text x="44" y="49" font-size="13" fill="#1f2a44" text-anchor="end">{groups[0]}</text><text x="44" y="109" font-size="13" fill="#1f2a44" text-anchor="end">{groups[1]}</text>'
+          + _xl(xl) + '</svg>')
+def sv_sca(xl, yl):
+    return ('<svg viewBox="0 0 300 185" class="bvsv">' + _ax + _yl(yl)
           + ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#3aa35b" stroke="#1f2a44" stroke-width="1.2"/>' for x, y in ((70,122),(90,115),(105,118),(125,98),(140,103),(160,86),(175,82),(190,74),(210,64),(225,57),(245,46),(265,36),(150,92),(200,78)))
-          + _xl('hours studied') + '</svg>')
+          + _xl(xl) + '</svg>')
+SV_SEG = sv_seg('place of residence')
+SV_BOX = sv_box('type of vehicle', ('car', 'bus'), 'time to work (minutes)')
+SV_SCA = sv_sca('hours studied', 'test score (%)')
 BVP = lambda c, h, ex, disp, svg: f'<div class="bvp {c}">' + st(f'<div class="bvph"><b>{h}</b><span>{ex}</span></div>') + st(f'<div class="bvar">↓</div><div class="bvpg"><em>{disp}</em>{svg}</div>') + '</div>'
 S.append(nl_slide('Bivariate data: three kinds',
     '<b>Bivariate data</b>: two variables recorded for each person. The pair of variable types decides the display.',
@@ -160,26 +166,26 @@ KI_BIV = '<div class="kf">Measured → numerical</div><div class="kx"><b>Grouped
 _bare = lambda v: _re.sub(r'<rect x="245"[^>]*/>', '', _re.sub(r'<text[^>]*>.*?</text>', '', v)).replace('viewBox="0 0 300 185"', 'viewBox="40 0 250 150"')
 def twos(kind, num, title, pill, stem, parts, src):
     """a/b/c Example or You try (Rocco, 9 Dec): stem + key idea on top, one tall card per part.
-    parts: (letter, question, [(variable, type)], answer). Click: key idea, then per part: tags, answer."""
+    parts: (letter, question, [(variable, type)], answer, (graph name, svg)). Click: key idea, then per part: tags, answer."""
     tag = lambda v, t: f'<span class="vtag {"vn" if t[0] == "n" else "vc"}"><b>{v}</b> → {t}</span>'
     cards = ''.join(f'<div class="zpc3"><div class="zpch"><span class="zpl">{l}</span>{q}</div>'
                     + st('<div class="vtags">' + ''.join(tag(v, t) for v, t in vs) + '</div>')
-                    + st('<div class="zgph">' + {'two categorical': _bare(SV_SEG) + '<em>segmented bar chart</em>', 'two numerical': _bare(SV_SCA) + '<em>scatterplot</em>'}.get(a, _bare(SV_BOX) + '<em>parallel boxplots</em>') + '</div>')
-                    + st(a, final=True) + '</div>' for l, q, vs, a in parts)
+                    + st('<div class="zgph"><em>' + g[0] + '</em>' + g[1] + '</div>')
+                    + st(a, final=True) + '</div>' for l, q, vs, a, g in parts)
     TAGS_ = {'ex': 'Example', 'yt': 'You try'}
     S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
              f'<div class="zabct"><div class="zask">{stem}</div>' + ki('Key idea', KI_BIV) + '</div><div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
 import re as _re
 STEM1 = 'For each of the following questions, determine if they involve investigating associations between<br>■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.'
 twos('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1', STEM1,
-    [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', [('age', 'numerical'), ('belief in astrology', 'categorical')], 'one numerical and one categorical'),
-     ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', [('weight', 'numerical'), ('blood pressure', 'numerical')], 'two numerical'),
-     ('c', 'Are people who have a driver’s licence (measured as ‘yes’ or ‘no’) more likely to be in favour of lowering the driving age (measured as ‘yes’ or ‘no’)?', [('driver’s licence', 'categorical'), ('lower driving age', 'categorical')], 'two categorical')],
+    [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', [('age', 'numerical'), ('belief in astrology', 'categorical')], 'one numerical and one categorical', ('parallel boxplots', sv_box('belief in astrology', ('yes', 'no'), 'age (years)'))),
+     ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', [('weight', 'numerical'), ('blood pressure', 'numerical')], 'two numerical', ('scatterplot', sv_sca('weight (kg)', 'blood pressure (mmHg)'))),
+     ('c', 'Are people who have a driver’s licence (measured as ‘yes’ or ‘no’) more likely to be in favour of lowering the driving age (measured as ‘yes’ or ‘no’)?', [('driver’s licence', 'categorical'), ('lower driving age', 'categorical')], 'two categorical', ('segmented bar chart', sv_seg('driver’s licence', ('yes', 'no'), 'lower age', ('yes', 'no'))))],
     CG + ', 2A Example 1 (p. 105).')
 twos('yt', 1, 'Identifying associations as categorical or numerical', 'Written for 12MAG', STEM1,
-    [('a', 'Are students who catch public transport to school (measured as ‘yes’ or ‘no’) more likely to support a later school start time (measured as ‘for’ or ‘against’)?', [('public transport', 'categorical'), ('later start', 'categorical')], 'two categorical'),
-     ('b', 'Do students who play a team sport (measured as ‘yes’ or ‘no’) tend to run 100 m faster (time measured in seconds)?', [('team sport', 'categorical'), ('100 m time', 'numerical')], 'one numerical and one categorical'),
-     ('c', 'Do taller students (height measured in cm) tend to have a longer arm span (measured in cm)?', [('height', 'numerical'), ('arm span', 'numerical')], 'two numerical')],
+    [('a', 'Are students who catch public transport to school (measured as ‘yes’ or ‘no’) more likely to support a later school start time (measured as ‘for’ or ‘against’)?', [('public transport', 'categorical'), ('later start', 'categorical')], 'two categorical', ('segmented bar chart', sv_seg('public transport', ('yes', 'no'), 'later start', ('for', 'against')))),
+     ('b', 'Do students who play a team sport (measured as ‘yes’ or ‘no’) tend to run 100 m faster (time measured in seconds)?', [('team sport', 'categorical'), ('100 m time', 'numerical')], 'one numerical and one categorical', ('parallel boxplots', sv_box('team sport', ('yes', 'no'), '100 m time (seconds)'))),
+     ('c', 'Do taller students (height measured in cm) tend to have a longer arm span (measured in cm)?', [('height', 'numerical'), ('arm span', 'numerical')], 'two numerical', ('scatterplot', sv_sca('height (cm)', 'arm span (cm)')))],
     'YT-2A-1: written for 12MAG (mirrors Cambridge 2A Example 1). Working by teacher.')
 
 # ---- NL: EV and RV (redesigned 25 Nov: a test to find which variable depends on which)
@@ -499,11 +505,11 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .zabct{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
 .zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
-.zpc3 .zpch{font-weight:400!important;font-size:17px;line-height:1.45;color:var(--ink);margin-bottom:10px}
+.zpc3 .zpch{font-weight:400!important;font-size:16px;line-height:1.45;color:var(--ink);margin-bottom:10px}
 .zpc3 .st{white-space:normal!important;margin:0 0 8px!important;overflow:visible!important}.zpc3 .st::before{content:none!important}
 .slide.z.zabc .zpc3 .st.final{margin-top:auto!important;margin-bottom:0!important;font-size:19px!important}
-.zgph{text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:4px 8px 2px}.zgph svg{width:auto;height:84px;display:block;margin:0 auto}.zgph em{font-style:normal;font-weight:800;color:var(--navy);font-size:15px}
-.vtags{display:flex;flex-direction:column;gap:6px}.vtag{display:block;border-radius:8px;padding:6px 12px;font-size:17px;color:var(--ink);border:1.5px solid}.vtag b{font-weight:800}
+.zgph{text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:4px 8px 2px}.zgph svg{width:auto;height:118px;display:block;margin:0 auto}.zgph svg text{font-size:18px!important}.zgph svg text[font-size="10"],.zgph svg text[font-size="11"]{font-size:15px!important}.zgph em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:15px}
+.vtags{display:flex;flex-direction:column;gap:4px}.vtag{display:block;border-radius:8px;padding:4px 10px;font-size:15px;color:var(--ink);border:1.5px solid}.vtag b{font-weight:800}
 .vn{background:#eef4ff;border-color:#4a7fd4}.vc{background:#fffbe6;border-color:#f2c200}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
 .zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:440px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
