@@ -130,16 +130,26 @@ GRID = ('<table class="zkind" id="kg"><tr><th></th><th class="zk1">Categorical</
         '<td data-i="nn"><b>two numerical</b><span>hours studied · test score (%)</span><em>scatterplot</em></td></tr></table>')
 # redesigned 9 Dec (Rocco): two steps, sort then pair, plus a COPY box (model: 10MAG L03 teach slides)
 # redesigned 9 Dec (Rocco): sort, then pair. One card style, rows aligned across both columns.
-BVK = lambda c, h, line, ex, col, row: st(f'<div class="bvk {c}" data-gc="{col}/{row}"><b>{h}</b><span>{line}</span><i>{ex}</i></div>')
+BVS = lambda c, h, line: st(f'<div class="bvs {c}"><b>{h}</b><span>{line}</span></div>')
+_ax = '<line x1="30" y1="10" x2="30" y2="150" stroke="#1f2a44" stroke-width="2"/><line x1="30" y1="150" x2="270" y2="150" stroke="#1f2a44" stroke-width="2"/>'
+SV_SEG = ('<svg viewBox="0 0 280 170" class="bvsv">' + _ax
+          + ''.join(f'<rect x="{x}" y="10" width="60" height="{a}" fill="#f2c200"/><rect x="{x}" y="{10+a}" width="60" height="{140-a}" fill="#4a7fd4"/>' for x, a in ((60, 50), (170, 95)))
+          + '<text x="90" y="166" font-size="13" text-anchor="middle" fill="#1f2a44">city</text><text x="200" y="166" font-size="13" text-anchor="middle" fill="#1f2a44">country</text></svg>')
+def _box(y, q0, q1, m, q3, q4, c):
+    return (f'<line x1="{q0}" y1="{y}" x2="{q1}" y2="{y}" stroke="#1f2a44" stroke-width="2"/><line x1="{q3}" y1="{y}" x2="{q4}" y2="{y}" stroke="#1f2a44" stroke-width="2"/>'
+            f'<rect x="{q1}" y="{y-18}" width="{q3-q1}" height="36" fill="{c}" stroke="#1f2a44" stroke-width="2"/><line x1="{m}" y1="{y-18}" x2="{m}" y2="{y+18}" stroke="#1f2a44" stroke-width="3"/>')
+SV_BOX = ('<svg viewBox="0 0 280 170" class="bvsv">' + _ax + _box(50, 50, 90, 120, 150, 210, '#cfe0fb') + _box(110, 80, 130, 160, 200, 255, '#cfe0fb')
+          + '<text x="24" y="55" font-size="13" text-anchor="end" fill="#1f2a44">new</text><text x="24" y="115" font-size="13" text-anchor="end" fill="#1f2a44">old</text></svg>')
+SV_SCA = ('<svg viewBox="0 0 280 170" class="bvsv">' + _ax
+          + ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="#3aa35b" stroke="#1f2a44" stroke-width="1.2"/>' for x, y in ((55,130),(75,122),(90,126),(110,105),(125,110),(145,92),(160,88),(175,80),(195,70),(210,62),(230,50),(250,40),(135,98),(185,84)))
+          + '<text x="150" y="166" font-size="13" text-anchor="middle" fill="#1f2a44">hours studied</text></svg>')
+BVP = lambda c, h, ex, disp, svg: f'<div class="bvp {c}">' + st(f'<div class="bvph"><b>{h}</b><span>{ex}</span></div>') + st(f'<div class="bvar">↓</div><div class="bvpg">{svg}<em>{disp}</em></div>') + '</div>'
 S.append(nl_slide('Bivariate data: three kinds',
-    '<b>Bivariate data</b>: two variables recorded for each person.',
-    '<div class="bvg"><div class="bvh"><span>1</span>Sort each variable</div><div class="bvh"><span>2</span>Pair them up</div>'
-    + BVK('bvn', 'Numerical', 'you can count or measure it', 'minutes · cm · %', 1, 2)
-    + BVK('bvn', 'Categorical', 'it sorts people into groups', 'yes/no · city/country', 1, 3)
-    + BVK('bvw', 'Careful', 'number codes are still categorical', '1 = light, 2 = heavy · 3000', 1, 4)
-    + BVK('bvy', 'Two categorical', 'two-way table · segmented bar chart', 'residence · votes Greens', 2, 2)
-    + BVK('bvb', 'One of each', 'parallel dot plots · boxplots', 'treatment · time to work', 2, 3)
-    + BVK('bvgr', 'Two numerical', 'scatterplot', 'hours studied · test score', 2, 4)
+    '<b>Bivariate data</b>: two variables recorded for each person. The pair of variable types decides the display.',
+    '<div class="bv3">'
+    + BVP('bvy', 'Two categorical', 'residence · votes Greens', 'segmented bar chart', SV_SEG)
+    + BVP('bvb', 'One of each', 'treatment · time to work', 'parallel boxplots', SV_BOX)
+    + BVP('bvgr', 'Two numerical', 'hours studied · test score', 'scatterplot', SV_SCA)
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
 KI_BIV = 'Counted or measured → <b>numerical</b><div class="kn">sorted into groups (even with number codes) → <b>categorical</b></div>'
@@ -468,12 +478,15 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 #cnt [data-f].on{color:#1f2a44!important;padding:2px 10px;border-radius:6px;border:1.5px solid #1f2a44}
 #cnt tr[data-r="0"] [data-f].on{background:#fff2a8}#cnt tr[data-r="1"] [data-f].on{background:#b9cff3}#cnt tr[data-r="2"] [data-f].on{background:#c8ebc8}
 #cnt tr[data-r="3"] [data-f].on{border:0;padding:0}#cnt tr[data-r="0"] td.l{background:#fff2a8}#cnt tr[data-r="1"] td.l{background:#b9cff3}#cnt tr[data-r="2"] td.l{background:#c8ebc8}
-.bvg{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row;column-gap:26px;row-gap:14px;margin-top:16px}
-.bvg>.st{white-space:normal!important;margin:0!important;color:inherit!important}.bvg>.st::before{content:none!important}.bvg>.st:has(>[data-gc="1/2"]){grid-column:1;grid-row:2}.bvg>.st:has(>[data-gc="1/3"]){grid-column:1;grid-row:3}.bvg>.st:has(>[data-gc="1/4"]){grid-column:1;grid-row:4}.bvg>.st:has(>[data-gc="2/2"]){grid-column:2;grid-row:2}.bvg>.st:has(>[data-gc="2/3"]){grid-column:2;grid-row:3}.bvg>.st:has(>[data-gc="2/4"]){grid-column:2;grid-row:4}
-.bvh{font-weight:800;color:var(--navy);font-size:16px;text-transform:uppercase;letter-spacing:.05em}.bvh span{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;margin-right:8px}
-.bvk{height:100%;box-sizing:border-box;background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:200px 1fr;row-gap:2px;align-items:center}
-.bvk b{grid-row:span 2;font-size:24px;color:var(--navy)}.bvk span{font-size:19px;color:var(--ink);font-weight:700}.bvk i{font-style:normal;font-size:16px;color:var(--slate)}
-.bvy{border-left-color:#f2c200}.bvb{border-left-color:#4a7fd4}.bvgr{border-left-color:#3aa35b}.bvw{border-left-color:#6b3fc9}.bvw b{color:#6b3fc9}
+.bvtop,.bv3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.bv3{margin-top:22px}
+.bvtop>.st,.bv3>.st{white-space:normal!important;margin:0!important;color:inherit!important}.bvtop>.st::before,.bv3>.st::before{content:none!important}
+.bvs{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:8px 14px}.bvs b{display:block;font-size:20px;color:var(--navy)}.bvs span{font-size:15px;color:var(--slate)}
+.bvw{border-left-color:#6b3fc9}.bvw b{color:#6b3fc9!important}
+.bvp .st{white-space:normal!important;margin:0!important;color:inherit!important}.bvp .st::before{content:none!important}.bvp{display:flex;flex-direction:column;align-items:stretch}
+.bvph{background:#fff;border:2px solid var(--line);border-top:8px solid;border-radius:12px;padding:10px 16px;text-align:center}.bvph b{display:block;font-size:23px;color:var(--navy)}.bvph span{font-size:15px;color:var(--slate)}
+.bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
+.bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-top:4px}
+.bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
 .zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
 .zpc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
