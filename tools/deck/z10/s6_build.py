@@ -42,7 +42,8 @@ S.append(qslide('dn', '1 of 4', 'Review of 1H', 'VCAA 2024 Exam 1 Q7',
     '<span id="d1q">' + ASK(f'Fiona plays nine holes of golf each week, and records her <i>score</i>.<br>Her mean score for all rounds in 2024 is {HL(0, "55.7")}<br>'
                             f'In one round, when she recorded a score of {HL(1, "48")}, her standardised score was {HL(2, "<i>z</i> = −1.75")}',
                             'The standard deviation for <i>score</i> in 2024 is') + '</span>',
-    Z, [(r'Start with the formula: ' + Z, None),
+    '<div class="kf">' + Z + '</div><div class="kx"><b>Use it when</b> you know a score, the mean and the standard deviation. Know any three of <i>z</i>, <i>x</i>, <i>x̄</i>, <i>s</i>? Substitute and solve for the fourth.</div>'
+    '<div class="kx kw"><b>Watch out:</b> a negative <i>z</i> means below the mean. Keep the minus sign when you substitute.</div>', [(r'Start with the formula: ' + Z, None),
         (r'Substitute: $' + CB('-1.75', 'g') + r' = \dfrac{' + CB('48', 'b') + ' - ' + CB('55.7') + r'}{s}$', 'hl:d1q:0 hl:d1q:1:b hl:d1q:2:g'),
         (r'$-1.75 = \dfrac{-7.7}{s}$', 'hl:d1q:0 hl:d1q:1:b hl:d1q:2:g'),
         (r'$s = \dfrac{-7.7}{-1.75}$', 'hl:d1q:0 hl:d1q:1:b hl:d1q:2:g'),

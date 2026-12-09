@@ -8,3 +8,5 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
   const fin=w.querySelector(':scope>.st.final');const work=fin?sts.filter(e=>e.compareDocumentPosition(fin)&Node.DOCUMENT_POSITION_FOLLOWING):sts;
   if(!work.length)return;const c=document.createElement('div');c.className='zworkc';const h=document.createElement('div');h.className='zwh';h.textContent='Working';c.append(h);
   work[0].before(c);work.forEach(e=>c.append(e))});
+// Do Now and exit tasks: the Key idea is the first click (retrieval first: Rocco, 9 Dec)
+document.querySelectorAll('.slide.k-dn .zw>.ki .kb,.slide.k-exit .zw>.ki .kb').forEach(kb=>kb.classList.add('st','zkis'));

@@ -91,3 +91,10 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .slide.z .zw .st.final:not(.show){opacity:1!important;transform:none!important;color:transparent!important;background:#fff!important;border-color:var(--line)!important;border-left-color:var(--green)!important}
 .slide.z .zw .st.final:not(.show) *:not(.zok){visibility:hidden}
 .slide.z .zw .st.final:not(.show) .zok{opacity:.55}
+/* richer Key idea card (Rocco, 9 Dec): big formula, 'use it when', 'watch out' */
+.ki .kb.st.zkis{white-space:normal;color:var(--ink);margin:0!important;overflow:visible;font-size:inherit}
+.ki .kb.st.zkis::before{content:none!important}
+.ki .kf{font-size:26px!important;margin:4px 0 8px!important;color:var(--navy)}
+.ki .kx{font-size:16px;line-height:1.35;margin-top:6px;color:var(--ink)}
+.ki .kx.kw{color:#8a4b00}
+.ki .kx b{color:var(--navy)}.ki .kx.kw b{color:#8a4b00}
