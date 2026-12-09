@@ -10,3 +10,5 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
   work[0].before(c);work.forEach(e=>c.append(e))});
 // Do Now and exit tasks: the Key idea is the first click (retrieval first: Rocco, 9 Dec)
 document.querySelectorAll('.slide.k-dn .zw>.ki .kb,.slide.k-exit .zw>.ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
+// question stem: each sentence its own short paragraph (Rocco, 9 Dec)
+document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});

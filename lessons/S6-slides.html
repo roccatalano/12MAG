@@ -722,6 +722,8 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 /* key idea: formula left, explainer right (Rocco, 9 Dec) */
 .ki .kb:has(>.kf+.kx){display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center}
 .ki .kb>.kf+.kx{margin:0;font-size:16px;line-height:1.45;border-left:2px solid var(--line);padding-left:18px}
+.zq .zgap{display:block;height:10px}
+.slide.z .zq .zask{margin-top:22px!important}
 </style></head><body>
 <div class="stage" id="stage">
 <section class="slide title cover"><h1>Investigating associations between two categorical variables</h1><div class="unit">12MAG · Unit 3 · AOS 1 Data analysis</div><div class="pp" style="font-size:22px;margin-top:14px">Cambridge General Mathematics Units 3&amp;4</div><ul style="list-style:none;padding:0;margin:10px 0 0;font-size:22px;line-height:1.5;text-align:left"><li>2A Bivariate data – Classifying the variables (pp. 104–107)</li><li>2B Investigating associations between categorical variables (pp. 108–119)</li></ul><span class="pg" style="display:none"></span></section>
@@ -1162,4 +1164,6 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
   work[0].before(c);work.forEach(e=>c.append(e))});
 // Do Now and exit tasks: the Key idea is the first click (retrieval first: Rocco, 9 Dec)
 document.querySelectorAll('.slide.k-dn .zw>.ki .kb,.slide.k-exit .zw>.ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
+// question stem: each sentence its own short paragraph (Rocco, 9 Dec)
+document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
 </script></body></html>
