@@ -1,0 +1,68 @@
+
+/* ==== theme 'cream' (Rocco, 9 Dec 2026): the look of his 'Indicative Grades' and 'Welcome to 10 General Maths' decks.
+   Nunito, warm paper, navy headings, coloured pills, white rounded cards with soft lines. Layout and click-through are unchanged. ==== */
+:root{--navy:#1f3a68;--green:#2e8b57;--amber:#e0a020;--red:#c0392b;--purple:#6c4bb4;--orange:#c4570a;--teal:#1f7a7a;--slate:#5b6770;--paper:#fbf8f1;--ink:#1d2430;--line:#e4ddd0;--soft:#f4efe4}
+html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2b2f36}
+.slide{background:var(--paper);color:var(--ink)}
+.slide b,.slide strong{font-weight:800}
+
+/* title bar: coloured pill + big navy heading, no black box */
+.bar,.slide.z .bar,.slide.z .bar.ytb,.slide.yt .bar{border:0!important;background:transparent!important;padding:0 0 4px;gap:16px;align-items:center}
+.bar .tag{border:0!important;padding:5px 16px!important;border-radius:999px;background:var(--navy);color:#fff;font-size:17px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.bar h1{color:var(--navy);font-weight:900;font-size:32px;line-height:1.1;letter-spacing:-.2px}
+.bar .sub{color:var(--slate);font-weight:600}
+.slide.k-dn .bar .tag{background:var(--orange)}
+.slide.k-apk .bar .tag{background:var(--purple)}
+.slide.yt .bar .tag,.slide.k-yt .bar .tag{background:var(--green)}
+.slide.k-exit .bar .tag{background:var(--red)}
+.slide.k-cas .bar .tag{background:var(--teal)}
+.slide.nl .bar .tag,.slide.kif .bar .tag{background:var(--amber);color:#2a2100}
+.slide.chk .bar .tag,.slide.cwk .bar .tag,.slide.li .bar .tag,.slide.cfat .bar .tag{background:var(--slate)}
+.zpill{border:2px solid var(--line)!important;border-radius:999px;background:#fff!important;color:var(--slate);font-weight:700;padding:3px 12px!important}
+
+/* cards: white, rounded, soft line instead of black outlines */
+.slide.z .zb,.cols,.parts,.zchk,.zchk2{border:2px solid var(--line)!important;border-radius:18px;background:#fff;overflow:hidden}
+.slide.z .zb>div+div,.col,.part,.slide.z .z3>div+div{border-color:var(--line)!important}
+.slide.z .zb.stack>div+div{border-top-color:var(--line)!important}
+.parts.g22 .part:nth-child(n+3){border-top-color:var(--line)!important}
+.col h2,.zch3,.zch.h{background:var(--soft)!important;border-color:var(--line)!important;color:var(--navy);font-weight:800}
+.ki{border:2px solid var(--line)!important;border-left:8px solid var(--amber)!important;border-radius:12px;background:#fff;overflow:hidden}
+.ki .kh{background:transparent!important;border-bottom:0!important;color:#9a6a00;font-weight:800;padding-bottom:0!important}
+.zrule,.zcmd{border:2px dashed var(--amber)!important;border-radius:12px;background:#fff8e6!important}
+.zpc{border:2px solid var(--line)!important;border-radius:14px;background:#fff}
+.zpart{border-bottom-color:var(--line)!important;color:var(--navy);font-weight:800}
+.zpq.sep{border-top-color:var(--line)!important}
+.zkd,.zci,.zch{border-bottom-color:var(--line)!important}
+
+/* tables: navy header row */
+.ztab th,.ztab td,.twi th,.twi td,.cw th,.cw td,.zcw th,.zcw td{border-color:#d9d0bf!important}
+.ztab th,.twi th,.cw thead th,.zcw th{background:var(--navy)!important;color:#fff;font-weight:800}
+.ztab th:empty{background:#fff!important}
+
+/* multiple choice options: rounded rows */
+.zmc>div{border:2px solid var(--line)!important;border-radius:12px;background:#fff}
+.zmc>div.right{border-color:var(--green)!important;background:#e8f5ec}
+.zmc>div.dis{border-color:var(--purple)!important;background:#f1ecfa}
+
+/* working and answers */
+.st,.zarr,.zhso .ol,.fsum b,.fsum .ol,.tx2,.bl,.zrun b,table.zfill td.on,table.z5{color:var(--red)}
+.slide.z .st.final,.slide.z .st.final.zpa{border:2px solid var(--green)!important;background:#e8f5ec;border-radius:10px;color:#1d5c3a}
+.zok{background:var(--green);border-radius:6px}
+.zdl{border-radius:6px;background:var(--purple)}
+
+/* buttons, tick boxes, small chrome */
+.zbtns button,.ztabs button,.zct{border:2px solid var(--line)!important;border-radius:999px;box-shadow:none!important;font-family:inherit;font-weight:700;color:var(--navy);background:#fff}
+.ztabs button.on{background:var(--navy)!important;color:#fff;border-color:var(--navy)!important}
+.zcb{border:2px solid var(--line)!important;border-radius:10px;background:#fff}
+.zbox{box-shadow:none!important;border-radius:10px}
+.zstat{border-color:var(--line)!important}
+.tb button{border-radius:999px!important;font-family:Nunito,system-ui,sans-serif!important}
+
+/* footer */
+.foot{color:var(--slate);font-weight:600}
+
+/* cover slide: navy pill + huge heading, like 'Welcome to 10 General Maths' */
+.slide.title.cover{background:radial-gradient(circle at 85% 18%,#e9eef7 0,rgba(233,238,247,0) 38%),var(--paper);padding:0 96px}
+.slide.title.cover h1{color:var(--navy);font-weight:900;font-size:64px;line-height:1.05;letter-spacing:-.5px;max-width:1000px;margin:18px 0 20px}
+.slide.title.cover .unit{order:-1;border:0!important;min-width:0;padding:6px 18px!important;border-radius:999px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.slide.title.cover .pp,.slide.title.cover ul{color:var(--slate)}

@@ -254,7 +254,7 @@ def _cfu_of(x):
     if ' chk' in h: return 'tps'
     return ''
 
-def build(out, page_title, css='', js='', css_first=False):
+def build(out, page_title, css='', js='', css_first=False, theme=None):
     """Write the deck. out = file name in lessons/ (e.g. 'S3-slides.html') or a path. css/js = lesson-only extras
     (plain CSS / JS text, no tags), added after the core and module files. css_first=True puts the module + lesson CSS
     BEFORE core.css, so core rules win ties (S4 was built that way; new decks leave it False)."""
@@ -262,6 +262,9 @@ def build(out, page_title, css='', js='', css_first=False):
     tail = open(os.path.join(SH, 'tail.html')).read()
     extra = ''.join(_read(m + '.css') for m in _MODS) + css
     C = (extra + _read('core.css')) if css_first else (_read('core.css') + extra)
+    if theme:  # optional look laid over everything (e.g. 'cream' = Rocco's Dec 2026 style: Nunito, paper, navy pills)
+        C += _read('theme_' + theme + '.css')
+        head = head.replace('</head>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"></head>', 1)
     J = _read('core.js').replace('__CFU__', open(os.path.join(SH, 'cfu.json')).read()) + ''.join(_read(m + '.js') for m in _MODS) + js
     sl = [x.replace('<section class="slide', '<section data-cfu="%s" class="slide' % _cfu_of(x), 1) if _cfu_of(x) else x for x in S]
     html = head.replace('</head>', '<style>' + C + '</style></head>') + '\n'.join(sl) + tail.replace('</body>', '<script>' + J + '</script></body>')

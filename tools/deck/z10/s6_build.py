@@ -448,4 +448,4 @@ ul.zgl li{font-size:19px;margin:3px 0;border-radius:4px;padding:0 4px}ul.zgl li.
 .slide.x2s .zmc>div{display:flex;align-items:flex-start;gap:4px;padding:2px 64px 2px 4px}
 .zfigc svg.zch{width:100%!important;max-height:300px!important;min-width:0}
 '''
-build('S6-slides.html', '12MAG S6 · Investigating associations between two categorical variables · Slides', css=LESSON_CSS)
+build('S6-slides.html', '12MAG S6 · Investigating associations between two categorical variables · Slides', css=LESSON_CSS, theme='cream')

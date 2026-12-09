@@ -127,7 +127,7 @@ S.append(qslide('ex', 9, 'Using a parallel dot plot to identify and describe ass
     'Do the parallel dot plots support the contention that the number of sit-ups performed is associated with completing the gym program? Write a brief explanation that compares the distributions.',
     KI_SOCSC, st9,
     a9, CG + ', 2C Example 9 (pp. 123–124; dot plots redrawn; report in SOCS order)', ans_do=d9,
-    fig='<div class="zfigc">' + pdots('w9d', [('Before', EX9[0][1]), ('After', EX9[1][1])], 22, 54, 2, 'number of sit-ups', w=600, row=110, lab_w=80) + '<div class="zcalc">15 values: M = 8th dot, Q<sub>1</sub> = 4th, Q<sub>3</sub> = 12th<br>Before: M = 26, IQR = 30 − 24 = 6<br>After: M = 32, IQR = 36 − 26 = 10</div></div>', figw='.8fr', cls='tight zs16 zchips'))
+    fig='<div class="zfigc">' + pdots('w9d', [('Before', EX9[0][1]), ('After', EX9[1][1])], 22, 54, 2, 'number of sit-ups', w=600, row=110, lab_w=80) + '<div class="zcalc">15 values: M = 8th dot, Q<sub>1</sub> = 4th, Q<sub>3</sub> = 12th<br>Before: M = 26, IQR = 30 − 24 = 6<br>After: M = 32, IQR = 36 − 26 = 10</div></div>', figw='.8fr', cls='tight zs16 s7rep'))
 S.append(qslide('yt', 9, 'Constructing parallel dot plots', 'Edrolo 2B WE2',
     'A grade 5/6 class took a maths test on fractions. The <i>number of marks</i>, by grade, was recorded.<br>Grade 5: &nbsp;2 &nbsp;4 &nbsp;5 &nbsp;5 &nbsp;5 &nbsp;6 &nbsp;6 &nbsp;7 &nbsp;7 &nbsp;7 &nbsp;7 &nbsp;9<br>Grade 6: &nbsp;5 &nbsp;6 &nbsp;6 &nbsp;7 &nbsp;8 &nbsp;8 &nbsp;8 &nbsp;8 &nbsp;9 &nbsp;9 &nbsp;9 &nbsp;10',
     'One dot plot per group on the <b>same scale</b><div class="kn">stack repeated values</div>', [], None, ED + ', 2B Worked example 2 (pp. 121–122). Working by teacher.',
@@ -139,7 +139,7 @@ st10, a10, d10 = rept('r10', [None, None, 'The median life expectancy has increa
 S.append(qslide('ex', 10, 'Using a back-to-back stem plot to identify and describe associations', 'Cambridge · Example 10',
     'The back-to-back stem plot below displays the distribution of life expectancy (in years) for the same 13 countries in 1970 and 2010.<br>Do the back-to-back stem plots support the contention that life expectancy has changed between these two time periods?',
     KI_SOCSC, ['RV: <i>life expectancy</i> · EV: <i>year</i> (two values: treated as categorical). 13 values: M = 7th. 1970: M = 67, IQR = 12.5 · 2010: M = 76, IQR = 8.'] + st10,
-    a10, CG + ', 2C Example 10 (pp. 124–125; report in SOCS order)', ans_do=d10, fig=b2('w10s', EX10, ('1970', '2010'), '2|5 = 52 years · 6|7 = 67 years'), figw='.7fr', cls='tight zs16 zchips'))
+    a10, CG + ', 2C Example 10 (pp. 124–125; report in SOCS order)', ans_do=d10, fig=b2('w10s', EX10, ('1970', '2010'), '2|5 = 52 years · 6|7 = 67 years'), figw='.7fr', cls='tight zs16 s7rep'))
 S.append(qslide('yt', 10, 'Constructing a back-to-back stem plot', 'Edrolo 2B WE1',
     'The ‘Abbotsford Avengers’ soccer team beat the ‘East Melbourne Eagles’ in the final. In order for the ‘East Melbourne Eagles’ to see what they needed to improve on, they collected the <i>successful passes</i> (%) for each member of both teams.<br>'
     'Abbotsford Avengers: 64 68 70 53 57 62 74 77 36 41 66<br>East Melbourne Eagles: 59 90 83 87 88 76 82 83 91 78 75',
@@ -163,7 +163,7 @@ st11, a11, d11 = rept('r11', ['The distributions of resting pulse rates for both
 S.append(qslide('ex', 11, 'Comparing distributions across two groups using parallel boxplots', 'Cambridge · Example 11',
     'Use the following parallel boxplots to compare the pulse rates (in beats/minute) for a group of 70 male students and 90 female students.',
     KI_SOCSC, st11, a11, CG + ', 2C Example 11 (pp. 125–126; boxplots redrawn; report in SOCS order)', ans_do=d11,
-    fig=pbox(EX11, 40, 120, 10, 'Resting pulse rate', w=620, row=90, lab_w=90, minor=5), figw='.8fr', cls='tight zs16 zchips'))
+    fig=pbox(EX11, 40, 120, 10, 'Resting pulse rate', w=620, row=90, lab_w=90, minor=5), figw='.8fr', cls='tight zs16 s7rep'))
 S.append(qslide('yt', 11, 'Constructing parallel boxplots', 'Edrolo 2B WE3',
     'Daniel went to his local cafe every Sunday for a year and counted the number of people wearing Salomon shoes and the number of people wearing Crocs. The five-number summaries for both shoe brands are recorded.<br>Salomons: 2, 4, 5, 9, 15<br>Crocs: 0, 2, 4, 7, 8',
     'One axis for every group<div class="kn">box Q₁ to Q₃, median line, whiskers to min and max</div>', [], None, ED + ', 2B Worked example 3 (pp. 122–123). Working by teacher.',
@@ -179,7 +179,7 @@ st12, a12, d12 = rept('r12', ['The shape of the distribution of salaries changes
 S.append(qslide('ex', 12, 'Comparing distributions across more than two groups using parallel boxplots', 'Cambridge · Example 12',
     'Use the parallel boxplots below to compare the salary distribution for workers in a certain industry across four different age groups: 20–29 years, 30–39 years, 40–49 years and 50–65 years.',
     KI_SOCSC, st12, a12, CG + ', 2C Example 12 (pp. 126–127; boxplots redrawn; report in SOCS order)', ans_do=d12,
-    fig=pbox(EX12, 40, 140, 10, 'Salary ($’000)', w=620, row=70, lab_w=110, minor=2), figw='.75fr', cls='tight zs16 zchips w12x'))
+    fig=pbox(EX12, 40, 140, 10, 'Salary ($’000)', w=620, row=70, lab_w=110, minor=2), figw='.75fr', cls='tight zs16 s7rep w12x'))
 st12y, a12y = rep(['In relation to shape, the distribution of price is positively skewed in locations further from a city in NSW and approximately symmetrical in the inner suburbs.', None,
                    'In relation to centre, the median price increases as the location is closer to a city in NSW.', 'In relation to spread, the range and IQR of price tends to be larger in locations closer to a city in NSW.'],
                   'The parallel boxplots show that price and location are associated. The closer a 3-bedroom house is to a city in NSW, the higher the price of the house.')
@@ -234,9 +234,9 @@ LESSON_CSS = r'''
 .ztplw .ztph{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#555}
 .ztplw .zrep{border:none;padding:2px 0;font-size:13.5px;line-height:1.3;background:none}
 .ztplw .ztl{margin:2px 0}
-.slide.zchips .zw .st.final{margin-top:4px!important}.slide.zchips .ztplw{margin-bottom:4px;padding:4px 8px}.slide.zchips .zw .st.zfl{font-size:14px!important}
+.slide.s7rep .zw .st.final{margin-top:4px!important}.slide.s7rep .ztplw{margin-bottom:4px;padding:4px 8px}.slide.s7rep .zw .st.zfl{font-size:14px!important}
 .zcalc{font-size:16px;color:#d00000;margin-top:10px;line-height:1.4}.slide.w12x .ztplw .zrep{font-size:12.5px;line-height:1.25}
-.zpart.zfl0{display:none}.slide.zchips .zw{flex-flow:row wrap;align-content:flex-start}.slide.zchips .zw>*{flex:0 0 100%}.slide.zchips .zw>.st.zfl{flex:0 0 auto}.slide.z .zw .st.zfl{display:inline-block!important;margin:0 10px 0 0!important;font-size:16px!important}
+.zpart.zfl0{display:none}.slide.s7rep .zw{flex-flow:row wrap;align-content:flex-start}.slide.s7rep .zw>*{flex:0 0 100%}.slide.s7rep .zw>.st.zfl{flex:0 0 auto}.slide.z .zw .st.zfl{display:inline-block!important;margin:0 10px 0 0!important;font-size:16px!important}
 .slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:15.5px!important;line-height:1.3!important;margin:2px 0!important}
 
 .ztab.zsm2{font-size:15px}.ztab.zsm2 td,.ztab.zsm2 th{padding:1px 6px}
