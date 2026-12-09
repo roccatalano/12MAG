@@ -98,3 +98,16 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .ki .kx{font-size:16px;line-height:1.35;margin-top:6px;color:var(--ink)}
 .ki .kx.kw{color:#8a4b00}
 .ki .kx b{color:var(--navy)}.ki .kx.kw b{color:#8a4b00}
+
+/* polish round (Rocco, 9 Dec, slide 3) */
+.slide.z .zb{border:0!important;background:transparent!important;border-radius:0;overflow:visible}
+.slide.z .zb>div+div{border-left:0!important}
+.slide.z .zb>.zcol{padding-left:2px}
+.ki .kf{font-size:21px!important;margin:0 0 4px!important}
+.ki .kx{font-size:14.5px;line-height:1.3;margin-top:3px}
+.ki{padding-bottom:2px}
+.zmc .pb{background:rgba(31,58,104,.16)!important}
+.zworkc .zwh+.st::before{content:none!important}
+.slide.z .zw .st.final{font-size:24px!important;font-weight:900}
+.slide.z .zw .st.final .zok{font-size:15px}
+.zmc>div.right .pb{background:rgba(46,139,87,.28)!important}.zmc>div.dis .pb{background:rgba(108,75,180,.25)!important}
