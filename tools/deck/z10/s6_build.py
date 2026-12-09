@@ -83,7 +83,7 @@ S.append(qslide('dn', '4 of 4', 'Review of 1H', 'VCAA 2024 Exam 2 Q1b',
         (r'Substitute: $z = \dfrac{' + CB('2.35', 'g') + ' - ' + CB('2.23') + '}{' + CB('0.15', 'b') + '}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g hl:d4t1:2000'),
         (r'Simplify: $z = \dfrac{0.12}{0.15}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g hl:d4t1:2000'),
         (r'$z = 0.8$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g hl:d4t1:2000')],
-    '<i>z</i> = 0.8', VC.format(2024, 2, '1b'), marks=1, vcaa=90, figw='1fr', cls='d3s'))
+    '<i>z</i> = 0.8', VC.format(2024, 2, '1b'), marks=1, vcaa=90, figw='1.5fr', cls='d3s'))
 cas_card('(2.35−2.23)/0.15', '0.8', CALC)
 
 # ---- APK 1: Cambridge U1&2 2A #2
@@ -94,7 +94,7 @@ S.append(qslide('apk', '1 of 2', 'What do you remember?', 'Cambridge U1&amp;2 ·
     [('Count: bad 6, ok 8, good 6', 'hv:cn:bad:hy tf:cnt:n0 hv:cn:ok:hb tf:cnt:n1 hv:cn:good:hg tf:cnt:n2'), ('Total: 20', 'tf:cnt:nT'),
      (r'bad: $\dfrac{6}{20} \times 100 = 30$', 'tf:cnt:p0'), (r'ok: $\dfrac{8}{20} \times 100 = 40$', 'tf:cnt:p1'),
      (r'good: $\dfrac{6}{20} \times 100 = 30$', 'tf:cnt:p2'), ('Check: 30 + 40 + 30 = 100', 'tf:cnt:pT')],
-    'bad 30%, ok 40%, good 30%', CG12 + ', Chapter 2 skills checklist 2A #2. Working by teacher.',
+    '&larr; the completed table', CG12 + ', Chapter 2 skills checklist 2A #2. Working by teacher.',
     fig=freq_table('cnt', 'Rating', [('bad', 6, '30'), ('ok', 8, '40'), ('good', 6, '30')], (20, '100'), '%'), figw='1fr', cls='apk2s', twoside=True))
 # ---- APK 2: conversions both ways + rounding (Cambridge U1&2 checklists 1A #1-#4, 10A #1-#2)
 PQ = [('a', 'What is ¾ as a percentage?', '75%'), ('b', 'What is 0.67 as a percentage?', '67%'), ('c', 'What is 40% as a fraction?', '⅖'), ('d', 'What is 85% as a decimal?', '0.85'), ('e', 'Round 307.509 to 2 decimal places.', '307.51'), ('f', 'Round 307.509 to 2 significant figures.', '310')]
@@ -465,6 +465,7 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
            'Exercise 2A: Bivariate data', CG + ', Exercises 2A and 2B; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.slide.apk2s:has(.st.final.show) .zfig table{box-shadow:0 0 0 3px #2e8b57,0 0 18px 4px rgba(46,139,87,.45)!important;border-radius:10px}
 .slide.x1s .zpart.zt2{display:flex;align-items:center;gap:18px;padding-top:8px!important;padding-bottom:8px!important}
 .slide.x1s .zpart.zt2 table.ztab.ztw td,.slide.x1s .zpart.zt2 table.ztab.ztw th{padding:2px 12px!important;line-height:1.2}
 .slide.x1s .zt2 h4,.slide.x1s .zt2 .zcap{margin:0 0 4px}
