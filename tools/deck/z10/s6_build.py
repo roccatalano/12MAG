@@ -502,7 +502,7 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
 .bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
-.zabct .zask{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 18px;font-size:20px!important;font-weight:700;color:var(--navy)!important}.zopts{margin-top:8px;font-size:17px;font-weight:400;color:var(--ink)}.zopts span{font-weight:800;color:var(--navy)}
+.zabct .zask{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 18px;font-size:19px!important;font-weight:400;color:var(--ink)!important}.zopts{margin-top:4px;font-size:inherit;font-weight:400;color:var(--ink)}.zopts span{font-weight:800;color:var(--navy)}
 .zabct{display:block;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
 .zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
