@@ -139,6 +139,13 @@ coursework('2F', 'Coursework · Exercise 2F', [('Cambridge Exercise 2F', 'Q1–4
            'Exercise 2F: The correlation coefficient', CG + ', Exercise 2F; Chapter 2 workbook practice questions')
 
 LESSON_CSS = r'''
+
+.col.zc{min-width:0;overflow-x:hidden}.col.zc *{max-width:100%;box-sizing:border-box}
+.slide.k-dn .zfig .ztab td,.slide.k-dn .zfig .ztab th,.slide.k-apk .zfig .ztab td,.slide.k-apk .zfig .ztab th,.slide.k-exit .zfig .ztab td,.slide.k-exit .zfig .ztab th{padding:1px 5px!important;font-size:13px!important;line-height:1.2!important}
+.slide.k-dn .zfig .ztab,.slide.k-apk .zfig .ztab,.slide.k-exit .zfig .ztab{margin:3px 0!important}
+.slide.k-dn .zfig .dncap{margin:2px 0!important;font-size:14px}
+.slide.k-dn .zkis .kn{display:none}
+
 .slide.s9mc .zmc>*{padding-top:3px!important;padding-bottom:3px!important}.slide.s9mc .zmc{font-size:15px}
 .slide.s9x .zfig .zq{font-size:16px!important}.slide.s9x .zfig svg{min-height:210px;max-height:240px}
 

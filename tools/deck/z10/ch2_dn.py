@@ -230,7 +230,7 @@ def _s11():
             'Does the data in Table 4 support the contention that the occurrence of the <i>LLT</i> is associated with the appearance of the new moon? Explain your conclusion by comparing the values of appropriate percentages.'
             '<div class="dncap">Table 4</div>' + F('S11_4', 1)),
         'Association: the percentages differ across the categories',
-        [('Count <i>LLT</i>: before 2 · on 1 · after 9', None), (r'before: $\dfrac{2}{12} \times 100 = 16.7\%$', None), (r'on: $\dfrac{1}{12} \times 100 = 8.3\%$', None),
-         (r'after: $\dfrac{9}{12} \times 100 = 75\%$', None)],
-        'Yes. The <i>LLT</i> occurred after the new moon on 75% of the days, compared with 8.3% on and 16.7% before. The percentages differ, so the data support an association.',
+        [('Count <i>LLT</i>: before 2 · on 1 · after 9', None), (r'before: $\frac{2}{12} \times 100 = 16.7\%$', None), (r'on: $\frac{1}{12} \times 100 = 8.3\%$', None),
+         (r'after: $\frac{9}{12} \times 100 = 75\%$', None)],
+        'Yes: <i>LLT</i> 75% after vs 8.3% on and 16.7% before. The percentages differ, so there is an association.',
         VC('2024 NHT', 2, '2b', NHT), marks=2, figw='1.7fr', cls='dxs'))

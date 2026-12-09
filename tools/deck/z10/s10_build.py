@@ -178,6 +178,13 @@ coursework('2G–2H', 'Coursework · Exercises 2G and 2H', [('Cambridge Exercise
            'Exercise 2G: The coefficient of determination', CG + ', Exercises 2G and 2H; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+
+.col.zc{min-width:0;overflow-x:hidden}.col.zc *{max-width:100%;box-sizing:border-box}
+.slide.k-dn .zfig .ztab td,.slide.k-dn .zfig .ztab th,.slide.k-apk .zfig .ztab td,.slide.k-apk .zfig .ztab th,.slide.k-exit .zfig .ztab td,.slide.k-exit .zfig .ztab th{padding:1px 5px!important;font-size:13px!important;line-height:1.2!important}
+.slide.k-dn .zfig .ztab,.slide.k-apk .zfig .ztab,.slide.k-exit .zfig .ztab{margin:3px 0!important}
+.slide.k-dn .zfig .dncap{margin:2px 0!important;font-size:14px}
+.slide.k-dn .zkis .kn{display:none}
+
 .zpart.ztplw{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(31,58,95,.12);padding:6px 10px;margin-bottom:8px}
 .ztplw .ztph{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:#555}
 .ztplw .zrep{border:none;padding:2px 0;font-size:16px;line-height:1.5;background:none}

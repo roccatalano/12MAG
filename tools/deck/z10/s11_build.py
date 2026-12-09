@@ -89,6 +89,12 @@ coursework('2I', 'Coursework · Exercise 2I', [('Cambridge Exercise 2I', 'Q1–3
            'Exercise 2I: Which graph?', CG + ', Exercise 2I; Chapter 2 workbook practice questions')
 
 LESSON_CSS = r'''
+.slide.k-dn .zw>*{margin-top:6px!important;margin-bottom:0!important}.slide.k-dn .zw .katex{font-size:1em}.slide.k-dn .zfin1,.slide.k-dn .zans{font-size:16px!important}
+.slide.k-dn .zfig .ztab td,.slide.k-dn .zfig .ztab th,.slide.k-apk .zfig .ztab td,.slide.k-apk .zfig .ztab th,.slide.k-exit .zfig .ztab td,.slide.k-exit .zfig .ztab th{padding:1px 5px!important;font-size:13px!important;line-height:1.2!important}
+.slide.k-dn .zfig .ztab,.slide.k-apk .zfig .ztab,.slide.k-exit .zfig .ztab{margin:3px 0!important}
+.slide.k-dn .zfig .dncap{margin:2px 0!important;font-size:14px}
+.slide.k-dn .zkis .kn{display:none}
+
 .bv3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
 .bvp .st{white-space:normal!important;margin:0!important;color:inherit!important}.bvp .st::before{content:none!important}.bvp{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 .bvph{background:#fff;border:2px solid var(--line);border-top:8px solid;border-radius:12px;padding:8px 14px;text-align:center}.bvph b{display:block;font-size:19px;color:var(--navy)}

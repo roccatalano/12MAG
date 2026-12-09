@@ -192,6 +192,14 @@ coursework('2D–2E', 'Coursework · Exercises 2D and 2E', [('Cambridge Exercise
            'Exercise 2D: Two numerical variables', CG + ', Exercises 2D and 2E; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.slide.k-exit .zfig table:has(td:nth-child(12)) td,.slide.k-exit .zfig table:has(td:nth-child(12)) th{font-size:10.5px!important;padding:0 3px!important}
+.slide .zfig table:has(tr:nth-child(14)) td,.slide .zfig table:has(tr:nth-child(14)) th{font-size:11px!important;padding:0 4px!important;line-height:1.05!important}
+.slide.k-dn .zfig .ztab:has(tr:nth-child(14)) td,.slide.k-dn .zfig .ztab:has(tr:nth-child(14)) th{font-size:11.5px!important;padding:0 4px!important;line-height:1.1!important}
+.slide.k-dn .zfig .ztab td,.slide.k-dn .zfig .ztab th,.slide.k-apk .zfig .ztab td,.slide.k-apk .zfig .ztab th,.slide.k-exit .zfig .ztab td,.slide.k-exit .zfig .ztab th{padding:1px 5px!important;font-size:13px!important;line-height:1.2!important}
+.slide.k-dn .zfig .ztab,.slide.k-apk .zfig .ztab,.slide.k-exit .zfig .ztab{margin:3px 0!important}
+.slide.k-dn .zfig .dncap{margin:2px 0!important;font-size:14px}
+.slide.k-dn .zkis .kn{display:none}
+
 .slide table.ztab.zxs2 td,.slide table.ztab.zxs2 th{padding:1px 4px!important;font-size:10px}
 .e13g{display:grid;grid-template-columns:1fr 1fr;gap:4px}.e13g svg{max-height:190px}.x2s8 .zq{font-size:15px}.x2s8 .zfigc{display:flex;align-items:center;gap:10px}.x2s8 #x2s{width:300px!important;height:190px!important;min-height:190px!important;max-height:none!important;max-width:none!important}
 .slide.zs16 .zw .st.zs,.slide.zs16 .zw .zpq{font-size:15.5px!important;line-height:1.3!important;margin:2px 0!important}
