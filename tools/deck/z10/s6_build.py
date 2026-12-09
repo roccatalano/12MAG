@@ -191,14 +191,14 @@ twos('yt', 1, 'Identifying associations as categorical or numerical', 'Written f
 # ---- NL: EV and RV (redesigned 25 Nov: a test to find which variable depends on which)
 S.append(nl_slide('Explanatory and response variables',
     'In bivariate data one variable usually <b>explains</b> the other.',
-    '<div class="bv3">'
-    + f'<div class="bvp bvb">' + st('<div class="bvph"><b>Explanatory variable (EV)</b><span>the cause or predictor</span></div>') + '</div>'
-    + f'<div class="bvp" style="justify-content:center">' + st('<div class="evtest"><b>The test</b>Does <i>test score</i> depend on <i>hours studied</i>? <b class="zok2">✓</b><br>Does <i>hours studied</i> depend on <i>test score</i>? <b class="zno2">✗</b></div>') + '</div>'
-    + f'<div class="bvp bvgr">' + st('<div class="bvph"><b>Response variable (RV)</b><span>the outcome</span></div>') + '</div></div>'
-    + '<div class="bv3 bv2">'
-    + '<div class="bvp">' + st('<div class="bvpg"><em>two-way table</em><table class="ztab evtab"><tr><th></th><th colspan="2" class="evh">EV → columns</th></tr><tr><th class="rvh">RV ↓ rows</th><td>…</td><td>…</td></tr><tr><th class="rvh"></th><td>…</td><td>…</td></tr></table></div>') + '</div>'
-    + '<div class="bvp">' + st('<div class="bvpg"><em>scatterplot</em>' + sv_sca('EV: hours studied', 'RV: test score') + '</div>') + '</div>'
-    + '<div class="bvp">' + st('<div class="bvpg"><em>question words</em><div class="evq">“predict <b>RV</b> from <b>EV</b>”<br>“does <b>RV</b> depend on <b>EV</b>?”</div></div>') + '</div>'
+    '<div class="ev3">'
+    + st('<div class="bvph evb"><b>Explanatory variable (EV)</b><span>the cause or predictor</span></div>')
+    + '<div class="evmid">' + st('<div class="evarr"><span>a change in the <b class="cE">EV</b></span><svg viewBox="0 0 200 24"><path d="M4 12H186" stroke="#1d2b53" stroke-width="4"/><path d="M182 3L198 12L182 21Z" fill="#1d2b53"/></svg><span>explains a change in the <b class="cR">RV</b></span></div>')
+    + st('<div class="evtest"><b>The test</b>Does <i>test score</i> depend on <i>hours studied</i>? <b class="zok2">✓</b><br>Does <i>hours studied</i> depend on <i>test score</i>? <b class="zno2">✗</b></div>') + '</div>'
+    + st('<div class="bvph evr"><b>Response variable (RV)</b><span>the outcome</span></div>') + '</div>'
+    + '<div class="ev2">'
+    + st('<div class="bvpg"><em>Two-way table</em><table class="ztab evtab"><tr><th class="evc"><span class="cR">RV</span> ↓ &nbsp; <span class="cE">EV</span> →</th><th class="evh">EV category 1</th><th class="evh">EV category 2</th></tr><tr><th class="rvh">RV category 1</th><td>…</td><td>…</td></tr><tr><th class="rvh">RV category 2</th><td>…</td><td>…</td></tr></table><div class="evcap"><b class="cE">EV</b> across the top (columns) · <b class="cR">RV</b> down the side (rows)</div></div>')
+    + st('<div class="bvpg"><em>Scatterplot</em><div class="evsc">' + sv_sca('EV: hours studied', 'RV: test score') + '</div><div class="evcap"><b class="cE">EV</b> on the horizontal axis · <b class="cR">RV</b> on the vertical axis</div></div>')
     + '</div>',
     CG + ', 2A pp. 105–106'))
 def abc(kind, num, title, pill, stem, parts, src, ki_=None):
@@ -533,7 +533,7 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
 .zabct .zask{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 18px;font-size:19px!important;font-weight:400;color:var(--ink)!important}.zopts{margin-top:4px;font-size:inherit;font-weight:400;color:var(--ink)}.zopts span{font-weight:800;color:var(--navy)}
 .evtest{background:#fff;border:2px dashed var(--navy);border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.6;color:var(--ink)}.evtest>b:first-child{display:block;color:var(--navy);font-size:18px}
-.bv2{margin-top:16px!important}.evtab{margin:10px auto!important;font-size:16px}.evh{background:#eef4ff!important}.rvh{background:#eef9f0!important;white-space:nowrap}.evq{font-size:19px;line-height:1.8;color:var(--ink);padding:24px 0}
+.bv2{margin-top:16px!important}.evtab{margin:10px auto!important;font-size:16px}.evh{background:#eef4ff!important}.rvh{background:#eef9f0!important;white-space:nowrap}.ev3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:start}.slide table.ztab.evtab th.evh{color:#2f63c0!important}.slide table.ztab.evtab th.rvh{color:#23804a!important}.evarr{margin-top:6px}.ev3>.st,.ev2>.st,.evmid>.st{margin:0!important;white-space:normal!important}.ev3>.st::before,.ev2>.st::before,.evmid>.st::before{content:none!important}.evb{border-top:6px solid #4a7fd8}.evr{border-top:6px solid #2e9e5b}.evmid{display:flex;flex-direction:column;gap:10px}.evarr{text-align:center;font-size:17px;color:var(--ink)}.evarr svg{width:100%;height:24px;display:block;margin:4px 0}.cE{color:#2f63c0}.cR{color:#23804a}.ev2{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:16px}.evcap{font-size:16px;color:var(--ink);margin-top:6px}.evh{color:#2f63c0!important}.rvh{color:#23804a!important}.ev2 .evtab{font-size:19px;margin:8px auto!important}.ev2 .evtab td{min-width:90px;text-align:center}.evc{background:#fff!important}.evsc svg{max-height:200px;width:100%}.evq{font-size:19px;line-height:1.8;color:var(--ink);padding:24px 0}
 .zabct{display:block;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
 .zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
