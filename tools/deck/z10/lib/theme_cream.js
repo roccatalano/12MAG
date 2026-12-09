@@ -16,7 +16,7 @@ document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createEl
 document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createElement('span');lab.className='zlab';const m=document.createElement('span');m.className='zm';
   const f=st.firstChild;let mm;if(f&&f.nodeType===3&&(mm=/^([^:]{1,28}):\s*([\s\S]*)$/.exec(f.textContent))){lab.textContent=mm[1]+' →';if(mm[2])f.textContent=mm[2];else f.remove()}
   while(st.firstChild)m.append(st.firstChild);st.append(lab,m)});
-(()=>{const align=()=>document.querySelectorAll('.slide.on .zworkc').forEach(c=>{if(!c.offsetWidth)return;const L=[...c.querySelectorAll(':scope>.st')];
+(()=>{const align=()=>document.querySelectorAll('.slide.on:not(.noalign) .zworkc').forEach(c=>{if(!c.offsetWidth)return;const L=[...c.querySelectorAll(':scope>.st')];
   const labs=L.map(s=>s.querySelector(':scope>.zlab'));labs.forEach(l=>l.style.width='auto');
   const sc=c.offsetWidth/(c.getBoundingClientRect().width||1);const lw=Math.max(0,...labs.map(l=>l.textContent?l.getBoundingClientRect().width*sc:0));labs.forEach(l=>l.style.width=lw+'px');
   const ms=L.map(s=>s.querySelector(':scope>.zm'));ms.forEach(m=>m.style.marginLeft='0px');

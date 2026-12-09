@@ -97,16 +97,22 @@ S.append(qslide('apk', '1 of 2', 'What do you remember?', 'Cambridge U1&amp;2 ·
     'bad 30%, ok 40%, good 30%', CG12 + ', Chapter 2 skills checklist 2A #2. Working by teacher.',
     fig=freq_table('cnt', 'Rating', [('bad', 6, '30'), ('ok', 8, '40'), ('good', 6, '30')], (20, '100'), '%'), figw='1fr', cls='apk2s', twoside=True))
 # ---- APK 2: conversions both ways + rounding (Cambridge U1&2 checklists 1A #1-#4, 10A #1-#2)
+PQ = [('a', 'What is ¾ as a percentage?', '75%'), ('b', 'What is 0.67 as a percentage?', '67%'), ('c', 'What is 40% as a fraction?', '⅖'), ('d', 'What is 85% as a decimal?', '0.85'), ('e', 'Round 307.509 to 2 decimal places.', '307.51'), ('f', 'Round 307.509 to 2 significant figures.', '310')]
+PQT = ('<table class="ztab zft zpq2" id="pq"><tr><th></th><th class="l">Question</th><th>Answer</th></tr>'
+       + ''.join(f'<tr><th>{l}</th><td class="l">{q}</td><td><span data-f="{l}">{a}</span></td></tr>' for l, q, a in PQ) + '</table>')
 S.append(qslide('apk', '2 of 2', 'Percentages, decimals and rounding', 'Cambridge U1&amp;2 · 1A, 10A',
-    'Answer each question.', '<div class="kf">× 100 ⇄ ÷ 100</div><div class="kx"><b>Fractions</b>: divide first.<br>Round at the end.</div>', [], None,
-    CG12 + ', Chapter 1 skills checklist 1A #1–#4 and Chapter 10 checklist 10A #1–#2. Working by teacher.',
-    parts=[('a', 'What is ¾ as a percentage?', [r'$\dfrac{3}{4} = 0.75$', r'$0.75 \times 100 = 75$'], '75%'),
-           ('b', 'What is 0.67 as a percentage?', [r'$0.67 \times 100 = 67$'], '67%'),
-           ('c', 'What is 40% as a fraction?', [r'$40\% = \dfrac{40}{100} = \dfrac{2}{5}$'], '⅖'),
-           ('d', 'What is 85% as a decimal?', [r'$85 \div 100 = 0.85$'], '0.85'),
-           ('e', 'Round 307.509 to 2 decimal places.', ['The third decimal place is 9 (5 or more): round up.'], '307.51'),
-           ('f', 'Round 307.509 to 2 significant figures.', ['The first two significant figures are 3 and 0; the next digit is 7: round up.'], '310')],
-    cls='tight c2p'))
+    '<div class="zask" style="margin:0 0 12px">Answer each question.</div>' + PQT,
+    '<div class="kf">× 100 ⇄ ÷ 100</div><div class="kx"><b>Fractions</b>: divide first.<br>Round at the end.</div>',
+    [(r'a: $\dfrac{3}{4} = 0.75$, $\;0.75 \times 100 = 75$', 'tf:pq:a'),
+     (r'b: $0.67 \times 100 = 67$', 'tf:pq:b'),
+     (r'c: $\dfrac{40}{100} = \dfrac{2}{5}$', 'tf:pq:c'),
+     (r'd: $85 \div 100 = 0.85$', 'tf:pq:d'),
+     ('e: 3rd decimal place is 9, round up', 'tf:pq:e'),
+     ('f: next digit is 7, round up', 'tf:pq:f')],
+    None, CG12 + ', Chapter 1 skills checklist 1A #1–#4 and Chapter 10 checklist 10A #1–#2. Working by teacher.',
+    figw='1fr', cls='apk2s noalign', twoside=True))
+import re as _re
+S[-1] = _re.sub(r'<div class="st zs final[^"]*"[^>]*>.*?None</div>', '', S[-1], count=1, flags=_re.S)
 
 # ---- Key ideas
 keyslide('2A–2B',
@@ -458,6 +464,7 @@ ul.zgl li{font-size:19px;margin:3px 0;border-radius:4px;padding:0 4px}ul.zgl li.
 '''
 build('S6-slides.html', '12MAG S6 · Investigating associations between two categorical variables · Slides', css=LESSON_CSS + '''
 /* APK 1 two-sided (Rocco, 9 Dec): data in a neat grid, smaller table */
+.zpq2{font-size:17px!important;width:100%}.zpq2 td.l,.zpq2 th.l{text-align:left}.zpq2 td:last-child{width:90px;text-align:center}
 .apk2s .zchips{display:grid!important;grid-template-columns:repeat(5,auto);gap:6px;justify-content:start;margin:10px 0}
 .apk2s .zchips .zc{text-align:center;min-width:58px}
 .apk2s table.zft{font-size:17px!important;margin-top:12px}
