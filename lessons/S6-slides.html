@@ -673,7 +673,7 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 
 /* working lines (Rocco, 9 Dec): dark ink like his L03 deck, not red; a soft arrow marks each new line; answer stays in the green box */
 .slide.z .st{color:var(--navy)}
-.slide.z .zw .st:not(.final):not(.fig)::before,.slide.z .zcol>.st:not(.final):not(.fig)::before{content:'→ ';color:#b7ad99;font-weight:800}
+
 .slide.z .st .katex{color:var(--navy)}
 .slide.z .st b{color:var(--ink)}
 
@@ -724,6 +724,8 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .ki .kb>.kf+.kx{margin:0;font-size:16px;line-height:1.45;border-left:2px solid var(--line);padding-left:18px}
 .zq .zgap{display:block;height:10px}
 .slide.z .zq .zask{margin-top:22px!important}
+.zworkc .st::before{content:none!important}
+.zworkc .st{padding-left:var(--eqpad,0px)}
 </style></head><body>
 <div class="stage" id="stage">
 <section class="slide title cover"><h1>Investigating associations between two categorical variables</h1><div class="unit">12MAG · Unit 3 · AOS 1 Data analysis</div><div class="pp" style="font-size:22px;margin-top:14px">Cambridge General Mathematics Units 3&amp;4</div><ul style="list-style:none;padding:0;margin:10px 0 0;font-size:22px;line-height:1.5;text-align:left"><li>2A Bivariate data – Classifying the variables (pp. 104–107)</li><li>2B Investigating associations between categorical variables (pp. 108–119)</li></ul><span class="pg" style="display:none"></span></section>
@@ -1166,4 +1168,12 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
 document.querySelectorAll('.slide.k-dn .zw>.ki .kb,.slide.k-exit .zw>.ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
 // question stem: each sentence its own short paragraph (Rocco, 9 Dec)
 document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
+// Working card: line up the = signs down the page (Rocco, 9 Dec)
+(()=>{const align=()=>document.querySelectorAll('.slide.on .zworkc').forEach(c=>{if(!c.offsetWidth||c.dataset.eq)return;const L=[...c.querySelectorAll(':scope>.st')];L.forEach(s=>s.style.removeProperty('margin-left'));
+  const sc=c.offsetWidth/(c.getBoundingClientRect().width||1);
+  const xs=L.map(s=>{const e=[...s.querySelectorAll('.katex-html .mrel')].find(m=>m.textContent.trim()==='=');return e?(e.getBoundingClientRect().left-s.getBoundingClientRect().left)*sc:null});
+  const ok=xs.filter(x=>x!==null);if(ok.length<2)return;const mx=Math.max(...ok);
+  L.forEach((s,k)=>{if(xs[k]!==null)s.style.setProperty('margin-left',(mx-xs[k])+'px','important')});c.dataset.eq=1});
+  const run=()=>{align();setTimeout(align,300)};addEventListener('load',run);document.fonts&&document.fonts.ready.then(run);setTimeout(run,1200);addEventListener('resize',()=>{document.querySelectorAll('.zworkc').forEach(c=>delete c.dataset.eq);run()});
+  new MutationObserver(()=>setTimeout(align,30)).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})})();
 </script></body></html>

@@ -12,3 +12,11 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
 document.querySelectorAll('.slide.k-dn .zw>.ki .kb,.slide.k-exit .zw>.ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
 // question stem: each sentence its own short paragraph (Rocco, 9 Dec)
 document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
+// Working card: line up the = signs down the page (Rocco, 9 Dec)
+(()=>{const align=()=>document.querySelectorAll('.slide.on .zworkc').forEach(c=>{if(!c.offsetWidth||c.dataset.eq)return;const L=[...c.querySelectorAll(':scope>.st')];L.forEach(s=>s.style.removeProperty('margin-left'));
+  const sc=c.offsetWidth/(c.getBoundingClientRect().width||1);
+  const xs=L.map(s=>{const e=[...s.querySelectorAll('.katex-html .mrel')].find(m=>m.textContent.trim()==='=');return e?(e.getBoundingClientRect().left-s.getBoundingClientRect().left)*sc:null});
+  const ok=xs.filter(x=>x!==null);if(ok.length<2)return;const mx=Math.max(...ok);
+  L.forEach((s,k)=>{if(xs[k]!==null)s.style.setProperty('margin-left',(mx-xs[k])+'px','important')});c.dataset.eq=1});
+  const run=()=>{align();setTimeout(align,300)};addEventListener('load',run);document.fonts&&document.fonts.ready.then(run);setTimeout(run,1200);addEventListener('resize',()=>{document.querySelectorAll('.zworkc').forEach(c=>delete c.dataset.eq);run()});
+  new MutationObserver(()=>setTimeout(align,30)).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})})();
