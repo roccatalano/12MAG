@@ -353,7 +353,7 @@ S.append(qslide('ex', 6, 'Describing associations from a percentaged table (3 ×
      ('a: <i>interest in sport</i> depends on <i>age group</i> → EV = <i>age group</i>', 'hl:w6:ev:b'),
      ('b: compare the High row: 56.5 → 50.2 → 40.7 → 35.0', 'hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b'),
      ('Write: quote all four percentages', 'hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b,c')],
-    'EV = age group · associated: high falls 56.5% → 35%', CG + ', 2B Example 6 (pp. 115–116)',
+    'EV = age group · associated', CG + ', 2B Example 6 (pp. 115–116)',
     fig=W6, figw='1fr', cls='tight', ans_do='hl:w6:l0 hl:w6:0,1,2,3 tf:w6r:a,b,c', twoside=True))
 Y6 = twoway('y6', 'Social media use', 'Year level (%)', ['Year 7–8', 'Year 9–10', 'Year 11–12'],
             [('Daily', ['48.0', '62.5', '75.0']), ('Weekly', ['32.0', '25.0', '18.5']), ('Rarely', ['20.0', '12.5', '6.5'])], total=['100.0'] * 3, cls='zsm')
@@ -445,7 +445,7 @@ S.append(qslide('exit', '1 of 2', 'Show what you know', 'VCAA 2018 Exam 2 Q1d',
      ('High and large: London, Manchester → 2', HU('high', 'large') + ' tf:x1t:a'),
      ('Medium, low: small 4, 8 · large 2, 3', HU('medium', 'small', 'b') + ' ' + HU('medium', 'large', 'g') + ' ' + HU('low', 'small', 'b') + ' ' + HU('low', 'large', 'g') + ' tf:x1t:a,b,c,d,e'),
      ('Total: large 2 + 2 + 3 = 7 · 16 + 7 = 23 ✓', 'tf:x1t:a,b,c,d,e,f')],
-    'large: high 2 · medium 4, 2 · low 8, 3 · total 7', ED + ', 2A Q11 (VCAA 2018 Further Mathematics Exam 2 Core Q1d); % = average 1.9 out of 2 from the examiner report.',
+    'red values in Table 2', ED + ', 2A Q11 (VCAA 2018 Further Mathematics Exam 2 Core Q1d); % = average 1.9 out of 2 from the examiner report.',
     figw='1.55fr', marks=2, vcaa=94, cls='tight zs16 x1s', ans_do='tf:x1t:a,b,c,d,e,f'))
 OT = lambda d, i, t: (f'<table class="ztab zot"><tr><th></th><th>Under 55</th><th>55 and over</th></tr><tr><td>domestic</td><td>{d[0]}</td><td>{d[1]}</td></tr>'
                       f'<tr><td>international</td><td>{i[0]}</td><td>{i[1]}</td></tr><tr><td><b>Total</b></td><td>{t[0]}</td><td>{t[1]}</td></tr></table>')
@@ -465,6 +465,14 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
            'Exercise 2A: Bivariate data', CG + ', Exercises 2A and 2B; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
+.slide.x1s .zpart.zt2{display:flex;align-items:center;gap:18px;padding-top:8px!important;padding-bottom:8px!important}
+.slide.x1s .zpart.zt2 table.ztab.ztw td,.slide.x1s .zpart.zt2 table.ztab.ztw th{padding:2px 12px!important;line-height:1.2}
+.slide.x1s .zt2 h4,.slide.x1s .zt2 .zcap{margin:0 0 4px}
+.slide.x1s .zw{gap:8px}
+.slide.tight .zfig table.ztab.ztw td,.slide.tight .zfig table.ztab.ztw th{padding:3px 8px!important}
+.slide.tight .zw .zpart.ztplw,.slide.tight .zw .zpart.ztplw *{font-size:15px!important;line-height:1.3!important}
+.slide.tight .ztplw *{line-height:1.3}
+
 .x2s .zq,.x2s .zq *{font-size:15.5px!important;line-height:1.35!important}.x2s .zq{padding:8px 14px!important}
 .ztab.zuk td,.ztab.zuk th{padding:2px 5px!important;font-size:12.5px}.slide table.ztab.zot td,.slide table.ztab.zot th{padding:1px 5px!important;font-size:11px}.x2s .zfig svg{max-height:170px}.x2s .zmc>div{padding:4px 6px!important}.x2s .zmc>div{min-width:0}.x2s .zmc .pc{font-size:13px!important}
 .zukw{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ztab.zuk{width:100%}.slide table.ztab.zuk td,.slide table.ztab.zuk th{white-space:normal!important}

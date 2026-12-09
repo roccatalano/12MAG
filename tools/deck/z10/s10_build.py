@@ -25,6 +25,12 @@ from figs import INC, CO2, corr, rcloud
 H9 = [100, 99, 95, 63, 81, 94, 96, 81, 73, 53, 57, 77, 51, 41]
 H3 = [87, 75, 67, 57, 57, 74, 71, 62, 53, 54, 36, 39, 30, 32]
 YTW = {y['id']: y for y in json.load(open(os.path.join(ROOT, 'planner', 'written-youtrys.json')))['items']}
+def abc(kind, num, title, pill, stem, parts, src, ki_=None):
+    """a/b parts as tall cards (as s6_build.py)."""
+    cards = ''.join(f'<div class="zpc3"><div class="zpch"><span class="zpl">{l}</span>{q}</div>' + ''.join(st(x) for x in xs) + st(a, final=True) + '</div>' for l, q, xs, a in parts)
+    top = f'<div class="zabct{" zabk" if ki_ else ""}"><div class="zask">{stem}</div>' + (ki('Key idea', ki_) if ki_ else '') + '</div>'
+    S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc z2p"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
+             + top + '<div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
 lesson('2G Coefficient of determination · 2H Correlation and causality')
 
 title_slide('The coefficient of determination · Correlation and causality',
@@ -42,7 +48,7 @@ donow(10)
 
 S.append(qslide('apk', '1 of 2', 'Correlation does not imply causation', 'Cambridge U1&amp;2 · 7C #6',
     'There is a strong positive correlation between sales of umbrellas and traffic accidents. Can we conclude that decreasing the sales of umbrellas will help decrease the number of traffic accidents?',
-    'An association shows the variables move together<div class="kn">not that one causes the other</div>',
+    '<div class="kf">Association ≠ causation</div><div class="kx"><b>Look for a third variable</b><br>that drives both.</div>',
     ['Key fact: a correlation shows the variables move together, not that one causes the other.', 'Third variable: rain. On rainy days more umbrellas are sold <b>and</b> roads are wet, so there are more accidents.'],
     'No. The association is most likely a common response to rain; it does not show that umbrella sales cause traffic accidents.',
     CG12 + ', Chapter 7 skills checklist 7C #6. Working by teacher.'))
@@ -50,10 +56,9 @@ HT = lambda id_: (f'<table class="ztab zsm2" id="{id_}"><tr><th rowspan="2">Rela
 HQ = ('The relative humidity (%) at 9 am and 3 pm on 14 days in November 2017 is shown in Table 3 below.<br><b>Table 3</b>{T}<span class="zsmall">Data: Australian Government, Bureau of Meteorology, &lt;www.bom.gov.au/&gt;</span><br>'
       'A least squares line is to be fitted to the data with the aim of predicting the relative humidity at 3 pm (<i>humidity 3 pm</i>) from the relative humidity at 9 am (<i>humidity 9 am</i>).<br>')
 S.append(qslide('apk', '2 of 2', 'Explanatory and response variables', 'VCAA 2019 Exam 2 Q4a',
-    HQ.format(T=HT('a2t')) + 'Name the explanatory variable.', 'Predict <b>RV</b> from <b>EV</b>',
-    ['Read the question: we predict <i>humidity 3 pm</i> (RV) <b>from</b> <i>humidity 9 am</i> (EV).'], '<i>humidity 9 am</i>',
-    ED12 + ', 6A Q15 (VCAA 2019 Further Mathematics Exam 2 Core Q4a; original wording); % from the examiner report.', marks=1, vcaa=84, figw='1fr',
-    watch='‘predicting A from B’: B is the explanatory variable.'))
+    HQ.format(T=HT('a2t')) + 'Name the explanatory variable.', '<div class="kf">Predict RV <b>from</b> EV</div><div class="kx"><b>‘predicting A from B’</b><br>B is the explanatory variable.</div>',
+    ['Read: we predict <i>humidity 3 pm</i> (RV) <b>from</b> <i>humidity 9 am</i> (EV).'], '<i>humidity 9 am</i>',
+    ED12 + ', 6A Q15 (VCAA 2019 Further Mathematics Exam 2 Core Q4a; original wording); % from the examiner report.', marks=1, vcaa=84, figw='1fr'))
 
 keyslide('2G–2H',
     [('Coefficient of determination', '<i>r</i>²: how well the EV predicts the RV, written as a percentage'),
@@ -69,15 +74,16 @@ def expl(id_, pct, rv='the RV', ev='the EV', ex=''):
 S.append(nl_slide('The coefficient of determination, r²',
     'Square <i>r</i>. The coefficient of determination tells us how well the EV <b>predicts</b> the RV: 0 ≤ <i>r</i>² ≤ 1, written as a percentage.',
     '<div class="zlead2">Weight (RV) and height (EV): <i>r</i> = 0.8 → <i>r</i>² = 0.64 = 64%</div>' + expl('lb1', 64, ev='height', ex='(diet, lifestyle, build …)')
-    + st('<i>r</i> = ±1: <i>r</i>² = 100%, an exact prediction · <i>r</i> ≈ 0: <i>r</i>² ≈ 0, no better than guessing.', cls='stp')
-    + st('<i>r</i>² is always positive: it has no direction. Square <i>r</i>, don’t square the percentage.', cls='stp')
-    + st('<b>Sentence</b>: <b>__ %</b> of the variation in <b>the RV</b> can be explained by the variation in <b>the EV</b>. Name the variables in context: never write ‘the RV’ or ‘x’ and ‘y’ in an answer.', cls='stp'),
+    + st('Extremes: <i>r</i> = ±1 → <i>r</i>² = 100%, an exact prediction · <i>r</i> ≈ 0 → <i>r</i>² ≈ 0, no better than guessing', cls='stp zwl')
+    + st('Direction: <i>r</i>² is always positive. Square <i>r</i>, don’t square the percentage', cls='stp zwl')
+    + st('Sentence: <b>__%</b> of the variation in <b>the RV</b> can be explained by the variation in <b>the EV</b>, with the variables named in context', cls='stp zwl'),
     CG + ', 2G pp. 146–148 (bar drawn for 12MAG)'))
 def r2t(id_, pct, rv, ev):
     """Example (Rocco, 25 Nov): the r² sentence template shown first, filled by the steps."""
     return ('<div class="zpart ztplw"><div class="ztph">Sentence template</div>' + report(id_, [('a', f'{pct}%'), ' of the variation in ', ('b', rv), ' can be explained by the variation in ', ('c', ev), '.']) + '</div>')
+KI_R2S = r'<div class="kf">$r^2 = (r)^2$, then × 100 for a %</div>'
 F2 = r'Formula: $r^2 = r \times r$'
-KI_R2 = r'$r^2 = (r)^2$, then × 100 for a %<div class="kn">__% of the variation in RV is explained by the variation in EV</div>'
+KI_R2 = r'<div class="kf">$r^2 = (r)^2$, then × 100 for a %</div><div class="kx"><b>__% of the variation in the RV</b><br>is explained by the variation in the EV.</div>'
 S.append(qslide('ex', 17, 'Calculating the coefficient of determination', 'Cambridge · Example 17',
     'If the correlation between weight and height is <i>r</i> = 0.8, find the value of the coefficient of determination. Express your answer as a percentage.', KI_R2,
     [F2, r'Substitute: $r^2 = \colorbox{#ffd54f}{$0.8$}^2$', r'$r^2 = 0.64$', 'Percentage: 0.64 × 100 = 64%'], 'The coefficient of determination = <i>r</i>² = 0.8² = 0.64 = <b>64%</b>', CG + ', 2G Example 17 (p. 146)'))
@@ -95,13 +101,13 @@ S.append(qslide('yt', 18, 'Interpreting the coefficient of determination', 'Edro
     '43.35% of the variation in the time spent studying can be explained by the variation in the time spent playing video games.', ED + ', 3C Worked example 1b (p. 179). Working by teacher.'))
 
 def we_interp(n, text, r_, rv, ev, pct, ans):
-    S.append(qslide('ex', n, 'Calculating and interpreting the coefficient of determination', f'Cambridge · Example {n}', text, KI_R2,
+    S.append(qslide('ex', n, 'Calculating and interpreting the coefficient of determination', f'Cambridge · Example {n}', text, KI_R2S,
         [r2t(f't{n}', pct, rv, ev), r'Substitute: $r^2 = \colorbox{#ffd54f}{$' + r_ + '$}^2$', f'$r^2 = {float(r_)**2:.4f}$', (f'Percentage: {float(r_)**2:.4f} × 100 = {pct}%', f'tf:t{n}:a'),
          (f'RV: {rv}', f'tf:t{n}:a,b'), (f'EV: {ev}', f'tf:t{n}:a,b,c')], ans, CG + f', 2G Example {n} (pp. 147–148)', ans_do=f'tf:t{n}:a,b,c', cls='tight zs16'))
 def yt_w(n, id_, r_, rv, ev):
     y = YTW[id_]; a = y['answer'].split('; ', 1)
     S.append(qslide('yt', n, 'Calculating and interpreting the coefficient of determination', 'Written for 12MAG',
-        y['text'].replace('r = ', '<i>r</i> = '), KI_R2, [F2, r'Substitute: $r^2 = \colorbox{#ffd54f}{$' + r_ + '$}^2$', f'$r^2 = {float(r_)**2:.4f}$', f'Sentence: __% of the variation in <i>{rv}</i> can be explained by the variation in <i>{ev}</i>.'],
+        y['text'].replace('r = ', '<i>r</i> = '), KI_R2S, [r'Substitute: $r^2 = \colorbox{#ffd54f}{$' + r_ + '$}^2$', f'$r^2 = {float(r_)**2:.4f}$', f'Percentage: {float(r_)**2:.4f} × 100 = {float(r_)**2*100:.1f}%', f'RV: {rv} · EV: {ev}'],
         a[0].replace('r² = ', '<i>r</i>² = ') + '<br>' + a[1][0].upper() + a[1][1:], f'{id_}: written for 12MAG, modelled on {CG} Example {n} (no Edrolo match; planner/written-youtrys.json).'))
 we_interp(19, 'The level of carbon monoxide (CO) in the air measured at the roadside, and the traffic volume at the same location are linearly related, with <i>r</i> = +0.985. Determine the value of the coefficient of determination, write it in percentage terms and interpret. In this relationship, traffic volume is the explanatory variable.',
           '0.985', 'carbon monoxide level', 'traffic volume', '97.0', 'Therefore, <b>97.0%</b> of the variation in carbon monoxide levels in the air can be explained by the variation in traffic volume.')
@@ -115,13 +121,13 @@ r = corr(INC, CO2)
 IT = ('<table class="ztab zsm2"><tr><th>Income ($’000)</th>' + ''.join(f'<td>{x}</td>' for x in INC) + '</tr><tr><th>CO<sub>2</sub> (tonnes)</th>' + ''.join(f'<td>{x}</td>' for x in CO2) + '</tr></table>')
 S.append(qslide('cas', '', 'Finding r and r²', 'Data: Cambridge · 2F CAS 2',
     'The following data show the per capita income (in $’000) and the per capita carbon dioxide emissions (in tonnes) of 11 countries.' + IT
-    + 'Find <i>r</i> and the coefficient of determination, <i>r</i>², with income as the EV.', 'Linear Regression gives <i>r</i> and <i>r</i>²',
+    + 'Find <i>r</i> and the coefficient of determination, <i>r</i>², with income as the EV.', '<div class="kf">Linear Regression (a + bx)</div><div class="kx"><b>EV in x, RV in y.</b><br>Read <i>r</i> and <i>r</i>² off the screen.</div>',
     ['Lists: enter <b>income</b> (x) and <b>co2</b> (y).', 'Calculate: Linear Regression (a + bx) → read <i>r</i> and <i>r</i>².'],
     f'<i>r</i> = {r:.4f}… · <i>r</i>² = {r*r:.4f}… → <b>66.9%</b> of the variation in CO<sub>2</sub> emissions is explained by the variation in income.',
     CG + ', 2F CAS 2 data (pp. 142–143). CAS steps: planner CAS guide (r-and-r2).', fig=casbox('r-and-r2'), figw='1.2fr'))
 
 # ---- Example 21 / You try 21
-KI_BACK = r'$r = \pm\sqrt{r^2}$<div class="kn">the <b>sign</b> comes from the direction of the scatterplot</div>'
+KI_BACK = r'<div class="kf">$r = \pm\sqrt{r^2}$</div><div class="kx"><b>The sign comes from the scatterplot:</b><br>up → +, down → −.</div>'
 S.append(qslide('ex', 21, 'Calculating the correlation coefficient from the coefficient of determination', 'Cambridge · Example 21',
     'For the relationship described by this scatterplot, the coefficient of determination = 0.5210.<br>Determine the value of the correlation coefficient, <i>r</i>, rounded to four decimal places.',
     KI_BACK, [r'Formula: $r = \pm\sqrt{r^2}$', r'Substitute: $r = \pm\sqrt{\colorbox{#ffd54f}{$0.5210$}}$', r'$r = \pm 0.7218$', 'Sign: the points trend downwards: negative.'], '<i>r</i> = <b>−0.7218</b>', CG + ', 2G Example 21 (p. 148; scatterplot drawn for 12MAG)',
@@ -146,12 +152,15 @@ S.append(nl_slide('Possible non-causal explanations',
     + st('<b>Confounding</b><br>another possible cause that can’t be separated from the EV' + TRI('Economy', 'Unemployment', 'Crime', ' ?'), cls='stp zcard')
     + st('<b>Coincidence</b><br>chance: margarine eaten and divorces in Maine, <i>r</i> = 0.99', cls='stp zcard') + '</div>',
     CG + ', 2H pp. 153–154 (diagrams redrawn)'))
-S.append(qslide('yt', 22, 'Correlation and causation', 'Edrolo 2D WE2',
+abc('yt', 22, 'Correlation and causation', 'Edrolo 2D WE2',
     'Gunther runs a cafe and collects data throughout the year on the daily number of <i>hot chocolates purchased</i>. He finds that there is a negative association between the daily number of <i>hot chocolates purchased</i> and the number of <i>daylight hours</i> on a particular day.',
-    'Name the <b>third variable</b> and how it affects <b>both</b>', [], None, ED + ', 2D Worked example 2 (p. 148; no Cambridge Example for 2H). Working by teacher.',
-    parts=[('a', 'Identify a potential third variable that could have caused this association.', ['Third variable: colder seasons: fewer daylight hours <b>and</b> more hot chocolates.'], 'A potential third variable is the <b>season</b>.'),
-           ('b', 'Has Gunther conducted an appropriate experiment to determine causation? Why or why not?', ['Rule: all external variables must stay constant to determine causation.'],
-            'No. The variable <b>season</b> does not remain constant across the experiment.')]))
+    [('a', 'Identify a potential third variable that could have caused this association.',
+      ['Third variable: what changes both <i>daylight hours</i> and <i>hot chocolates</i>?', 'Link: colder seasons → fewer daylight hours <b>and</b> more hot chocolates.'], 'A potential third variable is the <b>season</b>.'),
+     ('b', 'Has Gunther conducted an appropriate experiment to determine causation? Why or why not?',
+      ['Rule: causation needs an experiment with all other variables kept constant.', 'Check: the <i>season</i> changes through the year.'],
+      'No. The variable <b>season</b> does not remain constant across the experiment.')],
+    ED + ', 2D Worked example 2 (p. 148; no Cambridge Example for 2H). Working by teacher.',
+    '<div class="kf">Name the third variable</div><div class="kx"><b>Say how it affects both.</b><br>Causation needs an experiment.</div>')
 
 # ---- exits
 OPTDIST['1 of 2'] = [2, 6, 10, 81, 2]
@@ -159,7 +168,7 @@ S.append(qslide('exit', '1 of 2', 'Show what you know', 'VCAA 2017 Exam 1 Q12',
     'Data collected over a period of 10 years indicated a strong, positive association between the number of stray cats and the number of stray dogs reported each year (<i>r</i> = 0.87) in a large, regional city.<br>'
     'A positive association was also found between the population of the city and both the number of stray cats (<i>r</i> = 0.61) and the number of stray dogs (<i>r</i> = 0.72).<br>'
     'During the time that the data was collected, the population of the city grew from 34 564 to 51 055.<br>From this information, we can conclude that',
-    'Look for a <b>third variable</b> linked to both', ['Link: population is associated with both cats and dogs.', 'Conclude: population growth → more stray cats and more stray dogs: a common response.'],
+    '<div class="kf">Third variable linked to both</div><div class="kx"><b>Common response:</b><br>it drives both variables.</div>', ['Link: population is associated with both cats and dogs.', 'Conclude: population growth → more stray cats and more stray dogs: a common response.'],
     'a common response to the growing population.', ED + ', 2D Q13 (VCAA 2017 Further Mathematics Exam 1 Q12; original wording); % from the examiner report.',
     figw='1.6fr', marks=1, vcaa=81, cls='x1s',
     opts=[('A', 'if cat owners paid more attention to keeping dogs off their property, the number of stray cats reported would decrease.'),
@@ -169,9 +178,8 @@ S.append(qslide('exit', '1 of 2', 'Show what you know', 'VCAA 2017 Exam 1 Q12',
           ('E', 'more stray cats were reported because people are no longer as careful about keeping their cats properly contained on their property as they were in the past.')], key='D'))
 S.append(qslide('exit', '2 of 2', 'Show what you know', 'VCAA 2019 Exam 2 Q4c',
     HQ.format(T=HT('x2t')) + 'Determine the value of the correlation coefficient for this data set.<br>Round your answer to three decimal places.',
-    'CAS: Linear Regression → <i>r</i>', ['Set up: X humidity 9 am (EV), Y: humidity 3 pm (RV) → Linear Regression.', f'Read: <i>r</i> = {corr(H9, H3):.4f}…'],
-    '<i>r</i> = <b>0.871</b>', ED + ', 2D Q14 (VCAA 2019 Further Mathematics Exam 2 Core Q4c; original wording); % from the examiner report.', marks=1, vcaa=76, figw='1fr',
-    watch='round to <b>three</b> decimal places, as asked.'))
+    '<div class="kf">CAS: Linear Regression → <i>r</i></div><div class="kx"><b>EV in x, RV in y.</b><br>Round as asked.</div>', ['Set up: X humidity 9 am (EV), Y: humidity 3 pm (RV) → Linear Regression.', f'Read: <i>r</i> = {corr(H9, H3):.4f}…'],
+    '<i>r</i> = <b>0.871</b>', ED + ', 2D Q14 (VCAA 2019 Further Mathematics Exam 2 Core Q4c; original wording); % from the examiner report.', marks=1, vcaa=76, figw='1fr'))
 
 checkin(SC)
 coursework('2G–2H', 'Coursework · Exercises 2G and 2H', [('Cambridge Exercise 2G', 'Q1–8'), ('Cambridge Exercise 2H', 'Q1–8'), ('Practice booklet', '2G and 2H sections (Insight)')],
@@ -203,5 +211,14 @@ LESSON_CSS = r'''
 .slide.x1s .zmc>div{font-size:15px}
 .slide.x1s .zfig .zq{font-size:13px!important;line-height:1.3}
 .slide.x1s .zmc>div{padding-top:3px!important;padding-bottom:3px!important}
+.zabcg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;height:400px}
+.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}
+.zabct .zask{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 18px;font-size:19px!important;line-height:1.5;color:var(--ink)!important}
+.zabct{display:block;margin:2px 0 10px}.zabk{display:grid!important;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.zpc3 .st::before{content:none!important}.zpc3 .st{white-space:normal!important;margin:0 0 8px!important;overflow:visible!important;font-size:18px}
+.zpc3 .zpch{min-height:60px;font-size:18px;line-height:1.45;color:var(--ink);margin-bottom:10px}
+.zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
+.zabc .zpc3 .st.final{margin-top:auto!important;margin-bottom:0!important;font-size:19px!important}
+.zpl{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:15px;margin-right:8px}
 '''
 build('S10-slides.html', '12MAG S10 · The coefficient of determination · Correlation and causality · Slides', css=LESSON_CSS + DN_CSS, theme='cream')

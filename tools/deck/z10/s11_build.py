@@ -72,7 +72,7 @@ FC = ('<div class="zfc"><div class="znd zq2">What types are the RV and EV?</div>
       '<div class="zbr">' + st('both numerical', cls='zlab') + st('Scatterplot', cls='znd zgr') + st('EV on the horizontal axis', cls='zlab') + '</div></div></div>')
 S.append(nl_slide('Which graph?',
     'Match the graph to the types of variables. They are guidelines only: sometimes more than one graph is suitable.',
-    FC + st('<div class="zkey"><b>Key idea</b> A histogram, a single dot plot or a single stem plot shows <b>one</b> variable: never the answer for an association.</div>', cls='stp zkst'),
+    FC + st('<div class="zkey"><b>Key idea</b><div class="kf">One variable → histogram, dot plot, stem plot</div><div class="kx">Never the answer for an <b>association</b> (two variables).</div></div>', cls='stp zkst'),
     CG + ', 2I p. 155 (table redrawn as a flowchart)'))
 TB = ('<table class="ztab zbig"><tr><th>Response variable</th><th>Explanatory variable</th><th>Graph</th></tr>'
       '<tr data-r="0" class="ry"><td>Categorical</td><td>Categorical</td><td><b>Segmented bar chart</b></td></tr>'
