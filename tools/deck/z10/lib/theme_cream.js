@@ -9,7 +9,7 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
   if(!work.length)return;const c=document.createElement('div');c.className='zworkc';const h=document.createElement('div');h.className='zwh';h.textContent='Working';c.append(h);
   work[0].before(c);work.forEach(e=>c.append(e))});
 // Do Now and exit tasks: the Key idea is the first click (retrieval first: Rocco, 9 Dec)
-document.querySelectorAll('.slide.k-dn .ki .kb,.slide.k-exit .ki .kb,.slide.k-apk .ki .kb,.slide.twos .ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
+document.querySelectorAll('.slide.k-dn .ki .kb,.slide.k-exit .ki .kb,.slide.k-apk .ki .kb,.slide.twos .ki .kb,.slide.zabc .ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
 // question stem: each sentence its own short paragraph (Rocco, 9 Dec)
 document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
 // Working card: labels ('Start with the formula', 'Substitute') left-aligned with an arrow, then the maths with every = lined up (Rocco, 9 Dec)
@@ -25,8 +25,8 @@ document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createE
   const run=()=>{align();setTimeout(align,300)};addEventListener('load',run);document.fonts&&document.fonts.ready.then(run);setTimeout(run,1200);addEventListener('resize',run);
   let mo=0;new MutationObserver(()=>{if(mo)return;mo=1;setTimeout(()=>{mo=0;align();setTimeout(align,250)},30)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})})();
 // cards appear one at a time (Rocco, 9 Dec): click → empty card (ask the class), click → its contents
-document.querySelectorAll('.slide.k-dn .ki,.slide.k-exit .ki,.slide.k-apk .ki').forEach(k=>{if(!k.closest('.zw')&&k.querySelector('.kb.zkis'))k.classList.add('st','zshell')});
-document.querySelectorAll('.slide.k-apk .st.final').forEach(f=>f.classList.add('zfin1'));
+document.querySelectorAll('.slide.k-dn .ki,.slide.k-exit .ki,.slide.k-apk .ki,.slide.zabc .ki').forEach(k=>{if(!k.closest('.zw')&&k.querySelector('.kb.zkis'))k.classList.add('st','zshell')});
+document.querySelectorAll('.slide.k-apk .st.final,.slide.zabc .st.final').forEach(f=>f.classList.add('zfin1'));
 document.querySelectorAll('.slide.k-dn .zw,.slide.k-exit .zw,.slide.k-apk .zw,.slide.twos .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(ki&&!ki.querySelector('.kb.zkis'))return;
   [ki,w.querySelector(':scope>.zworkc')].forEach(c=>c&&c.classList.add('st','zshell'));
   const f=w.querySelector(':scope>.st.final');if(f)f.classList.add('zfin1')});

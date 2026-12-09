@@ -156,27 +156,28 @@ S.append(nl_slide('Bivariate data: three kinds',
     + BVP('bvgr', 'Two numerical', 'hours studied and test score', 'scatterplot', SV_SCA)
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
-KI_BIV = '<div class="kf">Measured → numerical</div><div class="kx"><b>Sorted into groups</b> → categorical<br>(even with number codes)</div>'
-def twos(kind, num, title, pill, stem, parts, work, src):
-    """Do Now layout for a multi-part Example / You try (Rocco, 9 Dec): question + part cards left; key idea, working right.
-    parts: (letter, text, answer); work: (label text, step action) lines. The answer fills the part's card."""
-    pid = f'p{kind}{num}'
-    q = stem + f'<div id="{pid}">' + ''.join(f'<div class="zpart"><span class="zpl">{l}</span>{t}<span data-f="{l}">{a}</span></div>' for l, t, a in parts) + '</div>'
-    S.append(qslide(kind, num, title, pill, q, KI_BIV, [(w, f'tf:{pid}:{l}') for l, w in work], 'NONE', src, figw='1.15fr', cls='twos noalign', twoside=True))
-    S[-1] = _re.sub(r'<div class="st zs final[^"]*"[^>]*>.*?NONE</div>', '', S[-1], count=1, flags=_re.S)
+KI_BIV = '<div class="kf">Measured → numerical</div><div class="kx"><b>Grouped</b> → categorical<br>(even with number codes)</div>'
+def twos(kind, num, title, pill, stem, parts, src):
+    """a/b/c Example or You try (Rocco, 9 Dec): stem + key idea on top, one tall card per part.
+    parts: (letter, question, [(variable, type)], answer). Click: key idea, then per part: tags, answer."""
+    tag = lambda v, t: f'<span class="vtag {"vn" if t[0] == "n" else "vc"}"><b>{v}</b> → {t}</span>'
+    cards = ''.join(f'<div class="zpc3"><div class="zpch"><span class="zpl">{l}</span>{q}</div>'
+                    + st('<div class="vtags">' + ''.join(tag(v, t) for v, t in vs) + '</div>')
+                    + st(a, final=True) + '</div>' for l, q, vs, a in parts)
+    TAGS_ = {'ex': 'Example', 'yt': 'You try'}
+    S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
+             f'<div class="zabct"><div class="zask">{stem}</div>' + ki('Key idea', KI_BIV) + '</div><div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
 import re as _re
-STEM1 = '<div class="zask" style="margin:0 0 10px">For each of the following questions, determine if they involve investigating associations between<br>■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.</div>'
+STEM1 = 'For each of the following questions, determine if they involve investigating associations between<br>■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.'
 twos('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1', STEM1,
-    [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', 'one numerical and one categorical'),
-     ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', 'two numerical'),
-     ('c', 'Are people who have a driver’s licence (measured as ‘yes’ or ‘no’) more likely to be in favour of lowering the driving age (measured as ‘yes’ or ‘no’)?', 'two categorical')],
-    [('a', 'a: <i>age</i> measured · <i>astrology</i> yes/no'), ('b', 'b: <i>weight</i> and <i>blood pressure</i> both measured'), ('c', 'c: both yes/no')],
+    [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', [('age', 'numerical'), ('belief in astrology', 'categorical')], 'one numerical and one categorical'),
+     ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', [('weight', 'numerical'), ('blood pressure', 'numerical')], 'two numerical'),
+     ('c', 'Are people who have a driver’s licence (measured as ‘yes’ or ‘no’) more likely to be in favour of lowering the driving age (measured as ‘yes’ or ‘no’)?', [('driver’s licence', 'categorical'), ('lower driving age', 'categorical')], 'two categorical')],
     CG + ', 2A Example 1 (p. 105).')
 twos('yt', 1, 'Identifying associations as categorical or numerical', 'Written for 12MAG', STEM1,
-    [('a', 'Are students who catch public transport to school (measured as ‘yes’ or ‘no’) more likely to support a later school start time (measured as ‘for’ or ‘against’)?', 'two categorical'),
-     ('b', 'Do students who play a team sport (measured as ‘yes’ or ‘no’) tend to run 100 m faster (time measured in seconds)?', 'one numerical and one categorical'),
-     ('c', 'Do taller students (height measured in cm) tend to have a longer arm span (measured in cm)?', 'two numerical')],
-    [('a', 'a: both sorted into groups'), ('b', 'b: <i>team sport</i> yes/no · <i>time</i> measured'), ('c', 'c: <i>height</i> and <i>arm span</i> both measured')],
+    [('a', 'Are students who catch public transport to school (measured as ‘yes’ or ‘no’) more likely to support a later school start time (measured as ‘for’ or ‘against’)?', [('public transport', 'categorical'), ('later start', 'categorical')], 'two categorical'),
+     ('b', 'Do students who play a team sport (measured as ‘yes’ or ‘no’) tend to run 100 m faster (time measured in seconds)?', [('team sport', 'categorical'), ('100 m time', 'numerical')], 'one numerical and one categorical'),
+     ('c', 'Do taller students (height measured in cm) tend to have a longer arm span (measured in cm)?', [('height', 'numerical'), ('arm span', 'numerical')], 'two numerical')],
     'YT-2A-1: written for 12MAG (mirrors Cambridge 2A Example 1). Working by teacher.')
 
 # ---- NL: EV and RV (redesigned 25 Nov: a test to find which variable depends on which)
@@ -493,6 +494,14 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
 .bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
+.zabct{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:8px 0 14px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
+.zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:400px}
+.zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
+.zpc3 .zpch{font-weight:400!important;font-size:18px;line-height:1.45;color:var(--ink);margin-bottom:10px}
+.zpc3 .st{white-space:normal!important;margin:0 0 8px!important;overflow:visible!important}.zpc3 .st::before{content:none!important}
+.slide.z.zabc .zpc3 .st.final{margin-top:auto!important;margin-bottom:0!important;font-size:19px!important}
+.vtags{display:flex;flex-direction:column;gap:6px}.vtag{display:block;border-radius:8px;padding:6px 12px;font-size:17px;color:var(--ink);border:1.5px solid}.vtag b{font-weight:800}
+.vn{background:#eef4ff;border-color:#4a7fd4}.vc{background:#fffbe6;border-color:#f2c200}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
 .zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
 .zpc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
