@@ -156,26 +156,28 @@ S.append(nl_slide('Bivariate data: three kinds',
     + BVP('bvgr', 'Two numerical', 'hours studied and test score', 'scatterplot', SV_SCA)
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
-KI_BIV = 'Counted or measured → <b>numerical</b><div class="kn">sorted into groups (even with number codes) → <b>categorical</b></div>'
-S.append(qslide('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1',
-    ASK('For each of the following questions, determine if they involve investigating associations between',
-        '■ one numerical variable and one categorical variable or<br>■ two categorical variables or<br>■ two numerical variables.'),
-    KI_BIV, [], None, CG + ', 2A Example 1 (p. 105)',
-    parts=[('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?',
-            ['<i>age</i>: measured → numerical · <i>belief in astrology</i>: yes/no → categorical'], 'one numerical variable and one categorical variable'),
-           ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?',
-            ['<i>weight</i> and <i>blood pressure</i>: both measured'], 'two numerical variables'),
-           ('c', 'Are people who have a driver’s licence (measured as ‘yes’ or ‘no’) more likely to be in favour of lowering the driving age (measured as ‘yes’ or ‘no’)?',
-            ['both variables are yes/no'], 'two categorical variables')], cls='tight zs16'))
-S.append(qslide('yt', 1, 'Identifying associations as categorical or numerical', 'Written for 12MAG',
-    ASK('For each of the following questions, determine if they involve investigating associations between',
-        '■ one numerical variable and one categorical variable or<br>■ two categorical variables or<br>■ two numerical variables.'),
-    KI_BIV, [], None, 'YT-2A-1: written for 12MAG (mirrors Cambridge 2A Example 1). Working by teacher.',
-    parts=[('a', 'Are students who catch public transport to school (measured as ‘yes’ or ‘no’) more likely to support a later school start time (measured as ‘for’ or ‘against’)?',
-            [], 'both sorted into groups: two categorical variables'),
-           ('b', 'Do students who play a team sport (measured as ‘yes’ or ‘no’) tend to run 100 m faster (time measured in seconds)?',
-            [], 'team sport categorical, time numerical: one numerical variable and one categorical variable'),
-           ('c', 'Do taller students (height measured in cm) tend to have a longer arm span (measured in cm)?', [], 'both measured: two numerical variables')], cls='tight zs16'))
+KI_BIV = '<div class="kf">Measured → numerical</div><div class="kx"><b>Sorted into groups</b> → categorical<br>(even with number codes)</div>'
+def twos(kind, num, title, pill, stem, parts, work, src):
+    """Do Now layout for a multi-part Example / You try (Rocco, 9 Dec): question + part cards left; key idea, working right.
+    parts: (letter, text, answer); work: (label text, step action) lines. The answer fills the part's card."""
+    pid = f'p{kind}{num}'
+    q = stem + f'<div id="{pid}">' + ''.join(f'<div class="zpart"><span class="zpl">{l}</span>{t}<span data-f="{l}">{a}</span></div>' for l, t, a in parts) + '</div>'
+    S.append(qslide(kind, num, title, pill, q, KI_BIV, [(w, f'tf:{pid}:{l}') for l, w in work], 'NONE', src, figw='1.15fr', cls='twos noalign', twoside=True))
+    S[-1] = _re.sub(r'<div class="st zs final[^"]*"[^>]*>.*?NONE</div>', '', S[-1], count=1, flags=_re.S)
+import re as _re
+STEM1 = '<div class="zask" style="margin:0 0 10px">For each of the following questions, determine if they involve investigating associations between<br>■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.</div>'
+twos('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1', STEM1,
+    [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', 'one numerical and one categorical'),
+     ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', 'two numerical'),
+     ('c', 'Are people who have a driver’s licence (measured as ‘yes’ or ‘no’) more likely to be in favour of lowering the driving age (measured as ‘yes’ or ‘no’)?', 'two categorical')],
+    [('a', 'a: <i>age</i> measured · <i>astrology</i> yes/no'), ('b', 'b: <i>weight</i> and <i>blood pressure</i> both measured'), ('c', 'c: both yes/no')],
+    CG + ', 2A Example 1 (p. 105).')
+twos('yt', 1, 'Identifying associations as categorical or numerical', 'Written for 12MAG', STEM1,
+    [('a', 'Are students who catch public transport to school (measured as ‘yes’ or ‘no’) more likely to support a later school start time (measured as ‘for’ or ‘against’)?', 'two categorical'),
+     ('b', 'Do students who play a team sport (measured as ‘yes’ or ‘no’) tend to run 100 m faster (time measured in seconds)?', 'one numerical and one categorical'),
+     ('c', 'Do taller students (height measured in cm) tend to have a longer arm span (measured in cm)?', 'two numerical')],
+    [('a', 'a: both sorted into groups'), ('b', 'b: <i>team sport</i> yes/no · <i>time</i> measured'), ('c', 'c: <i>height</i> and <i>arm span</i> both measured')],
+    'YT-2A-1: written for 12MAG (mirrors Cambridge 2A Example 1). Working by teacher.')
 
 # ---- NL: EV and RV (redesigned 25 Nov: a test to find which variable depends on which)
 S.append(nl_slide('Explanatory and response variables: which depends on which?',
