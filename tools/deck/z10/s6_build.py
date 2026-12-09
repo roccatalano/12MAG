@@ -176,7 +176,7 @@ def twos(kind, num, title, pill, stem, parts, src):
     S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
              f'<div class="zabct"><div class="zask">{stem}</div></div><div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
 import re as _re
-STEM1 = 'For each of the following questions, determine if they involve investigating associations between ■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.'
+STEM1 = 'For each of the following questions, determine if they involve investigating associations between<div class="zopts"><span>one numerical variable and one categorical variable</span> or <span>two categorical variables</span> or <span>two numerical variables</span>.</div>'
 twos('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1', STEM1,
     [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', [('age', 'numerical'), ('belief in astrology', 'categorical')], 'one numerical and one categorical', ('parallel boxplots', sv_box('belief in astrology', ('yes', 'no'), 'age (years)'))),
      ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', [('weight', 'numerical'), ('blood pressure', 'numerical')], 'two numerical', ('scatterplot', sv_sca('weight (kg)', 'blood pressure (mmHg)'))),
@@ -502,6 +502,7 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
 .bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
+.zabct .zask{background:#fff;border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:12px 18px;font-size:20px!important;font-weight:700;color:var(--navy)!important}.zopts{margin-top:8px;font-size:17px;font-weight:400;color:var(--ink)}.zopts span{display:inline-block;background:#eef1f8;border:1.5px solid var(--navy);border-radius:999px;padding:2px 12px;font-weight:700;color:var(--navy)}
 .zabct{display:block;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
 .zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
