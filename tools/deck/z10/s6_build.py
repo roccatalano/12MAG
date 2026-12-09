@@ -167,11 +167,29 @@ function init(w){var D=JSON.parse(w.dataset.items),ev=w.dataset.kind=='ev',pile=
  function chip(t,k,bin){var c=document.createElement('div');c.className='ddchip '+k;c.textContent=t;bin.querySelector('.ddin').appendChild(c)}
  function say(ok,t){fb.className='ddfb '+(ok?'ok':'no');fb.textContent=t}
  function next(){pile.innerHTML='';if(n>=D.length){say(true,'All sorted!');return}var it=D[n],card=document.createElement('div');card.className='ddcard';
-  if(!ev){card.innerHTML='<b>'+it.a+'</b><i>and</i><b>'+it.b+'</b>';dragify(card,function(bin){if(!bin)return false;if(bin.dataset.k==it.k){chip(it.a+' · '+it.b,it.k,bin);say(true,'✔ '+it.why);n++;next();return true}say(false,'✗ Not that one. What type is each variable?');return false})}
-  else{card.innerHTML='<i>Drag each variable to EV or RV</i>';left=2;[it.a,it.b].forEach(function(v){var c=document.createElement('div');c.className='ddv';c.textContent=v;card.appendChild(c);
-   dragify(c,function(bin){if(!bin)return false;var want=(v==it.ev)?'ev':'rv';if(bin.dataset.k==want){c.remove();chip(v,want,bin);say(true,'✔ '+(want=='ev'?v+' explains the other':v+' responds'));if(--left==0){n++;next()}return true}say(false,'✗ Which one depends on the other?');return false})})}
+  if(!ev){card.innerHTML='<b>'+it.a+'</b><i>and</i><b>'+it.b+'</b>';var f=function(bin){if(!bin)return false;if(bin.dataset.k==it.k){chip(it.a+' · '+it.b,it.k,bin);say(true,'✔ '+it.why);n++;next();return true}say(false,'✗ Not that one. What type is each variable?');return false};card._go=[[card,it.k,f]];dragify(card,f)}
+  else{card.innerHTML='<i>Drag each variable to EV or RV</i>';left=2;card._go=[];[it.a,it.b].forEach(function(v){var c=document.createElement('div');c.className='ddv';c.textContent=v;card.appendChild(c);var want=(v==it.ev)?'ev':'rv';
+   var f=function(bin){if(!bin)return false;if(bin.dataset.k==want){c.remove();chip(v,want,bin);say(true,'✔ '+(want=='ev'?v+' explains the other':v+' responds'));if(--left==0){n++;next()}return true}say(false,'✗ Which one depends on the other?');return false};
+   card._go.push([c,want,f]);dragify(c,f)});card._go.sort(function(x,y){return x[1]=='ev'?-1:1})}
   pile.appendChild(card)}
- w.querySelector('.ddrs').addEventListener('click',function(e){e.stopPropagation();n=0;w.querySelectorAll('.ddin').forEach(function(x){x.innerHTML=''});fb.className='ddfb';fb.textContent=w.dataset.hint;next()});
+ function reset(){n=0;w.querySelectorAll('.ddin').forEach(function(x){x.innerHTML=''});fb.className='ddfb';fb.textContent=w.dataset.hint;next()}
+ w.querySelector('.ddrs').addEventListener('click',function(e){e.stopPropagation();reset()});
+ var hand=w.querySelector('.ddhand'),busy=0;
+ function demo1(instant,done){var card=pile.firstChild;if(!card||!card._go){done&&done();return}var q=card._go.slice();
+  (function one(){var g=q.shift();if(!g){done&&done();return}var el=g[0],bin=w.querySelector('.ddbin[data-k="'+g[1]+'"]');
+   if(instant){g[2](bin);one();return}
+   var k=sc(w),wr=w.getBoundingClientRect(),er=el.getBoundingClientRect(),br=bin.querySelector('.ddin').getBoundingClientRect();
+   var dx=(br.left+br.width/2-(er.left+er.width/2))/k,dy=(br.top+20-(er.top+er.height/2))/k;
+   var hx=(er.left-wr.left+er.width/2)/k,hy=(er.top-wr.top+er.height/2)/k;
+   hand.style.transition='none';hand.style.left=hx+'px';hand.style.top=hy+'px';hand.style.transform='';hand.style.opacity=1;
+   setTimeout(function(){el.classList.add('up');hand.classList.add('grab');el.style.zIndex=50;
+    setTimeout(function(){el.style.transition='transform 1.1s cubic-bezier(.45,.05,.35,1)';hand.style.transition='transform 1.1s cubic-bezier(.45,.05,.35,1)';
+     el.style.transform='translate('+dx+'px,'+dy+'px)';hand.style.transform='translate('+dx+'px,'+dy+'px)';
+     setTimeout(function(){el.classList.remove('up');hand.classList.remove('grab');hand.style.opacity=0;g[2](bin);setTimeout(one,450)},1200)},350)},250)})()}
+ function sync(){var want=w.querySelectorAll('.dddemo.show').length;
+  if(want<w._done){w._done=0;reset();for(var i=0;i<want;i++)demo1(true);w._done=want;return}
+  if(want>w._done&&!busy){busy=1;w._done++;demo1(false,function(){busy=0;sync()})}}
+ w._done=0;new MutationObserver(sync).observe(w,{subtree:true,attributes:true,attributeFilter:['class']});
  w.addEventListener('pointerdown',function(e){e.stopPropagation()});w.addEventListener('click',function(e){e.stopPropagation()});
  fb.textContent=w.dataset.hint;next()}
 function go(){document.querySelectorAll('.dd').forEach(init)}
@@ -180,6 +198,7 @@ import json as _json
 def dd(kind, items, bins, hint):
     b = ''.join(f'<div class="ddbin {k}" data-k="{k}"><div class="ddh">{h}</div>{sk}<div class="ddin"></div></div>' for k, h, sk in bins)
     return (DDJS + f'<div class="dd ix dd{kind}" data-kind="{kind}" data-hint="{hint}" data-items=\'{_json.dumps(items, ensure_ascii=False)}\'>'
+            + st('', cls='dddemo') + st('', cls='dddemo') + '<div class="ddhand">✋</div>'
             + '<div class="ddtop"><div class="ddpile"></div><div class="ddfb"></div><button class="ddrs">Reset</button></div>'
             + f'<div class="ddbins">{b}</div></div>')
 S.append(nl_slide('Bivariate data: three kinds',
@@ -191,7 +210,7 @@ S.append(nl_slide('Bivariate data: three kinds',
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
 S.append(nl_slide('Which graph?',
-    'Drag each pair of variables to the graph that suits it.',
+    '<span class="ddi">✋ Drag each card into its bin.</span> Watch the first two, then you try.',
     dd('g', [dict(a='Gender', b='Music preference', k='sy', why='two categorical: segmented bar chart'),
              dict(a='Day of the week', b='Petrol prices', k='sb', why='one of each: parallel boxplots'),
              dict(a='Amount of fertiliser used on a plant (g)', b='Height of the plant (cm)', k='sg', why='two numerical: scatterplot'),
@@ -240,7 +259,7 @@ S.append(nl_slide('Explanatory and response variables',
     + '</div>',
     CG + ', 2A pp. 105–106'))
 S.append(nl_slide('EV or RV?',
-    'Drag each variable to the EV or the RV box.',
+    '<span class="ddi">✋ Drag each card into its bin.</span> Watch the first two, then you try.',
     dd('ev', [dict(a='Number of ice cream cones sold', b='Temperature', ev='Temperature'),
               dict(a='Revenue from a show', b='Ticket sales', ev='Ticket sales'),
               dict(a='Sea temperature', b='Amount of healthy coral', ev='Sea temperature'),
@@ -516,7 +535,7 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
 
 LESSON_CSS = r'''
 .zpc3 .st.final:has(.zga){background:#fff!important;border:2px solid var(--line)!important;padding:6px 10px!important}.zpc3 .st.final:has(.zga)::before{content:none!important}.zga em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:16px;text-align:center}.zga svg{width:100%;max-height:165px;display:block}
-.dd{margin-top:4px}.ddtop{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px 12px;align-items:center;justify-items:center;margin-bottom:14px}
+.dd{margin-top:4px;position:relative}.dd .st.dddemo{display:none!important}.ddhand{position:absolute;z-index:60;font-size:34px;opacity:0;pointer-events:none;margin:-6px 0 0 -10px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}.ddhand.grab{font-size:30px}.ddi{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:2px 12px;font-weight:700;color:var(--navy)}.ddtop{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px 12px;align-items:center;justify-items:center;margin-bottom:14px}
 .ddpile{grid-column:1/3;min-height:96px;display:flex;align-items:center;justify-content:center}.ddfb{font-size:17px;color:#777;min-height:24px}.ddfb.ok{color:#23804a;font-weight:700}.ddfb.no{color:#c0392b;font-weight:700}
 .ddrs{grid-row:2;grid-column:2;font:inherit;font-size:13px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:2px 12px;color:#777;cursor:pointer}
 .ddcard{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 22px;box-shadow:0 4px 0 rgba(29,43,83,.15);font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;user-select:none;max-width:560px;text-align:center}
