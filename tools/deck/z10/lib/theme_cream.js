@@ -3,18 +3,18 @@ document.querySelectorAll('.slide .zstat').forEach(t=>{const sl=t.closest('.slid
   const b=t.querySelector('b');t.classList.add('ztile');t.innerHTML='';const c=document.createElement('span');c.className='zpcl';c.textContent='answered correctly';t.append(b,c);
   const sub=bar.querySelector('.sub');sub?sub.after(t):bar.append(t)});
 // three stacked cards in the working column (Rocco, 9 Dec): Key idea · Working · Answer
-document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(!ki)return;
+document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if((!ki&&!w.closest('.k-apk,.k-dn,.k-exit'))||w.querySelector('.final.zpa'))return;
   const sts=[...w.children].filter(e=>e.classList.contains('st')&&!e.classList.contains('final')&&!e.classList.contains('zdis')&&!e.classList.contains('ztrap')&&!e.classList.contains('zcasc'));
   const fin=w.querySelector(':scope>.st.final');const work=fin?sts.filter(e=>e.compareDocumentPosition(fin)&Node.DOCUMENT_POSITION_FOLLOWING):sts;
   if(!work.length)return;const c=document.createElement('div');c.className='zworkc';const h=document.createElement('div');h.className='zwh';h.textContent='Working';c.append(h);
   work[0].before(c);work.forEach(e=>c.append(e))});
 // Do Now and exit tasks: the Key idea is the first click (retrieval first: Rocco, 9 Dec)
-document.querySelectorAll('.slide.k-dn .zw>.ki .kb,.slide.k-exit .zw>.ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
+document.querySelectorAll('.slide.k-dn .ki .kb,.slide.k-exit .ki .kb,.slide.k-apk .ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
 // question stem: each sentence its own short paragraph (Rocco, 9 Dec)
 document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
 // Working card: labels ('Start with the formula', 'Substitute') left-aligned with an arrow, then the maths with every = lined up (Rocco, 9 Dec)
 document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createElement('span');lab.className='zlab';const m=document.createElement('span');m.className='zm';
-  const f=st.firstChild;if(f&&f.nodeType===3&&/:\s*$/.test(f.textContent)){lab.textContent=f.textContent.replace(/:\s*$/,'')+' →';f.remove()}
+  const f=st.firstChild;let mm;if(f&&f.nodeType===3&&(mm=/^([^:]{1,28}):\s*([\s\S]*)$/.exec(f.textContent))){lab.textContent=mm[1]+' →';if(mm[2])f.textContent=mm[2];else f.remove()}
   while(st.firstChild)m.append(st.firstChild);st.append(lab,m)});
 (()=>{const align=()=>document.querySelectorAll('.slide.on .zworkc').forEach(c=>{if(!c.offsetWidth)return;const L=[...c.querySelectorAll(':scope>.st')];
   const labs=L.map(s=>s.querySelector(':scope>.zlab'));labs.forEach(l=>l.style.width='auto');
@@ -25,6 +25,8 @@ document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createE
   const run=()=>{align();setTimeout(align,300)};addEventListener('load',run);document.fonts&&document.fonts.ready.then(run);setTimeout(run,1200);addEventListener('resize',run);
   let mo=0;new MutationObserver(()=>{if(mo)return;mo=1;setTimeout(()=>{mo=0;align();setTimeout(align,250)},30)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']})})();
 // cards appear one at a time (Rocco, 9 Dec): click → empty card (ask the class), click → its contents
-document.querySelectorAll('.slide.k-dn .zw,.slide.k-exit .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(!ki||!ki.querySelector('.kb.zkis'))return;
+document.querySelectorAll('.slide.k-dn .ki,.slide.k-exit .ki,.slide.k-apk .ki').forEach(k=>{if(!k.closest('.zw')&&k.querySelector('.kb.zkis'))k.classList.add('st','zshell')});
+document.querySelectorAll('.slide.k-apk .st.final').forEach(f=>f.classList.add('zfin1'));
+document.querySelectorAll('.slide.k-dn .zw,.slide.k-exit .zw,.slide.k-apk .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(ki&&!ki.querySelector('.kb.zkis'))return;
   [ki,w.querySelector(':scope>.zworkc')].forEach(c=>c&&c.classList.add('st','zshell'));
   const f=w.querySelector(':scope>.st.final');if(f)f.classList.add('zfin1')});

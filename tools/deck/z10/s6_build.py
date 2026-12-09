@@ -90,15 +90,15 @@ cas_card('(2.35−2.23)/0.15', '0.8', CALC)
 CN = 'bad, bad, ok, ok, good, bad, good, ok, ok, ok, bad, ok, bad, good, good, good, good, bad, ok, ok'.split(', ')
 S.append(qslide('apk', '1 of 2', 'What do you remember?', 'Cambridge U1&amp;2 · 2A #2',
     ASK('Twenty students rated their school canteen as bad, ok or good, giving the following data:' + chips('cn', CN), 'Construct a percentage frequency table.'),
-    r'Percentage frequency $= \dfrac{\text{count}}{\text{total}} \times 100\%$',
-    [('Count bad: 6', 'hv:cn:bad:hy tf:cnt:n0'), ('Count ok: 8', 'hv:cn:ok:hb tf:cnt:n1'), ('Count good: 6', 'hv:cn:good:hg tf:cnt:n2'), ('Total: 20', 'tf:cnt:nT'),
-     (r'bad: $\dfrac{6}{20} \times 100\% = 30\%$', 'tf:cnt:p0'), (r'ok: $\dfrac{8}{20} \times 100\% = 40\%$', 'tf:cnt:p1'),
-     (r'good: $\dfrac{6}{20} \times 100\% = 30\%$', 'tf:cnt:p2'), ('Check: 30 + 40 + 30 = 100%', 'tf:cnt:pT')],
-    'The completed table (opposite).', CG12 + ', Chapter 2 skills checklist 2A #2. Working by teacher.',
+    '<div class="kf">' + r'% $= \dfrac{\text{count}}{\text{total}} \times 100$' + '</div><div class="kx"><b>Count</b> each category first.<br>The %s must add to 100.</div>',
+    [('Count: bad 6, ok 8, good 6', 'hv:cn:bad:hy tf:cnt:n0 hv:cn:ok:hb tf:cnt:n1 hv:cn:good:hg tf:cnt:n2'), ('Total: 20', 'tf:cnt:nT'),
+     (r'bad: $\dfrac{6}{20} \times 100 = 30$', 'tf:cnt:p0'), (r'ok: $\dfrac{8}{20} \times 100 = 40$', 'tf:cnt:p1'),
+     (r'good: $\dfrac{6}{20} \times 100 = 30$', 'tf:cnt:p2'), ('Check: 30 + 40 + 30 = 100', 'tf:cnt:pT')],
+    'bad 30%, ok 40%, good 30%', CG12 + ', Chapter 2 skills checklist 2A #2. Working by teacher.',
     fig=freq_table('cnt', 'Rating', [('bad', 6, '30'), ('ok', 8, '40'), ('good', 6, '30')], (20, '100'), '%'), figw='.8fr', cls='tight'))
 # ---- APK 2: conversions both ways + rounding (Cambridge U1&2 checklists 1A #1-#4, 10A #1-#2)
 S.append(qslide('apk', '2 of 2', 'Percentages, decimals and rounding', 'Cambridge U1&amp;2 · 1A, 10A',
-    'Answer each question.', 'decimal → % : × 100 &nbsp;·&nbsp; % → decimal : ÷ 100<div class="kn">fraction → % : divide, then × 100 · round at the end</div>', [], None,
+    'Answer each question.', '<div class="kf">× 100 ⇄ ÷ 100</div><div class="kx"><b>Fractions</b>: divide first.<br>Round at the end.</div>', [], None,
     CG12 + ', Chapter 1 skills checklist 1A #1–#4 and Chapter 10 checklist 10A #1–#2. Working by teacher.',
     parts=[('a', 'What is ¾ as a percentage?', [r'$\dfrac{3}{4} = 0.75$', r'$0.75 \times 100 = 75$'], '75%'),
            ('b', 'What is 0.67 as a percentage?', [r'$0.67 \times 100 = 67$'], '67%'),
