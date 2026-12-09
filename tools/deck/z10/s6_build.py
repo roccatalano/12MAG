@@ -259,12 +259,12 @@ GT = twoway('gt', 'Attitude to gun control', 'Residence', ['Country', 'City'], [
 GL = ('<ul class="zul zgl" id="gl"><li data-i="0"><b>32</b> country people are for gun control</li><li data-i="1"><b>30</b> city people are for gun control</li>'
       '<li data-i="2"><b>26</b> country people are against gun control</li><li data-i="3"><b>12</b> city people are against gun control</li></ul>')
 S.append(nl_slide('Two-way frequency tables: what are they for?',
-    'Two <b>categorical</b> variables? A two-way table <b>counts how many people have each PAIR of categories</b>, so we can see whether the two variables are linked. <span class="hint">Click to build one.</span>',
+    'Two <b>categorical</b> variables? A two-way table <b>counts how many people have each PAIR of categories</b>, so we can see whether the two variables are linked.',
     '<div class="cols" style="grid-template-columns:1fr 1.05fr"><div class="col"><div class="zctx">100 people: where they live and their attitude to gun control</div>' + GL
-    + st('<b>1</b> EV (<i>residence</i>) across the <b>columns</b>; RV (<i>attitude</i>) down the <b>rows</b>.', do='hl:gt:ev:b hl:gt:rv:g', cls='stp')
-    + st('<b>2</b> Each cell = people with <b>both</b> categories: country <b>and</b> for = 32.', do='hl:gl:0 hl:gt:0 tf:gt:a', cls='stp')
-    + st('<b>3</b> The other three pairs.', do='tf:gt:a,b,c,d', cls='stp')
-    + st('<b>4</b> Add the rows and the columns; both add to 100 people.', do='tf:gt:a,b,c,d,e,f,g,h,i', cls='stp')
+    + st('Layout: EV (<i>residence</i>) across the columns · RV (<i>attitude</i>) down the rows', do='hl:gt:ev:b hl:gt:rv:g', cls='stp zwl')
+    + st('Cell: people with both categories · country and for = 32', do='hl:gl:0 hl:gt:0 tf:gt:a', cls='stp zwl')
+    + st('Fill: the other three pairs', do='tf:gt:a,b,c,d', cls='stp zwl')
+    + st('Totals: rows and columns both add to 100 ✓', do='tf:gt:a,b,c,d,e,f,g,h,i', cls='stp zwl')
     + '</div><div class="col zc">' + GT + '<div class="zcap">Next: is attitude linked to residence? Raw counts can’t say yet: there are more country people (58) than city people (42).</div></div></div>',
     CG + ', 2B pp. 109–110'))
 ST = [('Female', 'Yes'), ('Male', 'Yes'), ('Female', 'No'), ('Female', 'Yes'), ('Male', 'No'), ('Male', 'Yes'), ('Female', 'Yes'), ('Male', 'No'), ('Female', 'No'), ('Female', 'Yes')]
@@ -306,13 +306,13 @@ S.append(qslide('yt', 4, 'Constructing a two-way frequency table', 'Written for 
 GT2 = twoway('gt2', 'Attitude to gun control', 'Residence', ['Country', 'City'], [('For', ['32', '30']), ('Against', ['26', '12'])], total=['58', '42', '100'], totcol=['62', '38'], cls='zsm')
 PT = twoway('pt', 'Attitude to gun control', 'Residence (%)', ['Country', 'City'], [('For', [('a', '55.2%'), ('b', '71.4%')]), ('Against', [('c', '44.8%'), ('d', '28.6%')])], total=['100%', '100%'], cls='zsm')
 S.append(nl_slide('Is there an association? Compare percentages',
-    '<b>Association</b> = knowing someone’s EV category changes the chance of their RV category. To see it fairly, turn each <b>column</b> into percentages. <span class="hint">Click to reveal.</span>',
+    '<b>Association</b> = knowing someone’s EV category changes the chance of their RV category. To see it fairly, turn each <b>column</b> into percentages.',
     '<div class="cols" style="grid-template-columns:1fr 1fr"><div class="col zc">' + GT2 + '<div style="height:10px"></div>' + PT + '</div><div class="col">'
-    + st('<b>1</b> Why %? There are 58 country people but only 42 city people, so raw counts aren’t fair.', do='hl:gt2:900,901', cls='stp')
-    + st(r'<b>2</b> Country column: $\dfrac{32}{58} \times 100 = 55.2\%$ for', do='hl:gt2:0,900 tf:pt:a,c', cls='stp')
-    + st(r'<b>3</b> City column: $\dfrac{30}{42} \times 100 = 71.4\%$ for', do='hl:gt2:1,901:b tf:pt:a,b,c,d', cls='stp')
-    + st('<b>4</b> Compare ONE row across the columns: 71.4% vs 55.2% for gun control.', do='tf:pt:a,b,c,d hl:pt:l0 hl:pt:0,1', cls='stp')
-    + st('Clearly different → <b>associated</b>. About the same (e.g. 87.9% vs 86.8%) → <b>not associated</b>.', do='tf:pt:a,b,c,d hl:pt:l0 hl:pt:0,1', cls='stp') + '</div></div>',
+    + st('Why %: 58 country vs 42 city people, so raw counts aren’t fair', do='hl:gt2:900,901', cls='stp zwl')
+    + st(r'Country: $\dfrac{32}{58} \times 100 = 55.2\%$ for', do='hl:gt2:0,900 tf:pt:a,c', cls='stp zwl')
+    + st(r'City: $\dfrac{30}{42} \times 100 = 71.4\%$ for', do='hl:gt2:1,901:b tf:pt:a,b,c,d', cls='stp zwl')
+    + st('Compare: one row, “for”: 71.4% vs 55.2%', do='tf:pt:a,b,c,d hl:pt:l0 hl:pt:0,1', cls='stp zwl')
+    + st('Decide: clearly different → associated (about the same → not)', do='tf:pt:a,b,c,d hl:pt:l0 hl:pt:0,1', cls='stp zwl') + '</div></div>',
     CG + ', 2B pp. 112–113'))
 
 def tplw(id_, toks):  # the report template shown from the start in the working column, filled by the steps (Rocco, 25 Nov)
@@ -375,12 +375,12 @@ SMG = schart('smg', [('Yr 9 or less', [34.0, 36.0, 30.0]), ('Yr 10 or 11', [31.7
              ['Smoker', 'Past smoker', 'Never smoked'], 100, 20, 'Percentage', 'Level of education', h=330)
 ALLS = 'bg:smg:0,1,2,10,11,12,20,21,22,30,31,32 lg:smg'
 S.append(nl_slide('Segmented bar charts: a picture of the percentaged table',
-    'A <b>segmented bar chart</b> draws a percentaged two-way table: <b>one 100% bar per EV column</b>, cut into RV segments. If the segments change height from bar to bar, the variables are <b>associated</b>. <span class="hint">Click to draw it.</span>',
+    'A <b>segmented bar chart</b> draws a percentaged two-way table: <b>one 100% bar per EV column</b>, cut into RV segments. If the segments change height from bar to bar, the variables are <b>associated</b>.',
     '<div class="cols" style="grid-template-columns:.95fr 1.05fr"><div class="col">' + SM
-    + st('<b>1</b> Axes: EV (<i>education</i>) across, <i>Percentage</i> 0 to 100 up.', do='ax:smg', cls='stp')
-    + st('<b>2</b> One bar per column: Year 9 or less = 34.0, 36.0, 30.0.', do='ax:smg hl:smt:0,100,200 bg:smg:0,1,2', cls='stp')
-    + st('<b>3</b> The other three columns, then the key.', do='ax:smg ' + ALLS, cls='stp')
-    + st('<b>4</b> Read across one segment: smokers fall 34.0% → 18.4% as education rises → <b>associated</b>.', do='ax:smg ' + ALLS + ' hl:smg:0,10,20,30 hl:smt:l0', cls='stp')
+    + st('Axes: EV (<i>education</i>) across · 0–100% up', do='ax:smg', cls='stp zwl')
+    + st('Bar 1: Year 9 or less · 34.0, 36.0, 30.0', do='ax:smg hl:smt:0,100,200 bg:smg:0,1,2', cls='stp zwl')
+    + st('Rest: the other three columns, then the key', do='ax:smg ' + ALLS, cls='stp zwl')
+    + st('Read: smokers fall 34.0% → 18.4% as education rises → associated', do='ax:smg ' + ALLS + ' hl:smg:0,10,20,30 hl:smt:l0', cls='stp zwl')
     + '</div><div class="col zc">' + SMG + '</div></div>', CG + ', 2B pp. 115–116 (smoking table and chart)'))
 ALLW7 = 'ax:w7g bg:w7g:0,1,2,10,11,12,20,21,22,30,31,32 lg:w7g'
 W7T = twoway('w7', 'Interest in sport', 'Age group (%)', ['Under 18', '19–25', '26–35', '36–50'],
@@ -453,11 +453,11 @@ OPTDIST['2 of 2'] = [50, 13, 28, 1, 8]
 S.append(qslide('exit', '2 of 2', 'Show what you know', 'VCAA 2021 Exam 1 Q3',
     ASK('The percentaged segmented bar chart below shows the <i>age</i> (under 55 years, 55 years and over) of visitors at a travel convention, segmented by <i>preferred travel destination</i> (domestic, international). The results could also be summarised in a two-way frequency table.',
         'Which one of the following frequency tables could match the percentaged segmented bar chart?'),
-    '<div class="kf">Column % of each table</div><div class="kx"><b>Compare with the chart.</b><br>Only one table matches.</div>',
-    ['Chart: domestic 65% (under 55) · 45% (55 and over)', r'Check A: $\frac{91}{140} = 65\%$ · $\frac{90}{200} = 45\%$ ✓'],
-    'A · its column % match the chart', ED + ', 2A Q13 (VCAA 2021 Further Mathematics Exam 1 Core Q3); % from the examiner report.',
-    fig=schart('x2g', [('under 55 years', [65, 35]), ('55 years and over', [45, 55])], ['domestic', 'international'], 100, 20, 'percentage', 'age (years)', full=True, h=250),
-    figw='1.7fr', marks=1, vcaa=50, cls='x2s',
+    '<div class="kf">Column %</div><div class="kx"><b>Match the chart.</b></div>',
+    ['Chart: domestic 65% · 45%', r'Check A: $\frac{91}{140} = 65\%$ · $\frac{90}{200} = 45\%$ ✓'],
+    'its column % match the chart', ED + ', 2A Q13 (VCAA 2021 Further Mathematics Exam 1 Core Q3); % from the examiner report.',
+    fig=schart('x2g', [('under 55 years', [65, 35]), ('55 years and over', [45, 55])], ['domestic', 'international'], 100, 20, 'percentage', 'age (years)', full=True, h=190),
+    figw='2.3fr', marks=1, vcaa=50, cls='x2s',
     opts=[('A', OT((91, 90), (49, 110), (140, 200))), ('B', OT((65, 35), (45, 55), (110, 90))), ('C', OT((35, 55), (65, 45), (100, 100))), ('D', OT((50, 70), (100, 50), (150, 120))), ('E', OT((71, 39), (29, 61), (100, 100)))], key='A'))
 
 checkin(SC)
@@ -465,7 +465,8 @@ coursework('2A–2B', 'Coursework · Exercises 2A and 2B', [('Cambridge Exercise
            'Exercise 2A: Bivariate data', CG + ', Exercises 2A and 2B; Chapter 2 workbook practice questions', fit=False)
 
 LESSON_CSS = r'''
-.ztab.zuk td,.ztab.zuk th{padding:2px 5px!important;font-size:12.5px}.ztab.zot td,.ztab.zot th{padding:1px 3px!important;font-size:10.5px}.x2s .zmc>div{padding:4px 6px!important}.x2s .zmc>div{min-width:0}.x2s .zmc .pc{font-size:13px!important}
+.x2s .zq,.x2s .zq *{font-size:15.5px!important;line-height:1.35!important}.x2s .zq{padding:8px 14px!important}
+.ztab.zuk td,.ztab.zuk th{padding:2px 5px!important;font-size:12.5px}.slide table.ztab.zot td,.slide table.ztab.zot th{padding:1px 5px!important;font-size:11px}.x2s .zfig svg{max-height:170px}.x2s .zmc>div{padding:4px 6px!important}.x2s .zmc>div{min-width:0}.x2s .zmc .pc{font-size:13px!important}
 .zukw{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ztab.zuk{width:100%}.slide table.ztab.zuk td,.slide table.ztab.zuk th{white-space:normal!important}
 .x2s .zmc{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
 

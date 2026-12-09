@@ -12,6 +12,8 @@ document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':s
 document.querySelectorAll('.slide.k-ex .ki .kb,.slide.k-yt .ki .kb,.slide.k-dn .ki .kb,.slide.k-exit .ki .kb,.slide.k-apk .ki .kb,.slide.twos .ki .kb,.slide.zabc .ki .kb').forEach(kb=>kb.classList.add('st','zkis'));
 // question stem: each sentence its own short paragraph (Rocco, 9 Dec)
 document.querySelectorAll('.slide .zq br').forEach(b=>{const s=document.createElement('span');s.className='zgap';b.replaceWith(s)});
+// new learning: consecutive labelled steps (.zwl) go in a 'How to' card (Rocco, 9 Dec)
+document.querySelectorAll('.slide .col').forEach(col=>{const L=[...col.querySelectorAll(':scope>.st.zwl')];if(!L.length)return;const c=document.createElement('div');c.className='zworkc';const h=document.createElement('div');h.className='zwh';h.textContent='Step by step';c.append(h);L[0].before(c);L.forEach(e=>c.append(e))});
 // Working card: labels ('Start with the formula', 'Substitute') left-aligned with an arrow, then the maths with every = lined up (Rocco, 9 Dec)
 document.querySelectorAll('.zworkc>.st').forEach(st=>{const lab=document.createElement('span');lab.className='zlab';const m=document.createElement('span');m.className='zm';
   const f=st.firstChild;let mm;if(f&&f.nodeType===3&&(mm=/^([^:]{1,28}):\s*([\s\S]*)$/.exec(f.textContent))){lab.textContent=mm[1]+' →';if(mm[2])f.textContent=mm[2];else f.remove()}
