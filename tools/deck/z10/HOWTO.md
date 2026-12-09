@@ -135,3 +135,16 @@ Each click re-applies every shown step's actions, so marks build up and stay; �
 - Highlight what is being counted or read in the question/table (`hl:` op). Use the same highlight colours everywhere.
 - Reports in Examples: show the template first, then fill it in (`tplw()` in s6_build.py). You trys: no report box; the steps go through the template sentence by sentence.
 - Everything must fit (check.py: 0 clips). Never name a class `zcb` (it's the check-in tick box) or `zbox`.
+
+## Cream style (Rocco, 9 Dec 2026, from the 2A–2B overhaul): the model is `s6_build.py`
+Build with `build(..., theme='cream')` (`lib/theme_cream.css/.js`). Copy patterns from s6_build.py; deck-specific CSS goes in the deck's own `LESSON_CSS`, never in lib.
+- Cards reveal one at a time: an empty Key idea card first, then its contents. Answer cards appear already filled.
+- Two-sided layout where it suits (`qslide(..., twoside=True)`): question left, Key idea / "Step by step" working / Answer cards right. Go grid layout (e.g. APK 2's 3×2 parts) when that works better.
+- Question in a navy-edged card; MC options in bold text, not pills. One font size throughout.
+- Key ideas use the kf/kx format; a separate key idea per skill (e.g. dp vs sf). Drop the key idea when it only clutters (Example 1/You try 1).
+- Working lines are labelled ("Label: rest" → `zlab` + `zm`) inside a "Step by step" card. No hints boxes, no "How did students answer?" caption, no COPY notes boxes.
+- Tables are white cards; data colour-coded to match chips/highlights.
+- Graphs: axis titles from the question, graph title on top.
+- a/b/c questions: tall card per part (question → variable tags → graph sketch → answer), as in `twos()` / `abc()`.
+- Plain-word labels ("place of residence and Greens voter"); don't re-teach earlier content.
+- Do Nows: `cas_card()` for CAS tiles; tables included where the question has one.
