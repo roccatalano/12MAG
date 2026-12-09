@@ -157,12 +157,14 @@ S.append(nl_slide('Bivariate data: three kinds',
     + '</div>',
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
 KI_BIV = '<div class="kf">Measured → numerical</div><div class="kx"><b>Grouped</b> → categorical<br>(even with number codes)</div>'
+_bare = lambda v: _re.sub(r'<rect x="245"[^>]*/>', '', _re.sub(r'<text[^>]*>.*?</text>', '', v)).replace('viewBox="0 0 300 185"', 'viewBox="40 0 250 150"')
 def twos(kind, num, title, pill, stem, parts, src):
     """a/b/c Example or You try (Rocco, 9 Dec): stem + key idea on top, one tall card per part.
     parts: (letter, question, [(variable, type)], answer). Click: key idea, then per part: tags, answer."""
     tag = lambda v, t: f'<span class="vtag {"vn" if t[0] == "n" else "vc"}"><b>{v}</b> → {t}</span>'
     cards = ''.join(f'<div class="zpc3"><div class="zpch"><span class="zpl">{l}</span>{q}</div>'
                     + st('<div class="vtags">' + ''.join(tag(v, t) for v, t in vs) + '</div>')
+                    + st('<div class="zgph">' + {'two categorical': _bare(SV_SEG) + '<em>segmented bar chart</em>', 'two numerical': _bare(SV_SCA) + '<em>scatterplot</em>'}.get(a, _bare(SV_BOX) + '<em>parallel boxplots</em>') + '</div>')
                     + st(a, final=True) + '</div>' for l, q, vs, a in parts)
     TAGS_ = {'ex': 'Example', 'yt': 'You try'}
     S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
@@ -494,16 +496,17 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
 .bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
-.zabct{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:8px 0 14px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
-.zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:400px}
+.zabct{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
+.zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
-.zpc3 .zpch{font-weight:400!important;font-size:18px;line-height:1.45;color:var(--ink);margin-bottom:10px}
+.zpc3 .zpch{font-weight:400!important;font-size:17px;line-height:1.45;color:var(--ink);margin-bottom:10px}
 .zpc3 .st{white-space:normal!important;margin:0 0 8px!important;overflow:visible!important}.zpc3 .st::before{content:none!important}
 .slide.z.zabc .zpc3 .st.final{margin-top:auto!important;margin-bottom:0!important;font-size:19px!important}
+.zgph{text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:4px 8px 2px}.zgph svg{width:auto;height:84px;display:block;margin:0 auto}.zgph em{font-style:normal;font-weight:800;color:var(--navy);font-size:15px}
 .vtags{display:flex;flex-direction:column;gap:6px}.vtag{display:block;border-radius:8px;padding:6px 12px;font-size:17px;color:var(--ink);border:1.5px solid}.vtag b{font-weight:800}
 .vn{background:#eef4ff;border-color:#4a7fd4}.vc{background:#fffbe6;border-color:#f2c200}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
-.zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
+.zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:440px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
 .zpc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
 .zpch{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px}.zpl{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:15px;margin-right:8px}
 .zpc .st{font-size:19px!important;white-space:normal;margin:0 0 6px!important}.zpc .st.final{margin-top:auto!important;font-size:20px!important}
