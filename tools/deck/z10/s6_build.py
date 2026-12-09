@@ -128,14 +128,20 @@ GRID = ('<table class="zkind" id="kg"><tr><th></th><th class="zk1">Categorical</
         '<td data-i="cn"><b>one of each</b><span>treatment (new, old) · time to work (minutes)</span><em>parallel dot plots · boxplots</em></td></tr>'
         '<tr><th class="zk1">Numerical</th><td data-i="nc"><b>one of each</b><span>(same as above)</span><em></em></td>'
         '<td data-i="nn"><b>two numerical</b><span>hours studied · test score (%)</span><em>scatterplot</em></td></tr></table>')
-S.append(nl_slide('Bivariate data: two variables, three kinds of association',
-    '<b>Bivariate data</b>: two variables recorded for each person. First job: is each variable <b>categorical</b> or <b>numerical</b>? That decides which tool we use. <span class="hint">Click to reveal.</span>',
-    '<div class="cols" style="grid-template-columns:.85fr 1.15fr"><div class="col">'
-    + st('<b>Numerical</b>: you can <b>count or measure</b> it (minutes, cm, %).', cls='stp')
-    + st('<b>Categorical</b>: it sorts people into <b>groups</b> (yes/no, city/country).', cls='stp')
-    + st('Careful: number codes (1 = light, 2 = heavy) and postcodes are still <b>categorical</b>: the numbers are labels.', cls='stp')
-    + st('Pair them up: <b>three kinds</b> of bivariate data, each with its own display.', do='hl:kg:cc hl:kg:cn:b hl:kg:nn:g', cls='stp')
-    + '</div><div class="col zc">' + GRID + '</div></div>',
+# redesigned 9 Dec (Rocco): two steps, sort then pair, plus a COPY box (model: 10MAG L03 teach slides)
+BVK = lambda c, h, ex, disp: f'<div class="bvk {c}"><b>{h}</b><span>{ex}</span><em>{disp}</em></div>'
+S.append(nl_slide('Bivariate data: three kinds',
+    '<b>Bivariate data</b>: two variables recorded for each person.',
+    '<div class="bvg"><div class="bvc"><div class="bvh"><span>1</span>Sort each variable</div>'
+    + st('<div class="bvt"><b>Numerical</b><span>you can <u>count or measure</u> it<br><i>minutes, cm, %</i></span></div>')
+    + st('<div class="bvt"><b>Categorical</b><span>it sorts people into <u>groups</u><br><i>yes/no, city/country</i></span></div>')
+    + st('<div class="bvw"><b>Careful</b> number codes (1 = light, 2 = heavy) and postcodes are <b>categorical</b>: the numbers are just labels.</div>')
+    + '</div><div class="bvc"><div class="bvh"><span>2</span>Pair them up → pick the display</div>'
+    + st(BVK('bvy', 'Two categorical', 'residence (city, country) · votes Greens (yes, no)', 'two-way table · segmented bar chart'))
+    + st(BVK('bvb', 'One of each', 'treatment (new, old) · time to work (minutes)', 'parallel dot plots · boxplots'))
+    + st(BVK('bvgr', 'Two numerical', 'hours studied · test score (%)', 'scatterplot'))
+    + '</div></div>'
+    + st('<div class="bvcopy"><span class="bvct">Copy</span><b>Bivariate data</b>: two variables per person. Sort each one (<b>categorical</b> or <b>numerical</b>), then the pair tells you the display.</div>'),
     CG + ', 2A pp. 104–105 (examples from p. 104)'))
 KI_BIV = 'Counted or measured → <b>numerical</b><div class="kn">sorted into groups (even with number codes) → <b>categorical</b></div>'
 S.append(qslide('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1',
@@ -463,6 +469,14 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 #cnt [data-f].on{color:#1f2a44!important;padding:2px 10px;border-radius:6px;border:1.5px solid #1f2a44}
 #cnt tr[data-r="0"] [data-f].on{background:#fff2a8}#cnt tr[data-r="1"] [data-f].on{background:#b9cff3}#cnt tr[data-r="2"] [data-f].on{background:#c8ebc8}
 #cnt tr[data-r="3"] [data-f].on{border:0;padding:0}#cnt tr[data-r="0"] td.l{background:#fff2a8}#cnt tr[data-r="1"] td.l{background:#b9cff3}#cnt tr[data-r="2"] td.l{background:#c8ebc8}
+.bvg{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;margin-top:14px}
+.bvc .st{white-space:normal!important;margin:0 0 16px!important;color:inherit!important}.bvc .st::before{content:none!important}
+.bvh{font-weight:800;color:var(--navy);font-size:17px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}.bvh span{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;margin-right:8px}
+.bvt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:18px 18px;display:grid;grid-template-columns:150px 1fr;align-items:center;font-size:21px;color:var(--ink)}.bvt b{font-size:25px;color:var(--navy)}.bvt i{color:var(--slate);font-size:16px}
+.bvw{background:#f1ebfd;border:2px solid #6b3fc9;border-radius:12px;padding:16px 18px;font-size:19px;color:#3d2380}.bvw>b:first-child{margin-right:6px}
+.bvk{border:2px solid var(--line);border-left:8px solid;border-radius:12px;padding:16px 16px;display:grid;grid-template-columns:190px 1fr;row-gap:4px;font-size:18px;color:var(--ink);background:#fff}.bvk b{grid-row:span 2;font-size:23px;color:var(--navy);align-self:center}.bvk span{color:var(--slate)}.bvk em{font-style:normal;font-weight:800;color:var(--navy)}
+.bvy{border-left-color:#f2c200;background:#fffbe6}.bvb{border-left-color:#4a7fd4;background:#eef4ff}.bvgr{border-left-color:#3aa35b;background:#eef9f0}
+.bvcopy{margin-top:18px;border:2px dashed var(--navy);border-radius:12px;background:#f6f8fd;padding:14px 18px;font-size:20px;color:var(--ink);white-space:normal}.bvct{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-right:10px}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
 .zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
 .zpc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
