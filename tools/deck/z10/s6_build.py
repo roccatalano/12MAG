@@ -174,9 +174,9 @@ def twos(kind, num, title, pill, stem, parts, src):
                     + st(a, final=True) + '</div>' for l, q, vs, a, g in parts)
     TAGS_ = {'ex': 'Example', 'yt': 'You try'}
     S.append(f'<section class="slide z ex{" yt" if kind == "yt" else ""} k-{kind} zabc"><div class="bar{" ytb" if kind == "yt" else ""}"><span class="tag">{TAGS[kind]} {num}</span><h1>{title}</h1><span class="sub zpill">{pill}</span></div>'
-             f'<div class="zabct"><div class="zask">{stem}</div>' + ki('Key idea', KI_BIV) + '</div><div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
+             f'<div class="zabct"><div class="zask">{stem}</div></div><div class="zabcg">' + cards + '</div>' + foot(src) + '</section>')
 import re as _re
-STEM1 = 'For each of the following questions, determine if they involve investigating associations between<br>■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.'
+STEM1 = 'For each of the following questions, determine if they involve investigating associations between ■ one numerical variable and one categorical variable or ■ two categorical variables or ■ two numerical variables.'
 twos('ex', 1, 'Identifying associations as categorical or numerical', 'Cambridge · Example 1', STEM1,
     [('a', 'Are younger people (age measured in years) more likely to believe in astrology (measured as ‘yes’ or ‘no’) than older people?', [('age', 'numerical'), ('belief in astrology', 'categorical')], 'one numerical and one categorical', ('parallel boxplots', sv_box('belief in astrology', ('yes', 'no'), 'age (years)'))),
      ('b', 'Do people who weigh more (weight measured in kg) tend to have higher blood pressure (blood pressure measured in mmHg)?', [('weight', 'numerical'), ('blood pressure', 'numerical')], 'two numerical', ('scatterplot', sv_sca('weight (kg)', 'blood pressure (mmHg)'))),
@@ -502,13 +502,13 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 .bvar{text-align:center;font-size:30px;line-height:1;color:var(--navy);margin:4px 0}
 .bvpg{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px 8px;text-align:center}.bvsv{width:100%;height:auto;display:block}.bvpg em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:18px;margin-bottom:4px}
 .bvy .bvph{border-top-color:#f2c200}.bvb .bvph{border-top-color:#4a7fd4}.bvgr .bvph{border-top-color:#3aa35b}
-.zabct{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
+.zabct{display:block;gap:22px;align-items:center;margin:2px 0 10px}.zabct .ki{max-width:none!important;width:auto!important;margin:0!important}.zabct .zask{font-size:18px;line-height:1.5;color:var(--ink)}
 .zabcg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:440px}
 .zpc3{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
-.zpc3 .zpch{font-weight:400!important;font-size:16px;line-height:1.45;color:var(--ink);margin-bottom:10px}
+.zpc3 .zpch{min-height:100px;font-weight:400!important;font-size:16px;line-height:1.45;color:var(--ink);margin-bottom:10px}
 .zpc3 .st{white-space:normal!important;margin:0 0 8px!important;overflow:visible!important}.zpc3 .st::before{content:none!important}
 .slide.z.zabc .zpc3 .st.final{margin-top:auto!important;margin-bottom:0!important;font-size:19px!important}
-.zgph{text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:4px 8px 2px}.zgph svg{width:auto;height:118px;display:block;margin:0 auto}.zgph svg text{font-size:18px!important}.zgph svg text[font-size="10"],.zgph svg text[font-size="11"]{font-size:15px!important}.zgph em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:15px}
+.zgph{text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:4px 8px 2px}.zgph svg{width:auto;height:135px;display:block;margin:0 auto}.zgph svg text{font-size:18px!important}.zgph svg text[transform]{font-size:13px!important}.zgph svg text[font-size="10"],.zgph svg text[font-size="11"]{font-size:15px!important}.zgph em{display:block;font-style:normal;font-weight:800;color:var(--navy);font-size:15px}
 .vtags{display:flex;flex-direction:column;gap:4px}.vtag{display:block;border-radius:8px;padding:4px 10px;font-size:15px;color:var(--ink);border:1.5px solid}.vtag b{font-weight:800}
 .vn{background:#eef4ff;border-color:#4a7fd4}.vc{background:#fffbe6;border-color:#f2c200}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
