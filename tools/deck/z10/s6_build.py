@@ -77,13 +77,13 @@ S.append(qslide('dn', '3 of 4', 'Review of 1F', 'VCAA 2024 Exam 2 Q1ai',
     '<div class="kf">Max = largest value</div><div class="kx"><b>Check both halves</b> of the table.<br>Give the units (m).</div>', [('Scan: both <i>Mgold</i> rows', None), ('Largest: 2.39 m (1996)', 'hl:d3t1:1996')],
     '2.39 m', VC.format(2024, 2, '1ai'), marks=1, vcaa=100, figw='1.5fr', cls='d3s', ans_do='hl:d3t1:1996'))
 S.append(qslide('dn', '4 of 4', 'Review of 1H', 'VCAA 2024 Exam 2 Q1b',
-    '<span id="d4q">' + ASK(f'The mean of these <i>Mgold</i> values is {HL(0, "2.23 m")}, and the standard deviation is {HL(1, "0.15 m")}.',
-                            f'Calculate the standardised <i>z</i>-score for the 2000 <i>Mgold</i> of {HL(2, "2.35 m")}.') + '</span>',
+    '<span id="d4q">' + ASK('<div class="zgapt"><b>Table 1</b>' + MGT('d4t') + '</div>' + f'The mean of these <i>Mgold</i> values is {HL(0, "2.23 m")}, and the standard deviation is {HL(1, "0.15 m")}.',
+                            f'Calculate the standardised <i>z</i>-score for the 2000 <i>Mgold</i> of {HL(2, "2.35&nbsp;m")}.') + '</span>',
     '<div class="kf">' + Z + '</div><div class="kx"><b>Use it when</b> you know <i>x</i>, <i>x̄</i> and <i>s</i>.<br>A positive <i>z</i> means above the mean.</div>', [(r'Start with the formula: ' + Z, None),
-        (r'Substitute: $z = \dfrac{' + CB('2.35', 'g') + ' - ' + CB('2.23') + '}{' + CB('0.15', 'b') + '}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g'),
-        (r'Simplify: $z = \dfrac{0.12}{0.15}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g'),
-        (r'$z = 0.8$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g')],
-    '<i>z</i> = 0.8', VC.format(2024, 2, '1b'), marks=1, vcaa=90, figw='1fr'))
+        (r'Substitute: $z = \dfrac{' + CB('2.35', 'g') + ' - ' + CB('2.23') + '}{' + CB('0.15', 'b') + '}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g hl:d4t1:2000'),
+        (r'Simplify: $z = \dfrac{0.12}{0.15}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g hl:d4t1:2000'),
+        (r'$z = 0.8$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g hl:d4t1:2000')],
+    '<i>z</i> = 0.8', VC.format(2024, 2, '1b'), marks=1, vcaa=90, figw='1fr', cls='d3s'))
 cas_card('(2.35−2.23)/0.15', '0.8', CALC)
 
 # ---- APK 1: Cambridge U1&2 2A #2
