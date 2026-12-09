@@ -37,6 +37,11 @@ VC = 'VCAA {} General Mathematics Exam {} Q{}; % from the examiner report. Worki
 Z = r'$z = \dfrac{x - \bar{x}}{s}$'
 
 # ---- Do Now (retrieval: 1F, 1H)
+# 'Easier with CAS' card (Rocco, 9 Dec): its own step, between the working and the answer
+def cas_card(cmd, res, how):
+    S[-1] = S[-1].replace('<div class="st zs final ', '<div class="st zcasc"><div class="zcah">Easier with CAS</div>'
+        f'<div class="zcr"><code>{cmd}</code> <span class="zcn">→ {res}</span></div><div class="zcr zcw">{how}</div></div><div class="st zs final ', 1)
+CALC = 'Type it into the Calculator (TI-Nspire) or Main (ClassPad) screen'
 OPTDIST['1 of 4'] = [5, 9, 82, 4]
 S.append(qslide('dn', '1 of 4', 'Review of 1H', 'VCAA 2024 Exam 1 Q7',
     '<span id="d1q">' + ASK(f'Fiona plays nine holes of golf each week, and records her <i>score</i>.<br>Her mean score for all rounds in 2024 is {HL(0, "55.7")}<br>'
@@ -49,21 +54,19 @@ S.append(qslide('dn', '1 of 4', 'Review of 1H', 'VCAA 2024 Exam 1 Q7',
         (r'$s = 4.4$', 'hl:d1q:0 hl:d1q:1:b hl:d1q:2:g')],
     'the standard deviation is 4.4', VC.format(2024, 1, 7), marks=1, vcaa=82, figw='1fr',
     opts=[('A', '1.1'), ('B', '2.3'), ('C', '4.4'), ('D', '6.95')], key='C'))
-# 'Easier with CAS' card (Rocco, 9 Dec): its own step, between the working and the answer
-S[-1] = S[-1].replace('<div class="st zs final ', '<div class="st zcasc"><div class="zcah">Easier with CAS</div>'
-    '<div class="zcr"><code>solve(−1.75=(48−55.7)/s, s)</code> <span class="zcn">→ s = 4.4</span></div>'
-    '<div class="zcr zcw">TI-Nspire: menu → Algebra → Solve · ClassPad: Action → Advanced → solve</div></div><div class="st zs final ', 1)
+cas_card('solve(−1.75=(48−55.7)/s, s)', 's = 4.4', 'TI-Nspire: menu → Algebra → Solve · ClassPad: Action → Advanced → solve')
 OPTDIST['2 of 4'] = [4, 84, 6, 4, 1]
 S.append(qslide('dn', '2 of 4', 'Review of 1H', 'VCAA 2023 Exam 1 Q5',
     '<span id="d2q">' + ASK(f'The heights of a group of Year 8 students have a mean of {HL(0, "163.56 cm")} and a standard deviation of {HL(1, "8.14 cm")}.<br>'
                             f'One student’s height has a standardised <i>z</i>-score of {HL(2, "−0.85")}.',
                             'This student’s height, in centimetres, is closest to') + '</span>',
-    r'$x = \bar{x} + z \times s$', [(r'Start with the formula: $x = \bar{x} + z \times s$', None),
+    '<div class="kf">' + r'$x = \bar{x} + z \times s$' + '</div><div class="kx"><b>Use it when</b> you know <i>z</i>, <i>x̄</i> and <i>s</i>.<br>It is the <i>z</i>-score formula rearranged for <i>x</i>.</div>', [(r'Start with the formula: $x = \bar{x} + z \times s$', None),
         (r'Substitute: $x = ' + CB('163.56') + ' + (' + CB('-0.85', 'g') + r') \times ' + CB('8.14', 'b') + '$', 'hl:d2q:0 hl:d2q:1:b hl:d2q:2:g'),
-        (r'$x = 163.56 - 6.919$', 'hl:d2q:0 hl:d2q:1:b hl:d2q:2:g'),
+        (r'Simplify: $x = 163.56 - 6.919$', 'hl:d2q:0 hl:d2q:1:b hl:d2q:2:g'),
         (r'$x = 156.64$', 'hl:d2q:0 hl:d2q:1:b hl:d2q:2:g')],
     'the student’s height is closest to 156.6 cm', VC.format(2023, 1, 5), marks=1, vcaa=84, figw='1fr',
     opts=[('A', '155.4'), ('B', '156.6'), ('C', '162.7'), ('D', '170.5'), ('E', '171.7')], key='B'))
+cas_card('163.56+(−0.85)×8.14', '156.64', CALC)
 MG = [(1928, '1.94'), (1932, '1.97'), (1936, '2.03'), (1948, '1.98'), (1952, '2.04'), (1956, '2.12'), (1960, '2.16'), (1964, '2.18'), (1968, '2.24'), (1972, '2.23'), (1976, '2.25'),
       (1980, '2.36'), (1984, '2.35'), (1988, '2.38'), (1992, '2.34'), (1996, '2.39'), (2000, '2.35'), (2004, '2.36'), (2008, '2.36'), (2012, '2.33'), (2016, '2.38'), (2020, '2.37')]
 MGT = lambda id_: ''.join(f'<table class="ztab zmg" id="{id_}{h}"><tr><th><i>year</i></th>' + ''.join(f'<td>{y}</td>' for y, _ in MG[a:a + 11]) + '</tr><tr><th><i>Mgold</i> (m)</th>'
@@ -71,16 +74,17 @@ MGT = lambda id_: ''.join(f'<table class="ztab zmg" id="{id_}{h}"><tr><th><i>yea
 MGC = 'Table 1 lists the Olympic year, <i>year</i>, and the gold medal-winning height for the men’s high jump, <i>Mgold</i>, in metres, for each Olympic Games held from 1928 to 2020.<br>No Olympic Games were held in 1940 or 1944, and the 2020 Olympic Games were held in 2021.'
 S.append(qslide('dn', '3 of 4', 'Review of 1F', 'VCAA 2024 Exam 2 Q1ai',
     ASK(MGC + '<div class="zgapt"><b>Table 1</b>' + MGT('d3t') + '</div>', 'For the data in Table 1, determine:<br><b>i.</b> the maximum <i>Mgold</i> in metres'),
-    'Maximum = the largest value', [('Scan the <i>Mgold</i> row of both halves of the table.', None), ('The largest value is 2.39 (1996).', 'hl:d3t1:1996')],
+    '<div class="kf">Max = largest value</div><div class="kx"><b>Check both halves</b> of the table.<br>Give the units (m).</div>', [('Scan: both <i>Mgold</i> rows', None), ('Largest: 2.39 m (1996)', 'hl:d3t1:1996')],
     '2.39 m', VC.format(2024, 2, '1ai'), marks=1, vcaa=100, figw='1.5fr', cls='d3s', ans_do='hl:d3t1:1996'))
 S.append(qslide('dn', '4 of 4', 'Review of 1H', 'VCAA 2024 Exam 2 Q1b',
     '<span id="d4q">' + ASK(f'The mean of these <i>Mgold</i> values is {HL(0, "2.23 m")}, and the standard deviation is {HL(1, "0.15 m")}.',
                             f'Calculate the standardised <i>z</i>-score for the 2000 <i>Mgold</i> of {HL(2, "2.35 m")}.') + '</span>',
-    Z, [(r'Start with the formula: ' + Z, None),
+    '<div class="kf">' + Z + '</div><div class="kx"><b>Use it when</b> you know <i>x</i>, <i>x̄</i> and <i>s</i>.<br>A positive <i>z</i> means above the mean.</div>', [(r'Start with the formula: ' + Z, None),
         (r'Substitute: $z = \dfrac{' + CB('2.35', 'g') + ' - ' + CB('2.23') + '}{' + CB('0.15', 'b') + '}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g'),
-        (r'$z = \dfrac{0.12}{0.15}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g'),
+        (r'Simplify: $z = \dfrac{0.12}{0.15}$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g'),
         (r'$z = 0.8$', 'hl:d4q:0 hl:d4q:1:b hl:d4q:2:g')],
     '<i>z</i> = 0.8', VC.format(2024, 2, '1b'), marks=1, vcaa=90, figw='1fr'))
+cas_card('(2.35−2.23)/0.15', '0.8', CALC)
 
 # ---- APK 1: Cambridge U1&2 2A #2
 CN = 'bad, bad, ok, ok, good, bad, good, ok, ok, ok, bad, ok, bad, good, good, good, good, bad, ok, ok'.split(', ')

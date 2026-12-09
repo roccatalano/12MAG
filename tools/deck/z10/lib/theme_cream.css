@@ -138,3 +138,7 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zfins{margin:6px 0 0!important}
 .slide.z .zw .st.final.zfin1:not(.show){opacity:0!important}
 span.zsc{display:none}.st:has(span.zsc){margin:0!important;height:0;min-height:0;padding:0!important;border:0!important}
+/* one text size in every Do Now / exit working card (Rocco, 9 Dec: consistent across slides) */
+.slide.k-dn .zworkc>.st,.slide.k-exit .zworkc>.st{font-size:19px!important}
+.slide.k-dn .zw>.st.final,.slide.k-exit .zw>.st.final{font-size:20px!important}
+.zworkc .zm{white-space:normal}
