@@ -105,7 +105,7 @@ def pcard(l, q, a):
     return (f'<div class="zpc"><div class="zpch"><span class="zpl">{l}</span>{q}</div>'
             + ''.join(st(w) for w in PW[l]) + st(f'{a}', final=True) + '</div>')
 S.append(f'<section class="slide z ex k-apk zpg6"><div class="bar"><span class="tag">{TAGS["apk"]} 2 of 2</span><h1>Percentages, decimals and rounding</h1><span class="sub zpill">Cambridge U1&amp;2 · 1A, 10A</span></div>'
-    '<div class="zpgt"><div class="zask">Answer each question.</div>' + ki('Key idea', '<div class="kf">× 100 ⇄ ÷ 100</div><div class="kx"><b>Fractions</b>: divide first.<br>Round at the end.</div>') + '</div>'
+    '<div class="zpgt">' + ki('Key idea · converting', '<div class="kf">× 100 ⇄ ÷ 100</div><div class="kx"><b>Fractions</b>: divide first.<br>Round at the end.</div>') + ki('Key idea · rounding', '<div class="kf">Next digit ≥ 5 → up</div><div class="kx"><b>dp</b>: digits after the point<br><b>sf</b>: from the first non&#8209;zero digit</div>') + '</div>'
     '<div class="zpgg">' + ''.join(pcard(l, q, a) for l, q, a in PQ) + '</div>'
     + foot(CG12 + ', Chapter 1 skills checklist 1A #1–#4 and Chapter 10 checklist 10A #1–#2. Working by teacher.') + '</section>')
 
@@ -464,7 +464,7 @@ build('S6-slides.html', '12MAG S6 · Investigating associations between two cate
 #cnt tr[data-r="0"] [data-f].on{background:#fff2a8}#cnt tr[data-r="1"] [data-f].on{background:#b9cff3}#cnt tr[data-r="2"] [data-f].on{background:#c8ebc8}
 #cnt tr[data-r="3"] [data-f].on{border:0;padding:0}#cnt tr[data-r="0"] td.l{background:#fff2a8}#cnt tr[data-r="1"] td.l{background:#b9cff3}#cnt tr[data-r="2"] td.l{background:#c8ebc8}
 .zpgt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:14px 0 14px}
-.zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .zask{font-size:24px!important}.zpgt{margin:6px 0 12px!important}
+.zpgg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;height:410px}.slide.z.zpg6 .zpc .st.final{margin-top:auto!important;margin-bottom:0!important}.zpgt .ki{max-width:none!important;width:auto!important;margin:0!important}.zpgt{align-items:stretch!important}.zpc .st{overflow:visible!important}.zpgt{margin:6px 0 12px!important}
 .zpc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
 .zpch{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px}.zpl{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:15px;margin-right:8px}
 .zpc .st{font-size:19px!important;white-space:normal;margin:0 0 6px!important}.zpc .st.final{margin-top:auto!important;font-size:20px!important}
