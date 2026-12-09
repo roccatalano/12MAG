@@ -79,3 +79,11 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zstat.ztile .zpcl{flex:none!important;width:auto!important;font-size:13px;font-weight:700;color:var(--slate)}
 .zstat.ztile.done{background:#e8f5ec;border-color:var(--green)!important}.zstat.ztile.done b{color:var(--green)}
 .zside.zrow2:empty{display:none}
+
+/* Key idea · Working · Answer as three stacked cards (Rocco, 9 Dec) */
+.zworkc{border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;background:#fff;padding:6px 12px 4px;margin:10px 0}
+.zworkc .zwh,.ki .kh{font-size:13px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.zworkc .zwh{color:var(--navy);margin-bottom:4px}
+.zworkc .st{margin-bottom:8px!important}
+.slide.z .st.final{border-left-width:8px!important;border-radius:12px!important;padding:8px 14px!important}
+.zworkc{flex:none!important}.zworkc:not(:has(.st.show)){visibility:hidden}

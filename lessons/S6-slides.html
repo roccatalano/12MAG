@@ -683,6 +683,14 @@ html,body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:#2
 .zstat.ztile .zpcl{flex:none!important;width:auto!important;font-size:13px;font-weight:700;color:var(--slate)}
 .zstat.ztile.done{background:#e8f5ec;border-color:var(--green)!important}.zstat.ztile.done b{color:var(--green)}
 .zside.zrow2:empty{display:none}
+
+/* Key idea · Working · Answer as three stacked cards (Rocco, 9 Dec) */
+.zworkc{border:2px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;background:#fff;padding:6px 12px 4px;margin:10px 0}
+.zworkc .zwh,.ki .kh{font-size:13px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.zworkc .zwh{color:var(--navy);margin-bottom:4px}
+.zworkc .st{margin-bottom:8px!important}
+.slide.z .st.final{border-left-width:8px!important;border-radius:12px!important;padding:8px 14px!important}
+.zworkc{flex:none!important}.zworkc:not(:has(.st.show)){visibility:hidden}
 </style></head><body>
 <div class="stage" id="stage">
 <section class="slide title cover"><h1>Investigating associations between two categorical variables</h1><div class="unit">12MAG · Unit 3 · AOS 1 Data analysis</div><div class="pp" style="font-size:22px;margin-top:14px">Cambridge General Mathematics Units 3&amp;4</div><ul style="list-style:none;padding:0;margin:10px 0 0;font-size:22px;line-height:1.5;text-align:left"><li>2A Bivariate data – Classifying the variables (pp. 104–107)</li><li>2B Investigating associations between categorical variables (pp. 108–119)</li></ul><span class="pg" style="display:none"></span></section>
@@ -1115,4 +1123,10 @@ window.ZGROW=1;
 document.querySelectorAll('.slide .zstat').forEach(t=>{const sl=t.closest('.slide'),bar=sl&&sl.querySelector('.bar');if(!bar)return;
   const b=t.querySelector('b');t.classList.add('ztile');t.innerHTML='';const c=document.createElement('span');c.className='zpcl';c.textContent='answered correctly';t.append(b,c);
   const sub=bar.querySelector('.sub');sub?sub.after(t):bar.append(t)});
+// three stacked cards in the working column (Rocco, 9 Dec): Key idea · Working · Answer
+document.querySelectorAll('.slide .zw').forEach(w=>{const ki=w.querySelector(':scope>.ki');if(!ki)return;
+  const sts=[...w.children].filter(e=>e.classList.contains('st')&&!e.classList.contains('final')&&!e.classList.contains('zdis')&&!e.classList.contains('ztrap'));
+  const fin=w.querySelector(':scope>.st.final');const work=fin?sts.filter(e=>e.compareDocumentPosition(fin)&Node.DOCUMENT_POSITION_FOLLOWING):sts;
+  if(!work.length)return;const c=document.createElement('div');c.className='zworkc';const h=document.createElement('div');h.className='zwh';h.textContent='Working';c.append(h);
+  work[0].before(c);work.forEach(e=>c.append(e))});
 </script></body></html>
