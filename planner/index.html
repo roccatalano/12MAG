@@ -248,15 +248,15 @@ function range(subs){ // ['1C','1D','1E'] -> '1C–1E'; ['7B','7D'] -> '7B, 7D'
   return subs.length>2&&ok?`${subs[0]}–${subs[subs.length-1]}`:subs.join(subs.length==2&&ok?'–':', ')}
 const BUST='?v='+Date.now(); // always open the newest file, never a copy the browser saved earlier
 function lessons(){const out=[];let n=0;
-  UP.aos.forEach(a=>a.chapters.forEach(c=>c.lessons.forEach(l=>{n++;
+  UP.aos.forEach(a=>a.chapters.forEach(c=>{let k3=0;c.lessons.forEach(l=>{n++;k3++; // code = AoS.Chapter.Lesson, Cambridge chapter numbers (Rocco, 11 Dec)
     const k=l.card||{};
     const fx=m=>({...m,file:m.file?'../'+m.file+BUST:m.file,pdf:m.pdf?'../'+m.pdf+BUST:m.pdf});
     const materials=(k.materials||[]).map(m=>({...fx(m),copies:m.copies?m.copies.map(fx):m.copies}));
     const cf=(k.cfats||[]).map(x=>({...x,file:x.file?'../'+x.file:x.file}));
     out.push({...k,materials,cfats:cf,id:l.id,n,type:l.kind,shell:!!l.shell,subchapters:l.subchapters,part:l.part,
       section:l.subchapters.length?range(l.subchapters)+(l.part?` (part ${l.part})`:''):`Ch ${c.n}`,
-      title:l.title||'Not planned yet',aos:`AoS ${a.n}`,aosTitle:a.title,aosN:a.n,ch:c.n,chTitle:c.title,revision:a.revision});
-  })));return out}
+      title:l.title||'Not planned yet',aos:`AoS ${a.n}`,aosTitle:a.title,aosN:a.n,ch:c.n,chTitle:c.title,revision:a.revision,code:`${a.n}.${c.n}.${k3}`});
+  })}));return out}
 /* ---------- shared card + detail ---------- */
 /* Lesson card in an open chapter (Rocco, 16 Nov): resources nested like a CFAT card + a 'Lesson details' button */
 function lcard(l){const M=(l.materials||[]).filter(m=>!isFA(m)&&!/^CFAT/i.test(m.kind));
@@ -265,7 +265,7 @@ function lcard(l){const M=(l.materials||[]).filter(m=>!isFA(m)&&!/^CFAT/i.test(m
   const box=m=>`<div class="cpc"><div class="ccl"><b>${esc(mlab(m))}</b>${m.status&&m.status!='draft'&&m.status!='ready'?'':''}</div>${m.copies?.length?m.copies.map(k=>`<div class="ccr"><span class="sub">${esc(lab(k.label))}</span><span>${ok(k)?links(k):'<span class="sub">To make</span>'}</span></div>`).join(''):`<div class="ccr"><span></span><span>${ok(m)?links(m):'<span class="sub">To make</span>'}</span></div>`}</div>`;
   const st=M.length?(M.every(m=>/ready/i.test(m.status))?'ready':M.some(m=>/draft/i.test(m.status))?'draft':''):'';
   return `<div class="card fa lcard t-${l.type} ${cfs(l).length?'has-cfat':''}" data-lc="${l.id}">
-    <div class="meta"><span>L${l.n}${l.section?' · '+esc(l.section):''}</span><span class="tags">${cfs(l).length?`<span class="tag cfat">${cfs(l).length>1?cfs(l).length+' CFATs':'CFAT'}</span>`:''}${st?`<span class="ms ${st}">${st=='ready'?'Ready':'Draft'}</span>`:''}<span class="tag">${TYPE[l.type]}</span></span></div>
+    <div class="meta"><span>${l.code}${l.section?' · '+esc(l.section):''}</span><span class="tags">${cfs(l).length?`<span class="tag cfat">${cfs(l).length>1?cfs(l).length+' CFATs':'CFAT'}</span>`:''}${st?`<span class="ms ${st}">${st=='ready'?'Ready':'Draft'}</span>`:''}<span class="tag">${TYPE[l.type]}</span></span></div>
     <div class="ttl"><b>${esc(l.title)}</b></div>
     ${M.length?`<div class="cpl cp3">${M.map(box).join('')}</div>`:''}
     ${l.type=='lesson'||nests(l)?nest('ld-'+l.id,'Lesson details',detail(l),null,'n-ld'):''}</div>`}
@@ -331,7 +331,7 @@ function formatives(C){const seen=new Set(),out=[];
   out.sort((x,y)=>(/test/i.test(x.m.kind)&&!/^CFAT/.test(x.m.kind)?1:0)-(/test/i.test(y.m.kind)&&!/^CFAT/.test(y.m.kind)?1:0));
   return out.length?out.map(({m,l})=>{const test=/^Chapter( \d+)? test/i.test(m.kind),tc=test?testCh(m,l):0,c=cfs(l).find(x=>x.id==m.kind);
     return `<div class="card fa ${test?'t-check':'t-cfat'}"><div class="meta"><span></span><span class="ms ${m.status}">${m.status=='ready'?(test?'Ready':'Final'):m.status=='draft'?'Draft':'To make'}</span></div>
-    <div class="ttl"><b>${test?'Chapter '+tc+' test':esc(m.kind)}${test?` <span class="sub">· L${l.n}</span>`:''}</b>${c&&c.title?' · '+esc(c.title):''}</div>
+    <div class="ttl"><b>${test?'Chapter '+tc+' test':esc(m.kind)}${test?` <span class="sub">· ${l.code}</span>`:''}</b>${c&&c.title?' · '+esc(c.title):''}</div>
     <div class="cpl${m.copies?.length?' cp2':''}">${m.copies?.length?m.copies.map(k=>`<div class="cpc"><b>${esc(k.label)}</b><div>${k.file||k.pdf?links(k):'<span class="sub">To make</span>'}</div></div>`).join(''):links(m)}</div>${c?nest('cfat-'+c.id,'CFAT details',cfatDetails(c),null,'n-cfat'):test?(TESTS[tc]?nest('test-'+tc,'Test details',testDetails(TESTS[tc]),'/'+TESTS[tc].total,'n-test'):'<div class="empty" style="margin-top:6px">Test not built yet</div>'):''}</div>`}).join(''):'<div class="empty">None yet</div>'}
 /* ---------- Course plan ---------- */
 /* Term rows of chapter cards (Rocco, 16 Nov: same look as the 10MA planner's Course plan). Terms come from the newest year plan;
@@ -358,10 +358,10 @@ function unitBody(a,all,SACD,SACP){const A=all.filter(l=>l.aosN==a.n),S=a.sac||{
   const cfc=c=>(String(c.id).match(/^CFAT \d+\.(\d+)\./)||[])[1];
   const cfr=[...new Set(cf.map(({c})=>cfc(c)))].sort((a,b)=>a-b).map(ch=>{const H=cf.filter(({c,l})=>(String(c.id).match(/^CFAT \d+\.(\d+)\./)||[])[1]==String(ch));
     return H.length?nest('cfch-'+ch,'Chapter '+ch,H.map(({c,l})=>{const m=cmat(l,c),fin=/final/i.test(c.status||'');
-      const body=`<div class="sub" style="margin-bottom:6px">${esc((c.covers||[]).join(', '))} · L${l.n}${c.marks?' · /'+c.marks:''}</div>`+(m.copies?.length?m.copies.map(k=>`<div class="udrow"><b>${esc(k.label)}</b><span class="nw">${k.file||k.pdf?links(k):'<span class="ms">To make</span>'}</span></div>`).join(''):'<div class="empty">Not built yet</div>');
+      const body=`<div class="sub" style="margin-bottom:6px">${esc((c.covers||[]).join(', '))} · ${l.code}${c.marks?' · /'+c.marks:''}</div>`+(m.copies?.length?m.copies.map(k=>`<div class="udrow"><b>${esc(k.label)}</b><span class="nw">${k.file||k.pdf?links(k):'<span class="ms">To make</span>'}</span></div>`).join(''):'<div class="empty">Not built yet</div>');
       return nest('cfx-'+c.id,`<span class="cft"><b>${esc(c.id)}</b> · ${esc(c.title||'')}</span><span class="ms ${fin?'ready':'draft'}">${esc(c.status||'')}</span>`,body,null,'n-cfat cfx')}).join(''),H.length,'n-cfat'):''}).join('');
   const chk=A.filter(l=>l.type=='check'),cm=re=>chk.flatMap(l=>(l.materials||[]).filter(m=>re.test(m.kind)).map(m=>({m,l})));
-  const mrow=({m,l})=>`<div class="udrow"><span><b>${/^Chapter \d/.test(m.kind)?esc(m.kind):'Ch '+l.ch+' '+esc(m.kind.toLowerCase())}</b> <span class="sub">L${l.n}</span></span><span>${m.copies?.length?m.copies.map(k=>`<span class="sub">${esc(k.label)}</span> ${links(k)}`).join(' '):m.file||m.pdf?links(m):`<span class="ms">${m.status=='todo'?'To make':esc(m.status||'')}</span>`}</span></div>`;
+  const mrow=({m,l})=>`<div class="udrow"><span><b>${/^Chapter \d/.test(m.kind)?esc(m.kind):'Ch '+l.ch+' '+esc(m.kind.toLowerCase())}</b> <span class="sub">${l.code}</span></span><span>${m.copies?.length?m.copies.map(k=>`<span class="sub">${esc(k.label)}</span> ${links(k)}`).join(' '):m.file||m.pdf?links(m):`<span class="ms">${m.status=='todo'?'To make':esc(m.status||'')}</span>`}</span></div>`;
   const gaps=[...new Set(A.filter(l=>l.type=='lesson').flatMap(l=>l.subchapters))].filter(s=>!cf.some(({c})=>(c.covers||[]).some(v=>{const m=String(v).match(/^(\d+)([A-Z])(?:\s*[-–]\s*\d*([A-Z]))?/);if(!m)return false;const n=s.match(/^(\d+)([A-Z])/);return n&&n[1]==m[1]&&n[2]>=m[2]&&n[2]<=(m[3]||m[2])})));
   const up=m=>({...m,file:m.file?'../'+m.file:m.file,pdf:m.pdf?'../'+m.pdf:m.pdf});
   const res=(a.resources||[]).map(m=>`<div class="udrow"><b>${esc(m.kind)}</b><span class="nw">${m.copies?.length?m.copies.map(k=>`<span class="sub">${esc(k.label)}</span> ${links(up(k))}`).join(' &nbsp; '):m.file||m.pdf?links(up(m)):`<span class="ms">To make</span>`}</span></div>`).join('');
@@ -446,7 +446,7 @@ function flow(Y){
   /* teaching time per AoS: slots after the previous window anchor up to (and before) this one */
   anchors.filter(a=>a.window).forEach(a=>{const pa=anchors.filter(x=>lim(x)!=null&&lim(x)<lim(a)),pv=pa[pa.length-1],prev=pv?pv.date:'0000',after=x=>pv&&!pv.afterSchool?x>=prev:x>prev;let les=0,bf=0;weeks.forEach(w=>w.slots.forEach(x=>{if(!x.date||x.type=='anchor')return;
       if(after(x.date)&&before(a,x.date)){x.type=='buffer'?bf++:les++}}));win.push(`${a.label.split(':')[0]}: ${les+bf} lessons (${les} planned, ${bf} spare)`)});
-  if(i<L.length)warns.push(`${L.length-i} lessons don't fit in the year (from L${L[i].n} ${L[i].section}). Add dates, or merge lessons in the Course plan.`);
+  if(i<L.length)warns.push(`${L.length-i} lessons don't fit in the year (from ${L[i].code} ${L[i].section}). Add dates, or merge lessons in the Course plan.`);
   return {weeks,warns,stats,win}}
 function renderYear(y){
   const Y=YD[y];
@@ -470,7 +470,7 @@ function renderYear(y){
   const scard0=l=>{
     if(l.type=='buffer')return `<div class="slot sbuf ${/^SAC rev/.test(l.label[0])?'srev':/^Exam/.test(l.label[0])?'sexr':'sred'}"><div class="sm">${weeklyY?'':esc(l.section)}</div><div class="st">${esc(l.label[0])}</div><div class="sub">${esc(l.label[1])}</div></div>`;
     if(l.slot)return `<div class="slot ${l.sac?'ssac':'sfix'}"><div class="sm">${weeklyY?'In class':esc(l.when)}</div><div class="st">${esc(l.title)}</div></div>`;
-    return `<div class="slot slesson a${l.aosN} ${l.type=='check'?'scheck':''} ${openId==l.id?'open':''}" data-id="${l.id}"><div class="sm"><span>L${l.n} · ${esc(l.section)}</span>${weeklyY?'':`<span>${esc(l.when)}</span>`}</div>
+    return `<div class="slot slesson a${l.aosN} ${l.type=='check'?'scheck':''} ${openId==l.id?'open':''}" data-id="${l.id}"><div class="sm"><span>${l.code} · ${esc(l.section)}</span>${weeklyY?'':`<span>${esc(l.when)}</span>`}</div>
       <div class="st">${esc(l.title)}</div><div class="stags"><span class="tag">Ch ${l.ch}</span>${cfs(l).length?`<span class="tag cfat">${cfs(l).length>1?cfs(l).length+' CFATs':'CFAT'}</span>`:''}${l.type=='check'?'<span class="tag chk">Catch-up + check</span>':''}</div></div>`};
   // Rocco, 16 Nov: buffers are named for what they're for; an after-school SAC shares the week's middle lesson card (2/3 lesson, 1/3 SAC)
   const SACS=(Y.anchors||[]).filter(a=>/SAC/.test(a.label)).sort((a,b)=>a.date.localeCompare(b.date));let lastA=0,lastSac=null;
@@ -529,7 +529,7 @@ function renderClasses(y){const Y=YD[y],T=TTD[y];
         h+=`<div class="tday ${why?'off':''}"><div class="tdh">${DOW[d.getUTCDay()]} ${d.getUTCDate()}${why?`<span class="why">${esc(why)}</span>`:''}${an.map(a=>`<span class="why ${/SAC/.test(a.label)?'sac':''}">${esc(a.label)}</span>`).join('')}</div>`;
         if(!why)for(let p=1;p<=nS(s);p++){const here=(clsPick?mine:T.classes).filter(c=>slotsOf(c.id,s).includes(p));
           h+=`<div class="tses"><span class="p">${p}</span>${here.map(c=>{const x=M[`${c.id}|${s}|${p}`]||{},who=clsPick?(mine.length>1?esc(c.label.replace('12MAG ','')):''):esc(c.teacher.replace(/^(Mrs|Mr|Ms|Dr) /,''))+(T.classes.filter(q=>q.teacher==c.teacher).length>1?' '+esc(c.label.replace('12MAG class ','')):'');
-            return `<span class="tchip ${x.l?'a'+x.l.aosN:''} ${x.sac?'tsac':''} ${x.spare?'tsp':''}" ${x.l?`data-id="${x.l.id}"`:''}>${who?`<b>${who}</b> `:''}${x.l?`L${x.l.n} ${esc(x.l.section)}`:x.sac?esc(x.sac):'Revision'}</span>`}).join('')}</div>`}
+            return `<span class="tchip ${x.l?'a'+x.l.aosN:''} ${x.sac?'tsac':''} ${x.spare?'tsp':''}" ${x.l?`data-id="${x.l.id}"`:''}>${who?`<b>${who}</b> `:''}${x.l?`${x.l.code} ${esc(x.l.section)}`:x.sac?esc(x.sac):'Revision'}</span>`}).join('')}</div>`}
         h+='</div>'}
       h+='</div></div>'}}
   $('#main').innerHTML=h;
