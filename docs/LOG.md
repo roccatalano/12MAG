@@ -510,3 +510,8 @@ Chapter 3 revision booklet + solutions built (`tools/revision/ch3/`, 16 pages ea
 - Builders: `tools/bref3/ch1.py` (styles, diagrams, fonts), `ch1_subs.py` (1A–1I pages), `ch1_cas.py` (CAS pages). One page per subchapter: our summary (content from Cambridge, Study Design, slide templates and the handwritten GenMathNotesFINAL notes now in 02 Sources\Bound references) + that subchapter's Cambridge worked examples; FORMULA boxes, TEMPLATE boxes (SOCS with the 26 Nov spread wording), grey tip boxes; AoS 1 blue; 185 × 265 mm cut-out.
 - CAS pages: Cambridge CAS 1–4 boxes (1C histogram, 1E log histogram, 1F mean and sd, 1G boxplot), TI-Nspire and ClassPad versions.
 - G: `AOS 1\Chapter 1 [Step Up]\Bound Reference\`: each subchapter PDF, each CAS PDF, and `Ch1 bound reference (TI-Nspire).pdf` / `(ClassPad).pdf` (13 pages: subchapters with their CAS pages slotted in). Supersedes tools/bref and tools/bref2.
+
+## 10 Dec 2026: Study Design tags on the VCAA 2023–26 index
+- New `sd` column in `tools/vcaa_current_index.csv`: every one of the 652 questions/parts tagged to one Study Design content dot point (DA-1.1 … NW-7.4). Script: `tools/vcaa_sd_tags.py`.
+- Used by the "By Study Design" toggle on the Exam analysis tab of the 12MAG course files dashboard (Claude artifact; not on G: until Rocco says it's final).
+- Never the main tag yet: DA-1.4, RF-5.2, NW-4.1, NW-5.2.
