@@ -1,6 +1,6 @@
 {
  "year": 2027,
- "status": "Dates from the EKC School Planner 2027 + VCE term dates (Rocco, 16 Nov 2026). Timetable days unknown until early 2027. Essendon campus only (Rocco, 16 Nov).",
+ "status": "Dates from the EKC School Planner 2027 + VCE term dates (Rocco, 16 Nov 2026). Timetable days unknown until early 2027. Essendon campus only (Rocco, 16 Nov). Updated 11 Dec 2026 from the EKC Long Term Plan 2027 (Final): students start Fri 29 Jan; Unit 3/4 trial exams Wed 2 – Fri 4 Jun.",
  "lessonsPerWeek": 3,
  "teachingDays": [],
  "lessonRule": {
@@ -23,7 +23,7 @@
   },
   {
    "name": "Term 1",
-   "start": "2027-01-28",
+   "start": "2027-01-29",
    "end": "2027-03-25"
   },
   {
@@ -68,20 +68,16 @@
    "reason": "Parent–teacher interviews (student-free)"
   },
   {
-   "date": "2027-06-07",
-   "reason": "Unit 3 trial exams"
+   "date": "2027-06-02",
+   "reason": "Unit 3/4 trial exams"
   },
   {
-   "date": "2027-06-08",
-   "reason": "Unit 3 trial exams"
+   "date": "2027-06-03",
+   "reason": "Unit 3/4 trial exams"
   },
   {
-   "date": "2027-06-09",
-   "reason": "Unit 3 trial exams"
-  },
-  {
-   "date": "2027-06-10",
-   "reason": "Unit 3 trial exams"
+   "date": "2027-06-04",
+   "reason": "Unit 3/4 trial exams"
   },
   {
    "date": "2027-06-11",
