@@ -2235,23 +2235,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q7",
-                    "sec": "1H"
+                    "ref": "VCAA 2023 Exam 1 Q4",
+                    "sec": "1H",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q5",
-                    "sec": "1H"
+                    "ref": "VCAA 2023 Exam 1 Q2",
+                    "sec": "1C",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q1ai",
-                    "sec": "1F"
+                    "ref": "VCAA 2023 Exam 2 Q2aii",
+                    "sec": "1B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q1b",
-                    "sec": "1H"
+                    "ref": "VCAA 2024 Exam 2 Q2b",
+                    "sec": "1G",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -2432,23 +2436,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 NHT Exam 1 Q5",
-                    "sec": "2B"
+                    "ref": "VCAA 2025 Exam 1 Q7",
+                    "sec": "2B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q6",
-                    "sec": "1G"
+                    "ref": "VCAA 2024 Exam 1 Q2",
+                    "sec": "1A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q1ci",
-                    "sec": "2A"
+                    "ref": "VCAA 2023 Exam 2 Q1bi",
+                    "sec": "1F",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q2bi",
-                    "sec": "2B"
+                    "ref": "VCAA 2024 Exam 2 Q3a",
+                    "sec": "2A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -2753,23 +2761,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q11",
-                    "sec": "2C"
+                    "ref": "VCAA 2025 Exam 1 Q3",
+                    "sec": "2C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q5",
-                    "sec": "1C"
+                    "ref": "VCAA 2025 Exam 1 Q4",
+                    "sec": "1E",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q1d",
-                    "sec": "2B"
+                    "ref": "VCAA 2024 Exam 2 Q2ci",
+                    "sec": "1G",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q1bii",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 Exam 2 Q1b",
+                    "sec": "1H",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -2921,22 +2933,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2025 NHT Exam 1 Q9",
-                    "sec": "2E"
+                    "sec": "2E",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q5",
-                    "sec": "1G"
+                    "ref": "VCAA 2024 NHT Exam 1 Q1",
+                    "sec": "1C",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q3c",
-                    "sec": "2E"
+                    "ref": "VCAA 2025 NHT Exam 2 Q1b",
+                    "sec": "1B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q1c",
-                    "sec": "1G"
+                    "ref": "VCAA 2023 Exam 2 Q1ci",
+                    "sec": "2A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -3246,22 +3262,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2025 Exam 1 Q10",
-                    "sec": "2F"
+                    "sec": "2F",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q6",
-                    "sec": "1H"
+                    "ref": "VCAA 2026 NHT Exam 1 Q5",
+                    "sec": "2B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3d",
-                    "sec": "2E"
+                    "ref": "VCAA 2026 NHT Exam 2 Q1a",
+                    "sec": "1A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q1aii",
-                    "sec": "1F"
+                    "ref": "VCAA 2023 Exam 2 Q3c",
+                    "sec": "2E",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -3394,22 +3414,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2023 Exam 1 Q10",
-                    "sec": "2H"
+                    "sec": "2H",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q5",
-                    "sec": "1H"
+                    "ref": "VCAA 2023 Exam 1 Q14",
+                    "sec": "1F",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3c",
-                    "sec": "2G"
+                    "ref": "VCAA 2024 Exam 2 Q2cii",
+                    "sec": "1G",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q2b",
-                    "sec": "2B"
+                    "ref": "VCAA 2023 Exam 2 Q3b",
+                    "sec": "2G",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [],
@@ -3880,7 +3904,33 @@
                     ]
                   }
                 ],
-                "note": "Rocco, 16 Nov: Ch 1 and Ch 2 tests merged into one lesson so AoS 1 has a revision lesson before each SAC part. Check the two papers together fit the lesson; trim or set one as homework if not."
+                "note": "Rocco, 16 Nov: Ch 1 and Ch 2 tests merged into one lesson so AoS 1 has a revision lesson before each SAC part. Check the two papers together fit the lesson; trim or set one as homework if not.",
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2024 NHT Exam 1 Q7",
+                    "sec": "2I",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2025 NHT Exam 1 Q11",
+                    "sec": "2C",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 Exam 2 Q3a",
+                    "sec": "1H",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 Exam 2 Q1e",
+                    "sec": "2G",
+                    "why": "this AoS · recent"
+                  }
+                ]
               }
             }
           ]
@@ -3970,24 +4020,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q14",
-                    "sec": "1F"
+                    "ref": "VCAA 2026 NHT Exam 1 Q11",
+                    "sec": "2H",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q7",
-                    "sec": "2E",
-                    "note": "replaces VCAA 2026 NHT Exam 1 Q11 (reciprocal-transformed least squares line: not yet taught)"
+                    "ref": "VCAA 2026 NHT Exam 1 Q4",
+                    "sec": "1E",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q3b",
-                    "sec": "2G"
+                    "ref": "VCAA 2023 Exam 2 Q1cii",
+                    "sec": "2A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q3c",
-                    "sec": "1H"
+                    "ref": "VCAA 2024 Exam 2 Q3c",
+                    "sec": "2G",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -4300,22 +4353,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2023 Exam 1 Q7",
-                    "sec": "3A"
+                    "sec": "3A",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q2",
-                    "sec": "1B"
+                    "ref": "VCAA 2025 NHT Exam 1 Q5",
+                    "sec": "1C",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 Exam 2 Q1b",
+                    "sec": "1B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
                     "ref": "VCAA 2023 Exam 2 Q3a",
-                    "sec": "3A"
-                  },
-                  {
-                    "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q2aii",
-                    "sec": "1B"
+                    "sec": "3A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -4490,22 +4547,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2023 Exam 1 Q9",
-                    "sec": "3B"
+                    "sec": "3B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2026 NHT Exam 1 Q9",
-                    "sec": "2F"
+                    "sec": "2F",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3e",
-                    "sec": "3B"
+                    "ref": "VCAA 2023 Exam 2 Q2bi",
+                    "sec": "2B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q1cii",
-                    "sec": "2A"
+                    "ref": "VCAA 2024 Exam 2 Q3b",
+                    "sec": "3A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -4811,23 +4872,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q10",
-                    "sec": "3C"
+                    "ref": "VCAA 2023 Exam 1 Q8",
+                    "sec": "3C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q10",
-                    "sec": "3B"
+                    "ref": "VCAA 2026 Exam 1 Q7",
+                    "sec": "2E",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q4e",
-                    "sec": "3C"
+                    "ref": "VCAA 2025 Exam 2 Q2a",
+                    "sec": "1G",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q2bii",
-                    "sec": "2B"
+                    "ref": "VCAA 2023 Exam 2 Q3d",
+                    "sec": "3B",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "cas": [
@@ -5076,22 +5141,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2024 NHT Exam 1 Q11",
-                    "sec": "4A"
+                    "sec": "4A",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q9",
-                    "sec": "3A"
+                    "ref": "VCAA 2023 Exam 1 Q3",
+                    "sec": "1F",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q4a",
-                    "sec": "3A"
+                    "ref": "VCAA 2026 Exam 2 Q3b",
+                    "sec": "1H",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q1d",
-                    "sec": "3A"
+                    "ref": "VCAA 2024 Exam 2 Q3gi",
+                    "sec": "3C",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -5239,23 +5308,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q11",
-                    "sec": "4B"
+                    "ref": "VCAA 2023 Exam 1 Q12",
+                    "sec": "4B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q12",
-                    "sec": "4A"
+                    "ref": "VCAA 2025 Exam 1 Q8",
+                    "sec": "2I",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q5g",
-                    "sec": "4B"
+                    "ref": "VCAA 2025 Exam 2 Q4a",
+                    "sec": "2A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3f",
-                    "sec": "3C"
+                    "ref": "VCAA 2024 Exam 2 Q3gii",
+                    "sec": "3C",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -5517,22 +5590,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2023 Exam 1 Q11",
-                    "sec": "4C"
+                    "sec": "4C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q11",
-                    "sec": "4B"
+                    "ref": "VCAA 2024 NHT Exam 1 Q10",
+                    "sec": "2G",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q1a",
-                    "sec": "1A"
+                    "ref": "VCAA 2024 Exam 2 Q2a",
+                    "sec": "1C",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q1ai",
-                    "sec": "1F"
+                    "ref": "VCAA 2026 Exam 2 Q5g",
+                    "sec": "4B",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -5683,7 +5760,33 @@
                     ]
                   }
                 ],
-                "note": "Rocco, 16 Nov: Ch 3 and Ch 4 tests merged into one lesson so AoS 1 fits before SAC Part 1 (Mathspace treats them as one chapter). The two papers together are /67: trim or set one as homework if that is too long for a lesson."
+                "note": "Rocco, 16 Nov: Ch 3 and Ch 4 tests merged into one lesson so AoS 1 fits before SAC Part 1 (Mathspace treats them as one chapter). The two papers together are /67: trim or set one as homework if that is too long for a lesson.",
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2024 Exam 1 Q12",
+                    "sec": "4D",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2025 NHT Exam 1 Q2",
+                    "sec": "1B",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2025 Exam 2 Q1d",
+                    "sec": "2B",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 NHT Exam 2 Q4a",
+                    "sec": "3A",
+                    "why": "this AoS · older"
+                  }
+                ]
               }
             }
           ]
@@ -5799,23 +5902,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q12",
-                    "sec": "4B"
+                    "ref": "VCAA 2026 Exam 1 Q11",
+                    "sec": "4C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q11",
-                    "sec": "4C"
+                    "ref": "VCAA 2024 Exam 1 Q10",
+                    "sec": "3B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3a",
-                    "sec": "2A"
+                    "ref": "VCAA 2024 Exam 2 Q3d",
+                    "sec": "2E",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 NHT Exam 2 Q4d",
-                    "sec": "2E"
+                    "ref": "VCAA 2025 Exam 2 Q2b",
+                    "sec": "1G",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -6125,23 +6232,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q12",
-                    "sec": "4D"
+                    "ref": "VCAA 2025 Exam 1 Q14",
+                    "sec": "5A",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 NHT Exam 1 Q10",
-                    "sec": "4D"
+                    "ref": "VCAA 2025 Exam 1 Q12",
+                    "sec": "4A",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2023 Exam 2 Q1bii",
+                    "sec": "1F",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
                     "ref": "VCAA 2023 Exam 2 Q4a",
-                    "sec": "5A"
-                  },
-                  {
-                    "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q4b",
-                    "sec": "2G"
+                    "sec": "5A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -6300,23 +6411,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q14",
-                    "sec": "5B"
+                    "ref": "VCAA 2023 Exam 1 Q15",
+                    "sec": "5B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q5",
-                    "sec": "1H"
+                    "ref": "VCAA 2023 Exam 1 Q5",
+                    "sec": "1H",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q4d",
-                    "sec": "3B"
+                    "ref": "VCAA 2025 Exam 2 Q4fi",
+                    "sec": "3C",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3b",
-                    "sec": "3A"
+                    "ref": "VCAA 2024 Exam 2 Q4b",
+                    "sec": "5A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -6470,22 +6585,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2023 Exam 1 Q13",
-                    "sec": "5C"
+                    "sec": "5C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 NHT Exam 1 Q3",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 Exam 1 Q11",
+                    "sec": "4B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q4a",
-                    "sec": "5C"
+                    "ref": "VCAA 2025 NHT Exam 2 Q4a",
+                    "sec": "2A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q3d",
-                    "sec": "3B"
+                    "ref": "VCAA 2026 NHT Exam 2 Q4bi",
+                    "sec": "5B",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -6765,22 +6884,26 @@
                   {
                     "exam": "Exam 1",
                     "ref": "VCAA 2023 Exam 1 Q16",
-                    "sec": "5D"
+                    "sec": "5D",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q13",
-                    "sec": "5C"
+                    "ref": "VCAA 2024 NHT Exam 1 Q12",
+                    "sec": "4D",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q4bi",
-                    "sec": "5B"
+                    "ref": "VCAA 2024 NHT Exam 2 Q4b",
+                    "sec": "2G",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q3gi",
-                    "sec": "3C"
+                    "ref": "VCAA 2024 Exam 2 Q4a",
+                    "sec": "5C",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -6935,23 +7058,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q15",
-                    "sec": "5D"
+                    "ref": "VCAA 2024 Exam 1 Q16",
+                    "sec": "5D",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q10",
-                    "sec": "4B"
+                    "ref": "VCAA 2024 Exam 1 Q8",
+                    "sec": "3A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q4c",
-                    "sec": "5D"
+                    "ref": "VCAA 2026 Exam 2 Q2a",
+                    "sec": "1C",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q1b",
-                    "sec": "1B"
+                    "ref": "VCAA 2024 NHT Exam 2 Q6",
+                    "sec": "5C",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -7216,6 +7343,32 @@
                       }
                     ]
                   }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2026 NHT Exam 1 Q15",
+                    "sec": "5E",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2026 NHT Exam 1 Q1",
+                    "sec": "1B",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 Exam 2 Q4a",
+                    "sec": "2B",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2023 Exam 2 Q4b",
+                    "sec": "5D",
+                    "why": "this AoS · recent"
+                  }
                 ]
               }
             }
@@ -7427,23 +7580,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q14",
-                    "sec": "5A"
+                    "ref": "VCAA 2026 NHT Exam 1 Q8",
+                    "sec": "3B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q3",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 Exam 1 Q5",
+                    "sec": "1G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q2ci",
-                    "sec": "1G"
+                    "ref": "VCAA 2024 NHT Exam 2 Q4c",
+                    "sec": "2E",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q4b",
-                    "sec": "5D"
+                    "ref": "VCAA 2024 Exam 2 Q1ai",
+                    "sec": "1F",
+                    "why": "AoS 1 · spaced"
                   }
                 ],
                 "exit": [
@@ -7707,23 +7864,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q17",
-                    "sec": "7A"
+                    "ref": "VCAA 2025 NHT Exam 1 Q16",
+                    "sec": "5A",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q9",
-                    "sec": "3A"
+                    "ref": "VCAA 2023 Exam 1 Q17",
+                    "sec": "7A",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q2b",
-                    "sec": "1G"
+                    "ref": "VCAA 2025 Exam 2 Q4fii",
+                    "sec": "3C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q3e",
-                    "sec": "3B"
+                    "ref": "VCAA 2026 NHT Exam 2 Q4c",
+                    "sec": "5B",
+                    "why": "AoS 1 · spaced"
                   }
                 ],
                 "exit": [
@@ -7996,23 +8157,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q20",
-                    "sec": "7B"
+                    "ref": "VCAA 2024 Exam 1 Q7",
+                    "sec": "1H",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q19",
-                    "sec": "7D"
+                    "ref": "VCAA 2023 Exam 1 Q20",
+                    "sec": "7B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q8ai",
-                    "sec": "7B"
+                    "ref": "VCAA 2026 NHT Exam 2 Q3a",
+                    "sec": "2A",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
                     "ref": "VCAA 2024 NHT Exam 2 Q8c",
-                    "sec": "7D"
+                    "sec": "7D",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -8352,23 +8517,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q18",
-                    "sec": "7C"
+                    "ref": "VCAA 2025 Exam 1 Q11",
+                    "sec": "4B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q21",
-                    "sec": "7E"
+                    "ref": "VCAA 2023 Exam 1 Q18",
+                    "sec": "7C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q5a",
-                    "sec": "7C"
+                    "ref": "VCAA 2025 Exam 2 Q4b",
+                    "sec": "2G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q8c",
-                    "sec": "7E"
+                    "ref": "VCAA 2024 NHT Exam 2 Q8d",
+                    "sec": "7E",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -8626,6 +8795,32 @@
                       "Nominal to effective rate: Jacaranda U3&4 (2023) 6.6 Ex Q4–7"
                     ]
                   }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2026 NHT Exam 1 Q10",
+                    "sec": "4D",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2023 Exam 1 Q23",
+                    "sec": "7F",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 NHT Exam 2 Q4bii",
+                    "sec": "5C",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 Exam 2 Q5c",
+                    "sec": "7B",
+                    "why": "this AoS · recent"
+                  }
                 ]
               }
             }
@@ -8758,23 +8953,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q17",
-                    "sec": "7F"
+                    "ref": "VCAA 2024 Exam 1 Q9",
+                    "sec": "3A",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q2",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 NHT Exam 1 Q18",
+                    "sec": "7A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q8a",
-                    "sec": "7D"
+                    "ref": "VCAA 2025 NHT Exam 2 Q5b",
+                    "sec": "5E",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q1a",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 Exam 2 Q5a",
+                    "sec": "7C",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -8934,23 +9133,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q18",
-                    "sec": "8A"
+                    "ref": "VCAA 2024 NHT Exam 1 Q15",
+                    "sec": "5D",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q3",
-                    "sec": "1G"
+                    "ref": "VCAA 2024 Exam 1 Q17",
+                    "sec": "8A",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q9a",
-                    "sec": "7B"
+                    "ref": "VCAA 2026 Exam 2 Q4b",
+                    "sec": "2B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q2a",
-                    "sec": "1C"
+                    "ref": "VCAA 2026 Exam 2 Q8a",
+                    "sec": "7D",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -9123,23 +9326,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 NHT Exam 1 Q22",
-                    "sec": "8B"
+                    "ref": "VCAA 2024 Exam 1 Q6",
+                    "sec": "1G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q4",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 NHT Exam 1 Q17",
+                    "sec": "7E",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q10a",
-                    "sec": "8B"
+                    "ref": "VCAA 2023 Exam 2 Q3e",
+                    "sec": "3B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q3b",
-                    "sec": "1H"
+                    "ref": "VCAA 2023 Exam 2 Q5b",
+                    "sec": "8B",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -9290,23 +9497,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q24",
-                    "sec": "8C"
+                    "ref": "VCAA 2024 Exam 1 Q14",
+                    "sec": "1F",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q8",
-                    "sec": "3A"
+                    "ref": "VCAA 2024 Exam 1 Q22",
+                    "sec": "8C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q5a",
-                    "sec": "8B"
+                    "ref": "VCAA 2025 NHT Exam 2 Q4d",
+                    "sec": "2E",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q4a",
-                    "sec": "2B"
+                    "ref": "VCAA 2024 Exam 2 Q6a",
+                    "sec": "7F",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -9605,23 +9816,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q22",
-                    "sec": "8D"
+                    "ref": "VCAA 2024 Exam 1 Q15",
+                    "sec": "5B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q9",
-                    "sec": "3C"
+                    "ref": "VCAA 2025 Exam 1 Q20",
+                    "sec": "7B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q6a",
-                    "sec": "7B"
+                    "ref": "VCAA 2026 NHT Exam 2 Q4a",
+                    "sec": "5A",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q5a",
-                    "sec": "3A"
+                    "ref": "VCAA 2023 Exam 2 Q6c",
+                    "sec": "8B",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -9776,23 +9991,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q19",
-                    "sec": "8E"
+                    "ref": "VCAA 2025 NHT Exam 1 Q12",
+                    "sec": "3C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q12",
-                    "sec": "3A"
+                    "ref": "VCAA 2023 Exam 1 Q22",
+                    "sec": "8E",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q7",
-                    "sec": "8C"
+                    "ref": "VCAA 2025 Exam 2 Q5b",
+                    "sec": "2G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q6",
-                    "sec": "5A"
+                    "ref": "VCAA 2024 Exam 2 Q5b",
+                    "sec": "7C",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -9937,23 +10156,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q22",
-                    "sec": "8F"
+                    "ref": "VCAA 2024 NHT Exam 1 Q5",
+                    "sec": "1H",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q13",
-                    "sec": "5C"
+                    "ref": "VCAA 2025 NHT Exam 1 Q17",
+                    "sec": "7A",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q8ai",
-                    "sec": "8F"
+                    "ref": "VCAA 2025 NHT Exam 2 Q4b",
+                    "sec": "3A",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q7",
-                    "sec": "5B"
+                    "ref": "VCAA 2023 Exam 2 Q5a",
+                    "sec": "8F",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -10094,23 +10317,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q24",
-                    "sec": "8F"
+                    "ref": "VCAA 2025 NHT Exam 1 Q10",
+                    "sec": "4B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q14",
-                    "sec": "5D"
+                    "ref": "VCAA 2024 Exam 1 Q24",
+                    "sec": "8G",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q11",
-                    "sec": "8G"
+                    "ref": "VCAA 2023 Exam 2 Q3f",
+                    "sec": "3B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q1e",
-                    "sec": "1G"
+                    "ref": "VCAA 2023 Exam 2 Q7d",
+                    "sec": "8A",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -10251,23 +10478,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 NHT Exam 1 Q24",
-                    "sec": "8G"
+                    "ref": "VCAA 2024 Exam 1 Q13",
+                    "sec": "5C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q15",
-                    "sec": "5D"
+                    "ref": "VCAA 2026 Exam 1 Q22",
+                    "sec": "8D",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q7a",
-                    "sec": "8C"
+                    "ref": "VCAA 2025 NHT Exam 2 Q1ci",
+                    "sec": "1G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q2a",
-                    "sec": "3A"
+                    "ref": "VCAA 2023 Exam 2 Q7bi",
+                    "sec": "8H",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -10497,6 +10728,32 @@
                       "Reading a perpetuity recurrence relation: Jacaranda U3&4 (2023) 7.5 Ex Q7a, Q8a, Q15a",
                       "Perpetuity payments without a solver: Jacaranda U3&4 (2023) 7.5 Ex Q12, Q13, Q17"
                     ]
+                  }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2024 NHT Exam 1 Q16",
+                    "sec": "5D",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2023 Exam 1 Q24",
+                    "sec": "8I",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 NHT Exam 2 Q2c",
+                    "sec": "2E",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 Exam 2 Q8b",
+                    "sec": "7D",
+                    "why": "this AoS · older"
                   }
                 ]
               }
@@ -10755,23 +11012,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q2",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 NHT Exam 1 Q19",
+                    "sec": "7E",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q15",
-                    "sec": "5B"
+                    "ref": "VCAA 2026 Exam 1 Q24",
+                    "sec": "8C",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q2a",
-                    "sec": "1C"
+                    "ref": "VCAA 2024 Exam 2 Q1aii",
+                    "sec": "1F",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q3a",
-                    "sec": "1H"
+                    "ref": "VCAA 2024 Exam 2 Q6b",
+                    "sec": "7F",
+                    "why": "AoS 2 · spaced"
                   }
                 ],
                 "exit": [
@@ -10956,23 +11217,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q29",
-                    "sec": "10A"
+                    "ref": "VCAA 2024 NHT Exam 1 Q14",
+                    "sec": "5B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q8",
-                    "sec": "2I"
+                    "ref": "VCAA 2023 Exam 1 Q25",
+                    "sec": "10B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q9a",
-                    "sec": "10A"
+                    "ref": "VCAA 2023 Exam 2 Q7a",
+                    "sec": "8B",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q4e",
-                    "sec": "2E"
+                    "ref": "VCAA 2023 Exam 2 Q8a",
+                    "sec": "10A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -11167,23 +11432,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q26",
-                    "sec": "10C"
+                    "ref": "VCAA 2026 Exam 1 Q19",
+                    "sec": "7B",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q8",
-                    "sec": "3A"
+                    "ref": "VCAA 2024 Exam 1 Q26",
+                    "sec": "10C",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q9c",
-                    "sec": "10C"
+                    "ref": "VCAA 2026 Exam 2 Q5e",
+                    "sec": "3C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 Exam 2 Q5b",
-                    "sec": "3B"
+                    "ref": "VCAA 2024 Exam 2 Q10a",
+                    "sec": "10A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -11472,23 +11741,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q26",
-                    "sec": "10D"
+                    "ref": "VCAA 2024 NHT Exam 1 Q6",
+                    "sec": "1H",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q1",
-                    "sec": "1F"
+                    "ref": "VCAA 2024 Exam 1 Q25",
+                    "sec": "10D",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q9b",
-                    "sec": "10D"
+                    "ref": "VCAA 2023 Exam 2 Q5c",
+                    "sec": "8E",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q6a",
-                    "sec": "5A"
+                    "ref": "VCAA 2025 NHT Exam 2 Q10a",
+                    "sec": "10B",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -11692,23 +11965,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q27",
-                    "sec": "10E"
+                    "ref": "VCAA 2023 Exam 1 Q19",
+                    "sec": "7C",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q13",
-                    "sec": "5C"
+                    "ref": "VCAA 2023 Exam 1 Q29",
+                    "sec": "10A",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2025 NHT Exam 2 Q4c",
+                    "sec": "2G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
                     "ref": "VCAA 2025 NHT Exam 2 Q11b",
-                    "sec": "10E"
-                  },
-                  {
-                    "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q1bi",
-                    "sec": "1F"
+                    "sec": "10E",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -12050,6 +12327,32 @@
                       }
                     ]
                   }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2024 NHT Exam 1 Q8",
+                    "sec": "3A",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2023 Exam 1 Q26",
+                    "sec": "10F",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 Exam 2 Q7b",
+                    "sec": "8F",
+                    "why": "AoS 2 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2023 Exam 2 Q8b",
+                    "sec": "10C",
+                    "why": "this AoS · older"
+                  }
                 ]
               }
             }
@@ -12149,23 +12452,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q25",
-                    "sec": "10F"
+                    "ref": "VCAA 2026 Exam 1 Q20",
+                    "sec": "7A",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q15",
-                    "sec": "5B"
+                    "ref": "VCAA 2024 Exam 1 Q28",
+                    "sec": "10D",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q11b",
-                    "sec": "10D"
+                    "ref": "VCAA 2024 Exam 2 Q3e",
+                    "sec": "3B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q2cii",
-                    "sec": "1G"
+                    "ref": "VCAA 2023 Exam 2 Q10a",
+                    "sec": "10F",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -12283,23 +12590,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q31",
-                    "sec": "10G"
+                    "ref": "VCAA 2025 NHT Exam 1 Q7",
+                    "sec": "4B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q2",
-                    "sec": "1A"
+                    "ref": "VCAA 2023 Exam 1 Q28",
+                    "sec": "10G",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q10a",
-                    "sec": "10A"
+                    "ref": "VCAA 2023 Exam 2 Q7c",
+                    "sec": "8G",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q12a",
-                    "sec": "11A"
+                    "ref": "VCAA 2026 NHT Exam 2 Q10a",
+                    "sec": "10B",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -12455,23 +12766,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q25",
-                    "sec": "10D"
+                    "ref": "VCAA 2024 NHT Exam 1 Q22",
+                    "sec": "8A",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q27",
-                    "sec": "10E"
+                    "ref": "VCAA 2023 Exam 1 Q30",
+                    "sec": "10E",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q13a",
-                    "sec": "11B"
+                    "ref": "VCAA 2025 NHT Exam 2 Q1cii",
+                    "sec": "1G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q5a",
-                    "sec": "3A"
+                    "ref": "VCAA 2024 NHT Exam 2 Q12a",
+                    "sec": "11A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -12714,23 +13029,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q32",
-                    "sec": "11C"
+                    "ref": "VCAA 2024 NHT Exam 1 Q13",
+                    "sec": "5C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q15",
-                    "sec": "5B"
+                    "ref": "VCAA 2023 Exam 1 Q27",
+                    "sec": "11B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q12a",
-                    "sec": "11C"
+                    "ref": "VCAA 2025 Exam 2 Q9a",
+                    "sec": "8H",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q10a",
-                    "sec": "10F"
+                    "ref": "VCAA 2024 Exam 2 Q10b",
+                    "sec": "10A",
+                    "why": "this AoS · older"
                   }
                 ],
                 "exit": [
@@ -12889,23 +13208,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 NHT Exam 1 Q32",
-                    "sec": "11D"
+                    "ref": "VCAA 2025 Exam 1 Q21",
+                    "sec": "8I",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q31",
-                    "sec": "10D"
+                    "ref": "VCAA 2025 NHT Exam 1 Q28",
+                    "sec": "10C",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 NHT Exam 2 Q1ai",
+                    "sec": "1F",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
                     "ref": "VCAA 2023 Exam 2 Q11a",
-                    "sec": "11D"
-                  },
-                  {
-                    "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q1e",
-                    "sec": "2G"
+                    "sec": "11D",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [],
@@ -13121,6 +13444,32 @@
                         "pdf": "lessons/Ch11-revision-booklet-solutions.pdf"
                       }
                     ]
+                  }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2025 Exam 1 Q16",
+                    "sec": "5D",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2023 Exam 1 Q31",
+                    "sec": "11E",
+                    "why": "this AoS · recent"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2023 Exam 2 Q6a",
+                    "sec": "8C",
+                    "why": "AoS 2 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2023 Exam 2 Q8c",
+                    "sec": "10D",
+                    "why": "this AoS · older"
                   }
                 ]
               }
@@ -13360,23 +13709,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q30",
-                    "sec": "11E"
+                    "ref": "VCAA 2023 Exam 1 Q21",
+                    "sec": "7D",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 Exam 1 Q6",
-                    "sec": "1H"
+                    "ref": "VCAA 2024 Exam 1 Q29",
+                    "sec": "10F",
+                    "why": "AoS 3 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q12a",
-                    "sec": "11D"
+                    "ref": "VCAA 2026 NHT Exam 2 Q2d",
+                    "sec": "3C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q7c",
-                    "sec": "8F"
+                    "ref": "VCAA 2024 Exam 2 Q12a",
+                    "sec": "11C",
+                    "why": "AoS 3 · spaced"
                   }
                 ],
                 "exit": [
@@ -13538,23 +13891,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q33",
-                    "sec": "13A"
+                    "ref": "VCAA 2025 Exam 1 Q15",
+                    "sec": "5B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q29",
-                    "sec": "11E"
+                    "ref": "VCAA 2024 Exam 1 Q31",
+                    "sec": "10G",
+                    "why": "AoS 3 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q13a",
-                    "sec": "13A"
+                    "ref": "VCAA 2026 Exam 2 Q8c",
+                    "sec": "7E",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q7b",
-                    "sec": "8C"
+                    "ref": "VCAA 2023 Exam 2 Q12a",
+                    "sec": "13A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -13761,23 +14118,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q34",
-                    "sec": "13C"
+                    "ref": "VCAA 2024 Exam 1 Q20",
+                    "sec": "7F",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2026 NHT Exam 1 Q39",
-                    "sec": "13B"
+                    "ref": "VCAA 2024 NHT Exam 1 Q34",
+                    "sec": "13B",
+                    "why": "this AoS · recent"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q13bi",
-                    "sec": "13C"
+                    "ref": "VCAA 2025 NHT Exam 2 Q4g",
+                    "sec": "2G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q12bi",
-                    "sec": "13A"
+                    "ref": "VCAA 2024 NHT Exam 2 Q12d",
+                    "sec": "11A",
+                    "why": "AoS 3 · spaced"
                   }
                 ],
                 "exit": [
@@ -13929,23 +14290,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q34",
-                    "sec": "13C"
+                    "ref": "VCAA 2025 Exam 1 Q5",
+                    "sec": "1H",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q38",
-                    "sec": "13E"
+                    "ref": "VCAA 2026 NHT Exam 1 Q25",
+                    "sec": "10B",
+                    "why": "AoS 3 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q15b",
-                    "sec": "13A"
+                    "ref": "VCAA 2024 Exam 2 Q7a",
+                    "sec": "8B",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2026 NHT Exam 2 Q4c",
-                    "sec": "5B"
+                    "ref": "VCAA 2023 Exam 2 Q13a",
+                    "sec": "13E",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -14116,6 +14481,32 @@
                       }
                     ]
                   }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2024 Exam 1 Q21",
+                    "sec": "8E",
+                    "why": "AoS 2 · spaced"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2023 Exam 1 Q37",
+                    "sec": "13A",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 Exam 2 Q5a",
+                    "sec": "3A",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 NHT Exam 2 Q13a",
+                    "sec": "11B",
+                    "why": "AoS 3 · spaced"
+                  }
                 ]
               }
             }
@@ -14264,23 +14655,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q33",
-                    "sec": "13F"
+                    "ref": "VCAA 2026 Exam 1 Q10",
+                    "sec": "4B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q9",
-                    "sec": "3A"
+                    "ref": "VCAA 2024 Exam 1 Q27",
+                    "sec": "10E",
+                    "why": "AoS 3 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2024 Exam 2 Q5d",
+                    "sec": "7B",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
                     "ref": "VCAA 2025 Exam 2 Q15d",
-                    "sec": "13F"
-                  },
-                  {
-                    "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q1c",
-                    "sec": "1G"
+                    "sec": "13F",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -14431,23 +14826,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q36",
-                    "sec": "14A"
+                    "ref": "VCAA 2025 Exam 1 Q17",
+                    "sec": "7C",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q20",
-                    "sec": "7B"
+                    "ref": "VCAA 2024 Exam 1 Q34",
+                    "sec": "13C",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q14a",
-                    "sec": "14A"
+                    "ref": "VCAA 2024 Exam 2 Q3h",
+                    "sec": "3B",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q4a",
-                    "sec": "2A"
+                    "ref": "VCAA 2024 Exam 2 Q9a",
+                    "sec": "10A",
+                    "why": "AoS 3 · spaced"
                   }
                 ],
                 "exit": [
@@ -14596,23 +14995,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q39",
-                    "sec": "14B"
+                    "ref": "VCAA 2025 Exam 1 Q6",
+                    "sec": "1G",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 Exam 1 Q28",
-                    "sec": "10D"
+                    "ref": "VCAA 2025 NHT Exam 1 Q32",
+                    "sec": "11D",
+                    "why": "AoS 3 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 NHT Exam 2 Q14a",
-                    "sec": "14B"
+                    "ref": "VCAA 2024 Exam 2 Q7c",
+                    "sec": "8F",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2025 Exam 2 Q8b",
-                    "sec": "7B"
+                    "ref": "VCAA 2024 Exam 2 Q14a",
+                    "sec": "14A",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -14798,23 +15201,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q38",
-                    "sec": "14C"
+                    "ref": "VCAA 2026 NHT Exam 1 Q17",
+                    "sec": "7A",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2025 Exam 1 Q13",
-                    "sec": "5C"
+                    "ref": "VCAA 2025 NHT Exam 1 Q37",
+                    "sec": "13B",
+                    "why": "this AoS · older"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q14a",
-                    "sec": "14C"
+                    "ref": "VCAA 2024 NHT Exam 2 Q1aii",
+                    "sec": "1F",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2023 Exam 2 Q9c",
-                    "sec": "10F"
+                    "ref": "VCAA 2023 Exam 2 Q9a",
+                    "sec": "10C",
+                    "why": "AoS 3 · spaced"
                   }
                 ],
                 "exit": [
@@ -14942,23 +15349,27 @@
                 "doNow": [
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2024 NHT Exam 1 Q40",
-                    "sec": "14D"
+                    "ref": "VCAA 2025 Exam 1 Q13",
+                    "sec": "5C",
+                    "why": "AoS 1 · spaced"
                   },
                   {
                     "exam": "Exam 1",
-                    "ref": "VCAA 2023 Exam 1 Q31",
-                    "sec": "11E"
+                    "ref": "VCAA 2024 Exam 1 Q30",
+                    "sec": "11E",
+                    "why": "AoS 3 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q15a",
-                    "sec": "14D"
+                    "ref": "VCAA 2023 Exam 2 Q6d",
+                    "sec": "8I",
+                    "why": "AoS 2 · spaced"
                   },
                   {
                     "exam": "Exam 2",
-                    "ref": "VCAA 2024 Exam 2 Q6a",
-                    "sec": "7F"
+                    "ref": "VCAA 2023 Exam 2 Q14a",
+                    "sec": "14C",
+                    "why": "this AoS · recent"
                   }
                 ],
                 "exit": [
@@ -15133,6 +15544,32 @@
                         "pdf": "lessons/Ch14 test solutions.pdf"
                       }
                     ]
+                  }
+                ],
+                "doNow": [
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2024 NHT Exam 1 Q24",
+                    "sec": "8G",
+                    "why": "AoS 2 · spaced"
+                  },
+                  {
+                    "exam": "Exam 1",
+                    "ref": "VCAA 2023 Exam 1 Q34",
+                    "sec": "14B",
+                    "why": "this AoS · older"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2026 NHT Exam 2 Q2e",
+                    "sec": "3C",
+                    "why": "AoS 1 · spaced"
+                  },
+                  {
+                    "exam": "Exam 2",
+                    "ref": "VCAA 2023 Exam 2 Q9b",
+                    "sec": "10D",
+                    "why": "AoS 3 · spaced"
                   }
                 ]
               }
